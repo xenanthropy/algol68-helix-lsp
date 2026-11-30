@@ -1,0 +1,101 @@
+# Builds the GNU Algol 68 compiler (ga68) from GCC's development branch.
+#
+# Only the C and Algol 68 front ends are built, without the three-stage
+# bootstrap, and everything is installed under /opt/gcc-algol68 so it never
+# touches the system GCC. /usr/bin/ga68 is a symlink into it, and an ld.so
+# config entry lets compiled programs find libga68.
+#
+# The first `makepkg` clones the GCC repository (a few GB); later runs only
+# fetch new commits. Rebuild whenever you want the latest Algol 68 changes:
+#   makepkg -si
+
+pkgname=gcc-algol68-git
+pkgver=17.0.0.r0.g000000000
+pkgrel=1
+pkgdesc='GNU Algol 68 compiler (ga68), built from the GCC development branch'
+arch=('x86_64')
+url='https://gcc.gnu.org/onlinedocs/ga68/'
+license=('GPL-3.0-or-later WITH GCC-exception-3.1')
+depends=('glibc' 'gmp' 'mpfr' 'libmpc' 'zlib' 'zstd' 'binutils')
+makedepends=('git' 'flex' 'bison')
+provides=('ga68')
+# Keep static libraries (libgcc.a, libga68.a): the ga68 driver links with them.
+# LTO is off because building GCC with makepkg's LTO flags is unreliable.
+options=('staticlibs' '!lto' '!debug')
+# The official repository; https://github.com/gcc-mirror/gcc.git is a faster
+# read-only mirror if gcc.gnu.org is slow from where you are.
+source=('gcc::git+https://gcc.gnu.org/git/gcc.git')
+sha256sums=('SKIP')
+
+_prefix=/opt/gcc-algol68
+
+pkgver() {
+  cd gcc
+  # e.g. 17.0.0.r221034.g032b84469: base version, commit count, commit hash.
+  printf '%s.r%s.g%s' "$(< gcc/BASE-VER)" "$(git rev-list --count HEAD)" \
+    "$(git rev-parse --short=9 HEAD)"
+}
+
+prepare() {
+  mkdir -p build
+}
+
+build() {
+  cd build
+
+  # Same adjustment as Arch's own gcc package: GCC's sources trip this warning.
+  CFLAGS=${CFLAGS/-Werror=format-security/}
+  CXXFLAGS=${CXXFLAGS/-Werror=format-security/}
+
+  "$srcdir/gcc/configure" \
+    --prefix="$_prefix" \
+    --libdir="$_prefix/lib" \
+    --libexecdir="$_prefix/lib" \
+    --mandir="$_prefix/share/man" \
+    --infodir="$_prefix/share/info" \
+    --enable-languages=c,algol68 \
+    --enable-checking=release \
+    --disable-bootstrap \
+    --disable-multilib \
+    --disable-werror \
+    --disable-libsanitizer \
+    --disable-libgomp \
+    --disable-libquadmath \
+    --disable-libitm \
+    --disable-libvtv \
+    --disable-libssp \
+    --without-isl \
+    --with-system-zlib \
+    --with-pkgversion="Arch Linux $pkgname $pkgver"
+
+  make
+}
+
+check() {
+  # A quick smoke test: compile and run a program with the new compiler.
+  cd build
+  cat > hello.a68 << 'A68'
+begin
+   puts ("Hello from ga68'n")
+end
+A68
+  local lib=./${CHOST:-x86_64-pc-linux-gnu}/libga68
+  # -B finds the in-tree compiler proper and libga68.spec; -L/.libs the library.
+  ./gcc/ga68 -B./gcc/ -B"$lib/" -B"$lib/.libs/" -L"$lib/.libs" hello.a68 -o hello
+  LD_LIBRARY_PATH="$lib/.libs" ./hello
+}
+
+package() {
+  cd build
+  make DESTDIR="$pkgdir" install
+
+  install -d "$pkgdir/usr/bin"
+  ln -s "$_prefix/bin/ga68" "$pkgdir/usr/bin/ga68"
+
+  # Let programs built with ga68 find libga68.so at run time.
+  install -d "$pkgdir/etc/ld.so.conf.d"
+  echo "$_prefix/lib" > "$pkgdir/etc/ld.so.conf.d/gcc-algol68.conf"
+
+  install -Dm644 "$srcdir/gcc/COPYING3" "$srcdir/gcc/COPYING.RUNTIME" \
+    -t "$pkgdir/usr/share/licenses/$pkgname/"
+}
