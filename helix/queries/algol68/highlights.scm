@@ -1,85 +1,25 @@
 ; Algol 68 (SUPPER stropping) highlights for Helix.
-; Helix uses the first matching pattern, so specific patterns come first.
+;
+; Helix (25.07 and later) uses the LAST pattern that matches a node, so the
+; generic catch-alls come first and the more specific patterns after them.
 
 ; ---------------------------------------------------------------------------
-; Comments, pragmats, literals
+; Generic fallbacks
 ; ---------------------------------------------------------------------------
 
-(comment) @comment.block
-(pragmat) @keyword.directive
-
-(string) @string
-(escape_sequence) @constant.character.escape
-
-(integer) @constant.numeric.integer
-(real) @constant.numeric.float
-(bits) @constant.numeric
-(long_denotation ["long" "short" "word"] @keyword.storage.modifier)
-
-(boolean) @constant.builtin.boolean
-[(nil) (skip) (empty)] @constant.builtin
-
-; ---------------------------------------------------------------------------
-; Definitions
-; ---------------------------------------------------------------------------
-
-(procedure_definition name: (identifier) @function)
-(operation_definition name: (_) @function.special)
-(priority_definition name: (_) @function.special)
-(mode_definition name: (_) @type)
-(module_indication) @namespace
-(language_indication) @namespace
-
-(label name: (identifier) @label)
-(jump label: (identifier) @label)
-
-; `proc f = (x) int: ...` and `proc f := ...` stored in variables
-(defining_identifier
-  name: (identifier) @function
-  value: (routine_text))
-
-(parameter_name) @variable.parameter
-(field_name) @variable.other.member
-(specification name: (identifier) @variable.parameter)
-(loop_clause counter: (identifier) @variable)
-
-; ---------------------------------------------------------------------------
-; Calls
-; ---------------------------------------------------------------------------
-
-(call function: (identifier) @function)
-
-; ---------------------------------------------------------------------------
-; Types
-; ---------------------------------------------------------------------------
-
-(primitive_mode) @type.builtin
+(identifier) @variable
 (mode_indication) @type
-
-; ---------------------------------------------------------------------------
-; Operators
-; ---------------------------------------------------------------------------
-
+(primitive_mode) @type.builtin
 (operator) @operator
 (operator_indication) @operator
-(formula operator: "=" @operator)
-(formula operator: "~" @operator)
 
-[
-  ":="
-  ":=:"
-  ":/=:"
-  "@"
-] @operator
+; ---------------------------------------------------------------------------
+; Punctuation
+; ---------------------------------------------------------------------------
 
-[
-  "is"
-  "isnt"
-  "andth"
-  "orel"
-  "of"
-  "at"
-] @keyword.operator
+["(" ")" "[" "]"] @punctuation.bracket
+["," ";" ":"] @punctuation.delimiter
+"'" @punctuation.delimiter
 
 ; ---------------------------------------------------------------------------
 ; Keywords
@@ -159,15 +99,68 @@
 ] @keyword.storage.modifier
 
 ; ---------------------------------------------------------------------------
-; Punctuation
+; Operators
 ; ---------------------------------------------------------------------------
 
-["(" ")" "[" "]"] @punctuation.bracket
-["," ";" ":"] @punctuation.delimiter
-"'" @punctuation.delimiter
+[
+  ":="
+  ":=:"
+  ":/=:"
+  "@"
+] @operator
+
+(formula operator: "=" @operator)
+(formula operator: "~" @operator)
+
+[
+  "is"
+  "isnt"
+  "andth"
+  "orel"
+  "of"
+  "at"
+] @keyword.operator
 
 ; ---------------------------------------------------------------------------
-; Fallback
+; Comments, pragmats, literals
 ; ---------------------------------------------------------------------------
 
-(identifier) @variable
+(comment) @comment.block
+(pragmat) @keyword.directive
+
+(string) @string
+(escape_sequence) @constant.character.escape
+
+(integer) @constant.numeric.integer
+(real) @constant.numeric.float
+(bits) @constant.numeric
+(long_denotation ["long" "short" "word"] @keyword.storage.modifier)
+
+(boolean) @constant.builtin.boolean
+[(nil) (skip) (empty)] @constant.builtin
+
+; ---------------------------------------------------------------------------
+; Names with a specific role (these override the fallbacks above)
+; ---------------------------------------------------------------------------
+
+(parameter_name) @variable.parameter
+(field_name) @variable.other.member
+(specification name: (identifier) @variable.parameter)
+
+(module_indication) @namespace
+(language_indication) @namespace
+
+; Calls: `puts (...)`, `whole (n, 0)`.
+(call function: (identifier) @function)
+
+; Definitions.
+(procedure_definition name: (identifier) @function)
+(defining_identifier
+  name: (identifier) @function
+  value: (routine_text))
+(operation_definition name: (_) @function.special)
+(priority_definition name: (_) @function.special)
+(mode_definition name: (_) @type)
+
+(label name: (identifier) @label)
+(jump label: (identifier) @label)
