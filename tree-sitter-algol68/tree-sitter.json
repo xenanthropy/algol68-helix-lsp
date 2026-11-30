@@ -1,0 +1,24 @@
+{
+  "grammars": [
+    {
+      "name": "algol68",
+      "camelcase": "Algol68",
+      "scope": "source.algol68",
+      "path": ".",
+      "file-types": ["a68"],
+      "highlights": "../helix/queries/algol68/highlights.scm",
+      "injection-regex": "^(algol68|a68)$"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "GPL-3.0-or-later",
+    "description": "Algol 68 (SUPPER stropping) grammar for tree-sitter",
+    "links": {
+      "repository": "https://github.com/xenanthropy/algol68-helix-lsp"
+    }
+  },
+  "bindings": {
+    "c": false, "go": false, "node": false, "python": false, "rust": false, "swift": false
+  }
+}

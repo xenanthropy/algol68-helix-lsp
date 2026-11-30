@@ -1,2 +1,74 @@
 # algol68-helix-lsp
-Algol 68 language support in Helix editor
+
+Algol 68 support for the [Helix](https://helix-editor.com) editor, for the
+**SUPPER stropping** regime used by the GNU Algol 68 compiler (`ga68`, GCC 16+):
+lowercase reserved words (`begin`, `if`, `proc`), capitalised mode indications
+(`Point`) and upper-case operator indications (`DIST`).
+
+What you get:
+
+- **Syntax highlighting** for keywords, standard and user-defined modes,
+  operators, denotations (including `16r ff` bits and `long` denotations),
+  strings with string breaks (`'n`, `'(u0041)`), nested `{ }` comments and
+  `pr … pr` pragmats.
+- **Auto-indentation** for `begin … end`, `if … fi`, `case … esac`,
+  `do … od`, brief `( … | … )` clauses, modules and routine texts.
+- **Text objects**: `mif`/`maf` and `]f`/`[f` on procedures and operators,
+  `mit`/`mat` on mode declarations, `mia` on parameters, `mic` on comments.
+- **Comment toggling** with `{ }` (`Ctrl-c`).
+
+A language server (compiler diagnostics, completion, snippets) is planned.
+
+## Installing
+
+1. Add the contents of [`helix/languages.toml`](helix/languages.toml) to your
+   `~/.config/helix/languages.toml`.
+   For reproducible installs you can replace the branch name in `rev` with a
+   commit hash.
+
+2. Fetch and build the grammar (needs `git` and a C compiler):
+
+   ```bash
+   hx --grammar fetch
+   hx --grammar build
+   ```
+
+3. Copy the query files into your Helix runtime directory:
+
+   ```bash
+   mkdir -p ~/.config/helix/runtime/queries
+   cp -r helix/queries/algol68 ~/.config/helix/runtime/queries/
+   ```
+
+4. Check that everything is found:
+
+   ```bash
+   hx --health algol68
+   ```
+
+Open any `.a68` file and it should be highlighted.
+
+## Layout
+
+| Path | What it is |
+|---|---|
+| `tree-sitter-algol68/` | The tree-sitter grammar. The generated parser in `src/` is committed, so building it only needs a C compiler. |
+| `tree-sitter-algol68/test/corpus/` | Grammar tests (`tree-sitter test`). |
+| `tree-sitter-algol68/examples/` | Sample Algol 68 programs. |
+| `helix/languages.toml` | Language and grammar configuration for Helix. |
+| `helix/queries/algol68/` | Highlight, indent and text-object queries. |
+
+## Known limitations
+
+- Only SUPPER stropping is supported (UPPER stropping, `pr UPPER pr`, is not).
+- Telling modes from operators relies on the usual convention: `Point` (has a
+  lowercase letter) is a mode, `DIST` (all capitals) is an operator.
+- Helix sets the indentation when a new line is opened and does not re-indent
+  as you type, so after typing `fi`, `od`, `end`, etc. on a fresh line you may
+  need to dedent it yourself (`<` in normal mode).
+- The grammar is meant for editing and is lenient: it does not report every
+  syntax error the compiler would.
+
+## License
+
+GPL-3.0-or-later. See [LICENSE](LICENSE).

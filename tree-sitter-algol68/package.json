@@ -1,0 +1,14 @@
+{
+  "name": "tree-sitter-algol68",
+  "version": "0.1.0",
+  "description": "Algol 68 (SUPPER stropping) grammar for tree-sitter",
+  "license": "GPL-3.0-or-later",
+  "private": true,
+  "scripts": {
+    "generate": "tree-sitter generate --abi 14",
+    "test": "tree-sitter test"
+  },
+  "devDependencies": {
+    "tree-sitter-cli": "0.25.10"
+  }
+}

@@ -1,0 +1,237 @@
+============================================================
+Assignation chains
+============================================================
+
+a := b := c + 1
+
+---
+
+(source_file
+  (assignation
+    (identifier)
+    (assignation
+      (identifier)
+      (formula
+        (identifier)
+        (operator)
+        (integer)))))
+
+============================================================
+Dyadic and monadic formulas
+============================================================
+
+x := - a * b + abs c ** 2 / d
+
+---
+
+(source_file
+  (assignation
+    (identifier)
+    (formula
+      (formula
+        (formula
+          (formula
+            (formula
+              (operator)
+              (identifier))
+            (operator)
+            (identifier))
+          (operator)
+          (formula
+            (operator_word)
+            (identifier)))
+        (operator)
+        (integer))
+      (operator)
+      (identifier))))
+
+============================================================
+Operator symbols
+============================================================
+
+a +:= 1; b %*:= 2; c := d /= e; f := g <= h; i := j %* k
+
+---
+
+(source_file
+  (formula
+    (identifier)
+    (operator)
+    (integer))
+  (formula
+    (identifier)
+    (operator)
+    (integer))
+  (assignation
+    (identifier)
+    (formula
+      (identifier)
+      (operator)
+      (identifier)))
+  (assignation
+    (identifier)
+    (formula
+      (identifier)
+      (operator)
+      (identifier)))
+  (assignation
+    (identifier)
+    (formula
+      (identifier)
+      (operator)
+      (identifier))))
+
+============================================================
+Identity relations and conditional operators
+============================================================
+
+p :=: q; r :/=: s; t is nil; u isnt nil; a andth b orel c
+
+---
+
+(source_file
+  (identity_relation
+    (identifier)
+    (identifier))
+  (identity_relation
+    (identifier)
+    (identifier))
+  (identity_relation
+    (identifier)
+    (nil))
+  (identity_relation
+    (identifier)
+    (nil))
+  (conditional_formula
+    (conditional_formula
+      (identifier)
+      (identifier))
+    (identifier)))
+
+============================================================
+Selections and brief selections
+============================================================
+
+x of origin := 1; y of p of q; v := cur'value
+
+---
+
+(source_file
+  (assignation
+    (selection
+      (field_name)
+      (identifier))
+    (integer))
+  (selection
+    (field_name)
+    (selection
+      (field_name)
+      (identifier)))
+  (assignation
+    (identifier)
+    (brief_selection
+      (identifier)
+      (field_name))))
+
+============================================================
+Calls and slices
+============================================================
+
+f (a, b); m[i, j]; s[2:5]; s[:n]; s[2: @ 1]; t[3:7 at 1]
+
+---
+
+(source_file
+  (call
+    (identifier)
+    (arguments
+      (identifier)
+      (identifier)))
+  (slice
+    (identifier)
+    (indexer
+      (identifier)
+      (identifier)))
+  (slice
+    (identifier)
+    (indexer
+      (trimmer
+        (integer)
+        (integer))))
+  (slice
+    (identifier)
+    (indexer
+      (trimmer
+        (identifier))))
+  (slice
+    (identifier)
+    (indexer
+      (trimmer
+        (integer)
+        (integer))))
+  (slice
+    (identifier)
+    (indexer
+      (trimmer
+        (integer)
+        (integer)
+        (integer)))))
+
+============================================================
+Casts and generators
+============================================================
+
+real (1) / 2; ref Node (n); heap Node := (1, nil); loc [1:10] int
+
+---
+
+(source_file
+  (formula
+    (cast
+      (primitive_mode)
+      (closed_clause
+        (integer)))
+    (operator)
+    (integer))
+  (cast
+    (reference_mode
+      (mode_indication))
+    (closed_clause
+      (identifier)))
+  (assignation
+    (generator
+      (mode_indication))
+    (closed_clause
+      (integer)
+      (nil)))
+  (generator
+    (row_mode
+      (bounds
+        (bound
+          (integer)
+          (integer)))
+      (primitive_mode))))
+
+============================================================
+Routine text as an argument
+============================================================
+
+apply ((int x) int: x * 2, 5)
+
+---
+
+(source_file
+  (call
+    (identifier)
+    (arguments
+      (routine_text
+        (parameter_list
+          (parameter
+            (primitive_mode)
+            (parameter_name)))
+        (primitive_mode)
+        (formula
+          (identifier)
+          (operator)
+          (integer)))
+      (integer))))

@@ -1,0 +1,16 @@
+# Algol 68 (SUPPER stropping) for Helix.
+# Merge this into ~/.config/helix/languages.toml, then run:
+#   hx --grammar fetch && hx --grammar build
+
+[[language]]
+name = "algol68"
+scope = "source.algol68"
+file-types = ["a68"]
+roots = []
+block-comment-tokens = { start = "{", end = "}" }
+indent = { tab-width = 3, unit = "   " }
+auto-pairs = { '(' = ')', '[' = ']', '{' = '}', '"' = '"' }
+
+[[grammar]]
+name = "algol68"
+source = { git = "https://github.com/xenanthropy/algol68-helix-lsp", rev = "claude/magical-wright-y2izc3", subpath = "tree-sitter-algol68" }

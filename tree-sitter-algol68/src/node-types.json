@@ -1,0 +1,7090 @@
+[
+  {
+    "type": "access_clause",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "access_clause",
+            "named": true
+          },
+          {
+            "type": "brief_choice_clause",
+            "named": true
+          },
+          {
+            "type": "case_clause",
+            "named": true
+          },
+          {
+            "type": "closed_clause",
+            "named": true
+          },
+          {
+            "type": "conditional_clause",
+            "named": true
+          },
+          {
+            "type": "loop_clause",
+            "named": true
+          },
+          {
+            "type": "parallel_clause",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "revelation",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "arguments",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "access_clause",
+          "named": true
+        },
+        {
+          "type": "assignation",
+          "named": true
+        },
+        {
+          "type": "bits",
+          "named": true
+        },
+        {
+          "type": "boolean",
+          "named": true
+        },
+        {
+          "type": "brief_choice_clause",
+          "named": true
+        },
+        {
+          "type": "brief_selection",
+          "named": true
+        },
+        {
+          "type": "call",
+          "named": true
+        },
+        {
+          "type": "case_clause",
+          "named": true
+        },
+        {
+          "type": "cast",
+          "named": true
+        },
+        {
+          "type": "closed_clause",
+          "named": true
+        },
+        {
+          "type": "conditional_clause",
+          "named": true
+        },
+        {
+          "type": "conditional_formula",
+          "named": true
+        },
+        {
+          "type": "empty",
+          "named": true
+        },
+        {
+          "type": "formula",
+          "named": true
+        },
+        {
+          "type": "generator",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "identity_relation",
+          "named": true
+        },
+        {
+          "type": "integer",
+          "named": true
+        },
+        {
+          "type": "jump",
+          "named": true
+        },
+        {
+          "type": "long_denotation",
+          "named": true
+        },
+        {
+          "type": "loop_clause",
+          "named": true
+        },
+        {
+          "type": "nil",
+          "named": true
+        },
+        {
+          "type": "parallel_clause",
+          "named": true
+        },
+        {
+          "type": "real",
+          "named": true
+        },
+        {
+          "type": "routine_text",
+          "named": true
+        },
+        {
+          "type": "selection",
+          "named": true
+        },
+        {
+          "type": "skip",
+          "named": true
+        },
+        {
+          "type": "slice",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "assignation",
+    "named": true,
+    "fields": {
+      "left": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "access_clause",
+            "named": true
+          },
+          {
+            "type": "bits",
+            "named": true
+          },
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "brief_choice_clause",
+            "named": true
+          },
+          {
+            "type": "brief_selection",
+            "named": true
+          },
+          {
+            "type": "call",
+            "named": true
+          },
+          {
+            "type": "case_clause",
+            "named": true
+          },
+          {
+            "type": "cast",
+            "named": true
+          },
+          {
+            "type": "closed_clause",
+            "named": true
+          },
+          {
+            "type": "conditional_clause",
+            "named": true
+          },
+          {
+            "type": "empty",
+            "named": true
+          },
+          {
+            "type": "formula",
+            "named": true
+          },
+          {
+            "type": "generator",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "integer",
+            "named": true
+          },
+          {
+            "type": "long_denotation",
+            "named": true
+          },
+          {
+            "type": "loop_clause",
+            "named": true
+          },
+          {
+            "type": "nil",
+            "named": true
+          },
+          {
+            "type": "parallel_clause",
+            "named": true
+          },
+          {
+            "type": "real",
+            "named": true
+          },
+          {
+            "type": "selection",
+            "named": true
+          },
+          {
+            "type": "skip",
+            "named": true
+          },
+          {
+            "type": "slice",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          }
+        ]
+      },
+      "right": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "access_clause",
+            "named": true
+          },
+          {
+            "type": "assignation",
+            "named": true
+          },
+          {
+            "type": "bits",
+            "named": true
+          },
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "brief_choice_clause",
+            "named": true
+          },
+          {
+            "type": "brief_selection",
+            "named": true
+          },
+          {
+            "type": "call",
+            "named": true
+          },
+          {
+            "type": "case_clause",
+            "named": true
+          },
+          {
+            "type": "cast",
+            "named": true
+          },
+          {
+            "type": "closed_clause",
+            "named": true
+          },
+          {
+            "type": "conditional_clause",
+            "named": true
+          },
+          {
+            "type": "conditional_formula",
+            "named": true
+          },
+          {
+            "type": "empty",
+            "named": true
+          },
+          {
+            "type": "formula",
+            "named": true
+          },
+          {
+            "type": "generator",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "identity_relation",
+            "named": true
+          },
+          {
+            "type": "integer",
+            "named": true
+          },
+          {
+            "type": "jump",
+            "named": true
+          },
+          {
+            "type": "long_denotation",
+            "named": true
+          },
+          {
+            "type": "loop_clause",
+            "named": true
+          },
+          {
+            "type": "nil",
+            "named": true
+          },
+          {
+            "type": "parallel_clause",
+            "named": true
+          },
+          {
+            "type": "real",
+            "named": true
+          },
+          {
+            "type": "routine_text",
+            "named": true
+          },
+          {
+            "type": "selection",
+            "named": true
+          },
+          {
+            "type": "skip",
+            "named": true
+          },
+          {
+            "type": "slice",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "boolean",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "bound",
+    "named": true,
+    "fields": {
+      "lower": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "access_clause",
+            "named": true
+          },
+          {
+            "type": "assignation",
+            "named": true
+          },
+          {
+            "type": "bits",
+            "named": true
+          },
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "brief_choice_clause",
+            "named": true
+          },
+          {
+            "type": "brief_selection",
+            "named": true
+          },
+          {
+            "type": "call",
+            "named": true
+          },
+          {
+            "type": "case_clause",
+            "named": true
+          },
+          {
+            "type": "cast",
+            "named": true
+          },
+          {
+            "type": "closed_clause",
+            "named": true
+          },
+          {
+            "type": "conditional_clause",
+            "named": true
+          },
+          {
+            "type": "conditional_formula",
+            "named": true
+          },
+          {
+            "type": "empty",
+            "named": true
+          },
+          {
+            "type": "formula",
+            "named": true
+          },
+          {
+            "type": "generator",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "identity_relation",
+            "named": true
+          },
+          {
+            "type": "integer",
+            "named": true
+          },
+          {
+            "type": "jump",
+            "named": true
+          },
+          {
+            "type": "long_denotation",
+            "named": true
+          },
+          {
+            "type": "loop_clause",
+            "named": true
+          },
+          {
+            "type": "nil",
+            "named": true
+          },
+          {
+            "type": "parallel_clause",
+            "named": true
+          },
+          {
+            "type": "real",
+            "named": true
+          },
+          {
+            "type": "routine_text",
+            "named": true
+          },
+          {
+            "type": "selection",
+            "named": true
+          },
+          {
+            "type": "skip",
+            "named": true
+          },
+          {
+            "type": "slice",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          }
+        ]
+      },
+      "upper": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "access_clause",
+            "named": true
+          },
+          {
+            "type": "assignation",
+            "named": true
+          },
+          {
+            "type": "bits",
+            "named": true
+          },
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "brief_choice_clause",
+            "named": true
+          },
+          {
+            "type": "brief_selection",
+            "named": true
+          },
+          {
+            "type": "call",
+            "named": true
+          },
+          {
+            "type": "case_clause",
+            "named": true
+          },
+          {
+            "type": "cast",
+            "named": true
+          },
+          {
+            "type": "closed_clause",
+            "named": true
+          },
+          {
+            "type": "conditional_clause",
+            "named": true
+          },
+          {
+            "type": "conditional_formula",
+            "named": true
+          },
+          {
+            "type": "empty",
+            "named": true
+          },
+          {
+            "type": "formula",
+            "named": true
+          },
+          {
+            "type": "generator",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "identity_relation",
+            "named": true
+          },
+          {
+            "type": "integer",
+            "named": true
+          },
+          {
+            "type": "jump",
+            "named": true
+          },
+          {
+            "type": "long_denotation",
+            "named": true
+          },
+          {
+            "type": "loop_clause",
+            "named": true
+          },
+          {
+            "type": "nil",
+            "named": true
+          },
+          {
+            "type": "parallel_clause",
+            "named": true
+          },
+          {
+            "type": "real",
+            "named": true
+          },
+          {
+            "type": "routine_text",
+            "named": true
+          },
+          {
+            "type": "selection",
+            "named": true
+          },
+          {
+            "type": "skip",
+            "named": true
+          },
+          {
+            "type": "slice",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "bounds",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "bound",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "brief_choice_clause",
+    "named": true,
+    "fields": {
+      "condition": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "enquiry_clause",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "access_clause",
+          "named": true
+        },
+        {
+          "type": "assignation",
+          "named": true
+        },
+        {
+          "type": "bits",
+          "named": true
+        },
+        {
+          "type": "boolean",
+          "named": true
+        },
+        {
+          "type": "brief_choice_clause",
+          "named": true
+        },
+        {
+          "type": "brief_selection",
+          "named": true
+        },
+        {
+          "type": "call",
+          "named": true
+        },
+        {
+          "type": "case_clause",
+          "named": true
+        },
+        {
+          "type": "cast",
+          "named": true
+        },
+        {
+          "type": "closed_clause",
+          "named": true
+        },
+        {
+          "type": "completer",
+          "named": true
+        },
+        {
+          "type": "conditional_clause",
+          "named": true
+        },
+        {
+          "type": "conditional_formula",
+          "named": true
+        },
+        {
+          "type": "empty",
+          "named": true
+        },
+        {
+          "type": "formula",
+          "named": true
+        },
+        {
+          "type": "generator",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "identity_relation",
+          "named": true
+        },
+        {
+          "type": "integer",
+          "named": true
+        },
+        {
+          "type": "jump",
+          "named": true
+        },
+        {
+          "type": "labeled_unit",
+          "named": true
+        },
+        {
+          "type": "long_denotation",
+          "named": true
+        },
+        {
+          "type": "loop_clause",
+          "named": true
+        },
+        {
+          "type": "mode_declaration",
+          "named": true
+        },
+        {
+          "type": "module_declaration",
+          "named": true
+        },
+        {
+          "type": "nil",
+          "named": true
+        },
+        {
+          "type": "operation_declaration",
+          "named": true
+        },
+        {
+          "type": "parallel_clause",
+          "named": true
+        },
+        {
+          "type": "priority_declaration",
+          "named": true
+        },
+        {
+          "type": "procedure_declaration",
+          "named": true
+        },
+        {
+          "type": "real",
+          "named": true
+        },
+        {
+          "type": "routine_text",
+          "named": true
+        },
+        {
+          "type": "selection",
+          "named": true
+        },
+        {
+          "type": "skip",
+          "named": true
+        },
+        {
+          "type": "slice",
+          "named": true
+        },
+        {
+          "type": "specified_unit",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "variable_declaration",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "brief_selection",
+    "named": true,
+    "fields": {
+      "field": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "field_name",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "access_clause",
+            "named": true
+          },
+          {
+            "type": "bits",
+            "named": true
+          },
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "brief_choice_clause",
+            "named": true
+          },
+          {
+            "type": "brief_selection",
+            "named": true
+          },
+          {
+            "type": "call",
+            "named": true
+          },
+          {
+            "type": "case_clause",
+            "named": true
+          },
+          {
+            "type": "cast",
+            "named": true
+          },
+          {
+            "type": "closed_clause",
+            "named": true
+          },
+          {
+            "type": "conditional_clause",
+            "named": true
+          },
+          {
+            "type": "empty",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "integer",
+            "named": true
+          },
+          {
+            "type": "long_denotation",
+            "named": true
+          },
+          {
+            "type": "loop_clause",
+            "named": true
+          },
+          {
+            "type": "nil",
+            "named": true
+          },
+          {
+            "type": "parallel_clause",
+            "named": true
+          },
+          {
+            "type": "real",
+            "named": true
+          },
+          {
+            "type": "skip",
+            "named": true
+          },
+          {
+            "type": "slice",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "call",
+    "named": true,
+    "fields": {
+      "arguments": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "arguments",
+            "named": true
+          }
+        ]
+      },
+      "function": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "access_clause",
+            "named": true
+          },
+          {
+            "type": "bits",
+            "named": true
+          },
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "brief_choice_clause",
+            "named": true
+          },
+          {
+            "type": "brief_selection",
+            "named": true
+          },
+          {
+            "type": "call",
+            "named": true
+          },
+          {
+            "type": "case_clause",
+            "named": true
+          },
+          {
+            "type": "cast",
+            "named": true
+          },
+          {
+            "type": "closed_clause",
+            "named": true
+          },
+          {
+            "type": "conditional_clause",
+            "named": true
+          },
+          {
+            "type": "empty",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "integer",
+            "named": true
+          },
+          {
+            "type": "long_denotation",
+            "named": true
+          },
+          {
+            "type": "loop_clause",
+            "named": true
+          },
+          {
+            "type": "nil",
+            "named": true
+          },
+          {
+            "type": "parallel_clause",
+            "named": true
+          },
+          {
+            "type": "real",
+            "named": true
+          },
+          {
+            "type": "skip",
+            "named": true
+          },
+          {
+            "type": "slice",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "case_clause",
+    "named": true,
+    "fields": {
+      "selector": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "enquiry_clause",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "in_part",
+          "named": true
+        },
+        {
+          "type": "ouse_part",
+          "named": true
+        },
+        {
+          "type": "out_part",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "cast",
+    "named": true,
+    "fields": {
+      "type": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "flexible_mode",
+            "named": true
+          },
+          {
+            "type": "mode_indication",
+            "named": true
+          },
+          {
+            "type": "primitive_mode",
+            "named": true
+          },
+          {
+            "type": "procedure_mode",
+            "named": true
+          },
+          {
+            "type": "reference_mode",
+            "named": true
+          },
+          {
+            "type": "row_mode",
+            "named": true
+          },
+          {
+            "type": "sized_mode",
+            "named": true
+          },
+          {
+            "type": "structure_mode",
+            "named": true
+          },
+          {
+            "type": "union_mode",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "access_clause",
+            "named": true
+          },
+          {
+            "type": "brief_choice_clause",
+            "named": true
+          },
+          {
+            "type": "case_clause",
+            "named": true
+          },
+          {
+            "type": "closed_clause",
+            "named": true
+          },
+          {
+            "type": "conditional_clause",
+            "named": true
+          },
+          {
+            "type": "loop_clause",
+            "named": true
+          },
+          {
+            "type": "parallel_clause",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "closed_clause",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "access_clause",
+          "named": true
+        },
+        {
+          "type": "assignation",
+          "named": true
+        },
+        {
+          "type": "bits",
+          "named": true
+        },
+        {
+          "type": "boolean",
+          "named": true
+        },
+        {
+          "type": "brief_choice_clause",
+          "named": true
+        },
+        {
+          "type": "brief_selection",
+          "named": true
+        },
+        {
+          "type": "call",
+          "named": true
+        },
+        {
+          "type": "case_clause",
+          "named": true
+        },
+        {
+          "type": "cast",
+          "named": true
+        },
+        {
+          "type": "closed_clause",
+          "named": true
+        },
+        {
+          "type": "completer",
+          "named": true
+        },
+        {
+          "type": "conditional_clause",
+          "named": true
+        },
+        {
+          "type": "conditional_formula",
+          "named": true
+        },
+        {
+          "type": "empty",
+          "named": true
+        },
+        {
+          "type": "formula",
+          "named": true
+        },
+        {
+          "type": "generator",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "identity_relation",
+          "named": true
+        },
+        {
+          "type": "integer",
+          "named": true
+        },
+        {
+          "type": "jump",
+          "named": true
+        },
+        {
+          "type": "labeled_unit",
+          "named": true
+        },
+        {
+          "type": "long_denotation",
+          "named": true
+        },
+        {
+          "type": "loop_clause",
+          "named": true
+        },
+        {
+          "type": "mode_declaration",
+          "named": true
+        },
+        {
+          "type": "module_declaration",
+          "named": true
+        },
+        {
+          "type": "nil",
+          "named": true
+        },
+        {
+          "type": "operation_declaration",
+          "named": true
+        },
+        {
+          "type": "parallel_clause",
+          "named": true
+        },
+        {
+          "type": "priority_declaration",
+          "named": true
+        },
+        {
+          "type": "procedure_declaration",
+          "named": true
+        },
+        {
+          "type": "real",
+          "named": true
+        },
+        {
+          "type": "routine_text",
+          "named": true
+        },
+        {
+          "type": "selection",
+          "named": true
+        },
+        {
+          "type": "skip",
+          "named": true
+        },
+        {
+          "type": "slice",
+          "named": true
+        },
+        {
+          "type": "specified_unit",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "variable_declaration",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "conditional_clause",
+    "named": true,
+    "fields": {
+      "condition": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "enquiry_clause",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "elif_part",
+          "named": true
+        },
+        {
+          "type": "else_part",
+          "named": true
+        },
+        {
+          "type": "then_part",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "conditional_formula",
+    "named": true,
+    "fields": {
+      "left": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "access_clause",
+            "named": true
+          },
+          {
+            "type": "bits",
+            "named": true
+          },
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "brief_choice_clause",
+            "named": true
+          },
+          {
+            "type": "brief_selection",
+            "named": true
+          },
+          {
+            "type": "call",
+            "named": true
+          },
+          {
+            "type": "case_clause",
+            "named": true
+          },
+          {
+            "type": "cast",
+            "named": true
+          },
+          {
+            "type": "closed_clause",
+            "named": true
+          },
+          {
+            "type": "conditional_clause",
+            "named": true
+          },
+          {
+            "type": "conditional_formula",
+            "named": true
+          },
+          {
+            "type": "empty",
+            "named": true
+          },
+          {
+            "type": "formula",
+            "named": true
+          },
+          {
+            "type": "generator",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "identity_relation",
+            "named": true
+          },
+          {
+            "type": "integer",
+            "named": true
+          },
+          {
+            "type": "long_denotation",
+            "named": true
+          },
+          {
+            "type": "loop_clause",
+            "named": true
+          },
+          {
+            "type": "nil",
+            "named": true
+          },
+          {
+            "type": "parallel_clause",
+            "named": true
+          },
+          {
+            "type": "real",
+            "named": true
+          },
+          {
+            "type": "selection",
+            "named": true
+          },
+          {
+            "type": "skip",
+            "named": true
+          },
+          {
+            "type": "slice",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          }
+        ]
+      },
+      "operator": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "andth",
+            "named": false
+          },
+          {
+            "type": "orel",
+            "named": false
+          }
+        ]
+      },
+      "right": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "access_clause",
+            "named": true
+          },
+          {
+            "type": "bits",
+            "named": true
+          },
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "brief_choice_clause",
+            "named": true
+          },
+          {
+            "type": "brief_selection",
+            "named": true
+          },
+          {
+            "type": "call",
+            "named": true
+          },
+          {
+            "type": "case_clause",
+            "named": true
+          },
+          {
+            "type": "cast",
+            "named": true
+          },
+          {
+            "type": "closed_clause",
+            "named": true
+          },
+          {
+            "type": "conditional_clause",
+            "named": true
+          },
+          {
+            "type": "empty",
+            "named": true
+          },
+          {
+            "type": "formula",
+            "named": true
+          },
+          {
+            "type": "generator",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "identity_relation",
+            "named": true
+          },
+          {
+            "type": "integer",
+            "named": true
+          },
+          {
+            "type": "long_denotation",
+            "named": true
+          },
+          {
+            "type": "loop_clause",
+            "named": true
+          },
+          {
+            "type": "nil",
+            "named": true
+          },
+          {
+            "type": "parallel_clause",
+            "named": true
+          },
+          {
+            "type": "real",
+            "named": true
+          },
+          {
+            "type": "selection",
+            "named": true
+          },
+          {
+            "type": "skip",
+            "named": true
+          },
+          {
+            "type": "slice",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "defining_identifier",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "access_clause",
+            "named": true
+          },
+          {
+            "type": "assignation",
+            "named": true
+          },
+          {
+            "type": "bits",
+            "named": true
+          },
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "brief_choice_clause",
+            "named": true
+          },
+          {
+            "type": "brief_selection",
+            "named": true
+          },
+          {
+            "type": "call",
+            "named": true
+          },
+          {
+            "type": "case_clause",
+            "named": true
+          },
+          {
+            "type": "cast",
+            "named": true
+          },
+          {
+            "type": "closed_clause",
+            "named": true
+          },
+          {
+            "type": "conditional_clause",
+            "named": true
+          },
+          {
+            "type": "conditional_formula",
+            "named": true
+          },
+          {
+            "type": "empty",
+            "named": true
+          },
+          {
+            "type": "formula",
+            "named": true
+          },
+          {
+            "type": "generator",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "identity_relation",
+            "named": true
+          },
+          {
+            "type": "integer",
+            "named": true
+          },
+          {
+            "type": "jump",
+            "named": true
+          },
+          {
+            "type": "long_denotation",
+            "named": true
+          },
+          {
+            "type": "loop_clause",
+            "named": true
+          },
+          {
+            "type": "nil",
+            "named": true
+          },
+          {
+            "type": "parallel_clause",
+            "named": true
+          },
+          {
+            "type": "real",
+            "named": true
+          },
+          {
+            "type": "routine_text",
+            "named": true
+          },
+          {
+            "type": "selection",
+            "named": true
+          },
+          {
+            "type": "skip",
+            "named": true
+          },
+          {
+            "type": "slice",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "do_part",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "access_clause",
+          "named": true
+        },
+        {
+          "type": "assignation",
+          "named": true
+        },
+        {
+          "type": "bits",
+          "named": true
+        },
+        {
+          "type": "boolean",
+          "named": true
+        },
+        {
+          "type": "brief_choice_clause",
+          "named": true
+        },
+        {
+          "type": "brief_selection",
+          "named": true
+        },
+        {
+          "type": "call",
+          "named": true
+        },
+        {
+          "type": "case_clause",
+          "named": true
+        },
+        {
+          "type": "cast",
+          "named": true
+        },
+        {
+          "type": "closed_clause",
+          "named": true
+        },
+        {
+          "type": "completer",
+          "named": true
+        },
+        {
+          "type": "conditional_clause",
+          "named": true
+        },
+        {
+          "type": "conditional_formula",
+          "named": true
+        },
+        {
+          "type": "empty",
+          "named": true
+        },
+        {
+          "type": "formula",
+          "named": true
+        },
+        {
+          "type": "generator",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "identity_relation",
+          "named": true
+        },
+        {
+          "type": "integer",
+          "named": true
+        },
+        {
+          "type": "jump",
+          "named": true
+        },
+        {
+          "type": "labeled_unit",
+          "named": true
+        },
+        {
+          "type": "long_denotation",
+          "named": true
+        },
+        {
+          "type": "loop_clause",
+          "named": true
+        },
+        {
+          "type": "mode_declaration",
+          "named": true
+        },
+        {
+          "type": "module_declaration",
+          "named": true
+        },
+        {
+          "type": "nil",
+          "named": true
+        },
+        {
+          "type": "operation_declaration",
+          "named": true
+        },
+        {
+          "type": "parallel_clause",
+          "named": true
+        },
+        {
+          "type": "priority_declaration",
+          "named": true
+        },
+        {
+          "type": "procedure_declaration",
+          "named": true
+        },
+        {
+          "type": "real",
+          "named": true
+        },
+        {
+          "type": "routine_text",
+          "named": true
+        },
+        {
+          "type": "selection",
+          "named": true
+        },
+        {
+          "type": "skip",
+          "named": true
+        },
+        {
+          "type": "slice",
+          "named": true
+        },
+        {
+          "type": "specified_unit",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "variable_declaration",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "elif_part",
+    "named": true,
+    "fields": {
+      "condition": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "enquiry_clause",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "then_part",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "else_part",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "access_clause",
+          "named": true
+        },
+        {
+          "type": "assignation",
+          "named": true
+        },
+        {
+          "type": "bits",
+          "named": true
+        },
+        {
+          "type": "boolean",
+          "named": true
+        },
+        {
+          "type": "brief_choice_clause",
+          "named": true
+        },
+        {
+          "type": "brief_selection",
+          "named": true
+        },
+        {
+          "type": "call",
+          "named": true
+        },
+        {
+          "type": "case_clause",
+          "named": true
+        },
+        {
+          "type": "cast",
+          "named": true
+        },
+        {
+          "type": "closed_clause",
+          "named": true
+        },
+        {
+          "type": "completer",
+          "named": true
+        },
+        {
+          "type": "conditional_clause",
+          "named": true
+        },
+        {
+          "type": "conditional_formula",
+          "named": true
+        },
+        {
+          "type": "empty",
+          "named": true
+        },
+        {
+          "type": "formula",
+          "named": true
+        },
+        {
+          "type": "generator",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "identity_relation",
+          "named": true
+        },
+        {
+          "type": "integer",
+          "named": true
+        },
+        {
+          "type": "jump",
+          "named": true
+        },
+        {
+          "type": "labeled_unit",
+          "named": true
+        },
+        {
+          "type": "long_denotation",
+          "named": true
+        },
+        {
+          "type": "loop_clause",
+          "named": true
+        },
+        {
+          "type": "mode_declaration",
+          "named": true
+        },
+        {
+          "type": "module_declaration",
+          "named": true
+        },
+        {
+          "type": "nil",
+          "named": true
+        },
+        {
+          "type": "operation_declaration",
+          "named": true
+        },
+        {
+          "type": "parallel_clause",
+          "named": true
+        },
+        {
+          "type": "priority_declaration",
+          "named": true
+        },
+        {
+          "type": "procedure_declaration",
+          "named": true
+        },
+        {
+          "type": "real",
+          "named": true
+        },
+        {
+          "type": "routine_text",
+          "named": true
+        },
+        {
+          "type": "selection",
+          "named": true
+        },
+        {
+          "type": "skip",
+          "named": true
+        },
+        {
+          "type": "slice",
+          "named": true
+        },
+        {
+          "type": "specified_unit",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "variable_declaration",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "enquiry_clause",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "access_clause",
+          "named": true
+        },
+        {
+          "type": "assignation",
+          "named": true
+        },
+        {
+          "type": "bits",
+          "named": true
+        },
+        {
+          "type": "boolean",
+          "named": true
+        },
+        {
+          "type": "brief_choice_clause",
+          "named": true
+        },
+        {
+          "type": "brief_selection",
+          "named": true
+        },
+        {
+          "type": "call",
+          "named": true
+        },
+        {
+          "type": "case_clause",
+          "named": true
+        },
+        {
+          "type": "cast",
+          "named": true
+        },
+        {
+          "type": "closed_clause",
+          "named": true
+        },
+        {
+          "type": "completer",
+          "named": true
+        },
+        {
+          "type": "conditional_clause",
+          "named": true
+        },
+        {
+          "type": "conditional_formula",
+          "named": true
+        },
+        {
+          "type": "empty",
+          "named": true
+        },
+        {
+          "type": "formula",
+          "named": true
+        },
+        {
+          "type": "generator",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "identity_relation",
+          "named": true
+        },
+        {
+          "type": "integer",
+          "named": true
+        },
+        {
+          "type": "jump",
+          "named": true
+        },
+        {
+          "type": "labeled_unit",
+          "named": true
+        },
+        {
+          "type": "long_denotation",
+          "named": true
+        },
+        {
+          "type": "loop_clause",
+          "named": true
+        },
+        {
+          "type": "mode_declaration",
+          "named": true
+        },
+        {
+          "type": "module_declaration",
+          "named": true
+        },
+        {
+          "type": "nil",
+          "named": true
+        },
+        {
+          "type": "operation_declaration",
+          "named": true
+        },
+        {
+          "type": "parallel_clause",
+          "named": true
+        },
+        {
+          "type": "priority_declaration",
+          "named": true
+        },
+        {
+          "type": "procedure_declaration",
+          "named": true
+        },
+        {
+          "type": "real",
+          "named": true
+        },
+        {
+          "type": "routine_text",
+          "named": true
+        },
+        {
+          "type": "selection",
+          "named": true
+        },
+        {
+          "type": "skip",
+          "named": true
+        },
+        {
+          "type": "slice",
+          "named": true
+        },
+        {
+          "type": "specified_unit",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "variable_declaration",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "field_declaration",
+    "named": true,
+    "fields": {
+      "type": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "flexible_mode",
+            "named": true
+          },
+          {
+            "type": "mode_indication",
+            "named": true
+          },
+          {
+            "type": "primitive_mode",
+            "named": true
+          },
+          {
+            "type": "procedure_mode",
+            "named": true
+          },
+          {
+            "type": "reference_mode",
+            "named": true
+          },
+          {
+            "type": "row_mode",
+            "named": true
+          },
+          {
+            "type": "sized_mode",
+            "named": true
+          },
+          {
+            "type": "structure_mode",
+            "named": true
+          },
+          {
+            "type": "union_mode",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "field_name",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "flexible_mode",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "flexible_mode",
+          "named": true
+        },
+        {
+          "type": "mode_indication",
+          "named": true
+        },
+        {
+          "type": "primitive_mode",
+          "named": true
+        },
+        {
+          "type": "procedure_mode",
+          "named": true
+        },
+        {
+          "type": "reference_mode",
+          "named": true
+        },
+        {
+          "type": "row_mode",
+          "named": true
+        },
+        {
+          "type": "sized_mode",
+          "named": true
+        },
+        {
+          "type": "structure_mode",
+          "named": true
+        },
+        {
+          "type": "union_mode",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "formula",
+    "named": true,
+    "fields": {
+      "left": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "access_clause",
+            "named": true
+          },
+          {
+            "type": "bits",
+            "named": true
+          },
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "brief_choice_clause",
+            "named": true
+          },
+          {
+            "type": "brief_selection",
+            "named": true
+          },
+          {
+            "type": "call",
+            "named": true
+          },
+          {
+            "type": "case_clause",
+            "named": true
+          },
+          {
+            "type": "cast",
+            "named": true
+          },
+          {
+            "type": "closed_clause",
+            "named": true
+          },
+          {
+            "type": "conditional_clause",
+            "named": true
+          },
+          {
+            "type": "empty",
+            "named": true
+          },
+          {
+            "type": "formula",
+            "named": true
+          },
+          {
+            "type": "generator",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "integer",
+            "named": true
+          },
+          {
+            "type": "long_denotation",
+            "named": true
+          },
+          {
+            "type": "loop_clause",
+            "named": true
+          },
+          {
+            "type": "nil",
+            "named": true
+          },
+          {
+            "type": "parallel_clause",
+            "named": true
+          },
+          {
+            "type": "real",
+            "named": true
+          },
+          {
+            "type": "selection",
+            "named": true
+          },
+          {
+            "type": "skip",
+            "named": true
+          },
+          {
+            "type": "slice",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          }
+        ]
+      },
+      "operand": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "access_clause",
+            "named": true
+          },
+          {
+            "type": "bits",
+            "named": true
+          },
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "brief_choice_clause",
+            "named": true
+          },
+          {
+            "type": "brief_selection",
+            "named": true
+          },
+          {
+            "type": "call",
+            "named": true
+          },
+          {
+            "type": "case_clause",
+            "named": true
+          },
+          {
+            "type": "cast",
+            "named": true
+          },
+          {
+            "type": "closed_clause",
+            "named": true
+          },
+          {
+            "type": "conditional_clause",
+            "named": true
+          },
+          {
+            "type": "empty",
+            "named": true
+          },
+          {
+            "type": "formula",
+            "named": true
+          },
+          {
+            "type": "generator",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "integer",
+            "named": true
+          },
+          {
+            "type": "long_denotation",
+            "named": true
+          },
+          {
+            "type": "loop_clause",
+            "named": true
+          },
+          {
+            "type": "nil",
+            "named": true
+          },
+          {
+            "type": "parallel_clause",
+            "named": true
+          },
+          {
+            "type": "real",
+            "named": true
+          },
+          {
+            "type": "selection",
+            "named": true
+          },
+          {
+            "type": "skip",
+            "named": true
+          },
+          {
+            "type": "slice",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          }
+        ]
+      },
+      "operator": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "=",
+            "named": false
+          },
+          {
+            "type": "operator",
+            "named": true
+          },
+          {
+            "type": "operator_indication",
+            "named": true
+          },
+          {
+            "type": "operator_word",
+            "named": true
+          },
+          {
+            "type": "~",
+            "named": false
+          }
+        ]
+      },
+      "right": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "access_clause",
+            "named": true
+          },
+          {
+            "type": "bits",
+            "named": true
+          },
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "brief_choice_clause",
+            "named": true
+          },
+          {
+            "type": "brief_selection",
+            "named": true
+          },
+          {
+            "type": "call",
+            "named": true
+          },
+          {
+            "type": "case_clause",
+            "named": true
+          },
+          {
+            "type": "cast",
+            "named": true
+          },
+          {
+            "type": "closed_clause",
+            "named": true
+          },
+          {
+            "type": "conditional_clause",
+            "named": true
+          },
+          {
+            "type": "empty",
+            "named": true
+          },
+          {
+            "type": "formula",
+            "named": true
+          },
+          {
+            "type": "generator",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "integer",
+            "named": true
+          },
+          {
+            "type": "long_denotation",
+            "named": true
+          },
+          {
+            "type": "loop_clause",
+            "named": true
+          },
+          {
+            "type": "nil",
+            "named": true
+          },
+          {
+            "type": "parallel_clause",
+            "named": true
+          },
+          {
+            "type": "real",
+            "named": true
+          },
+          {
+            "type": "selection",
+            "named": true
+          },
+          {
+            "type": "skip",
+            "named": true
+          },
+          {
+            "type": "slice",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "generator",
+    "named": true,
+    "fields": {
+      "type": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "flexible_mode",
+            "named": true
+          },
+          {
+            "type": "mode_indication",
+            "named": true
+          },
+          {
+            "type": "primitive_mode",
+            "named": true
+          },
+          {
+            "type": "procedure_mode",
+            "named": true
+          },
+          {
+            "type": "reference_mode",
+            "named": true
+          },
+          {
+            "type": "row_mode",
+            "named": true
+          },
+          {
+            "type": "sized_mode",
+            "named": true
+          },
+          {
+            "type": "structure_mode",
+            "named": true
+          },
+          {
+            "type": "union_mode",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "identity_relation",
+    "named": true,
+    "fields": {
+      "left": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "access_clause",
+            "named": true
+          },
+          {
+            "type": "bits",
+            "named": true
+          },
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "brief_choice_clause",
+            "named": true
+          },
+          {
+            "type": "brief_selection",
+            "named": true
+          },
+          {
+            "type": "call",
+            "named": true
+          },
+          {
+            "type": "case_clause",
+            "named": true
+          },
+          {
+            "type": "cast",
+            "named": true
+          },
+          {
+            "type": "closed_clause",
+            "named": true
+          },
+          {
+            "type": "conditional_clause",
+            "named": true
+          },
+          {
+            "type": "empty",
+            "named": true
+          },
+          {
+            "type": "formula",
+            "named": true
+          },
+          {
+            "type": "generator",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "integer",
+            "named": true
+          },
+          {
+            "type": "long_denotation",
+            "named": true
+          },
+          {
+            "type": "loop_clause",
+            "named": true
+          },
+          {
+            "type": "nil",
+            "named": true
+          },
+          {
+            "type": "parallel_clause",
+            "named": true
+          },
+          {
+            "type": "real",
+            "named": true
+          },
+          {
+            "type": "selection",
+            "named": true
+          },
+          {
+            "type": "skip",
+            "named": true
+          },
+          {
+            "type": "slice",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          }
+        ]
+      },
+      "operator": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": ":/=:",
+            "named": false
+          },
+          {
+            "type": ":=:",
+            "named": false
+          },
+          {
+            "type": "is",
+            "named": false
+          },
+          {
+            "type": "isnt",
+            "named": false
+          }
+        ]
+      },
+      "right": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "access_clause",
+            "named": true
+          },
+          {
+            "type": "bits",
+            "named": true
+          },
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "brief_choice_clause",
+            "named": true
+          },
+          {
+            "type": "brief_selection",
+            "named": true
+          },
+          {
+            "type": "call",
+            "named": true
+          },
+          {
+            "type": "case_clause",
+            "named": true
+          },
+          {
+            "type": "cast",
+            "named": true
+          },
+          {
+            "type": "closed_clause",
+            "named": true
+          },
+          {
+            "type": "conditional_clause",
+            "named": true
+          },
+          {
+            "type": "empty",
+            "named": true
+          },
+          {
+            "type": "formula",
+            "named": true
+          },
+          {
+            "type": "generator",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "integer",
+            "named": true
+          },
+          {
+            "type": "long_denotation",
+            "named": true
+          },
+          {
+            "type": "loop_clause",
+            "named": true
+          },
+          {
+            "type": "nil",
+            "named": true
+          },
+          {
+            "type": "parallel_clause",
+            "named": true
+          },
+          {
+            "type": "real",
+            "named": true
+          },
+          {
+            "type": "selection",
+            "named": true
+          },
+          {
+            "type": "skip",
+            "named": true
+          },
+          {
+            "type": "slice",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "in_part",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "access_clause",
+          "named": true
+        },
+        {
+          "type": "assignation",
+          "named": true
+        },
+        {
+          "type": "bits",
+          "named": true
+        },
+        {
+          "type": "boolean",
+          "named": true
+        },
+        {
+          "type": "brief_choice_clause",
+          "named": true
+        },
+        {
+          "type": "brief_selection",
+          "named": true
+        },
+        {
+          "type": "call",
+          "named": true
+        },
+        {
+          "type": "case_clause",
+          "named": true
+        },
+        {
+          "type": "cast",
+          "named": true
+        },
+        {
+          "type": "closed_clause",
+          "named": true
+        },
+        {
+          "type": "completer",
+          "named": true
+        },
+        {
+          "type": "conditional_clause",
+          "named": true
+        },
+        {
+          "type": "conditional_formula",
+          "named": true
+        },
+        {
+          "type": "empty",
+          "named": true
+        },
+        {
+          "type": "formula",
+          "named": true
+        },
+        {
+          "type": "generator",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "identity_relation",
+          "named": true
+        },
+        {
+          "type": "integer",
+          "named": true
+        },
+        {
+          "type": "jump",
+          "named": true
+        },
+        {
+          "type": "labeled_unit",
+          "named": true
+        },
+        {
+          "type": "long_denotation",
+          "named": true
+        },
+        {
+          "type": "loop_clause",
+          "named": true
+        },
+        {
+          "type": "mode_declaration",
+          "named": true
+        },
+        {
+          "type": "module_declaration",
+          "named": true
+        },
+        {
+          "type": "nil",
+          "named": true
+        },
+        {
+          "type": "operation_declaration",
+          "named": true
+        },
+        {
+          "type": "parallel_clause",
+          "named": true
+        },
+        {
+          "type": "priority_declaration",
+          "named": true
+        },
+        {
+          "type": "procedure_declaration",
+          "named": true
+        },
+        {
+          "type": "real",
+          "named": true
+        },
+        {
+          "type": "routine_text",
+          "named": true
+        },
+        {
+          "type": "selection",
+          "named": true
+        },
+        {
+          "type": "skip",
+          "named": true
+        },
+        {
+          "type": "slice",
+          "named": true
+        },
+        {
+          "type": "specified_unit",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "variable_declaration",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "indexer",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "access_clause",
+          "named": true
+        },
+        {
+          "type": "assignation",
+          "named": true
+        },
+        {
+          "type": "bits",
+          "named": true
+        },
+        {
+          "type": "boolean",
+          "named": true
+        },
+        {
+          "type": "brief_choice_clause",
+          "named": true
+        },
+        {
+          "type": "brief_selection",
+          "named": true
+        },
+        {
+          "type": "call",
+          "named": true
+        },
+        {
+          "type": "case_clause",
+          "named": true
+        },
+        {
+          "type": "cast",
+          "named": true
+        },
+        {
+          "type": "closed_clause",
+          "named": true
+        },
+        {
+          "type": "conditional_clause",
+          "named": true
+        },
+        {
+          "type": "conditional_formula",
+          "named": true
+        },
+        {
+          "type": "empty",
+          "named": true
+        },
+        {
+          "type": "formula",
+          "named": true
+        },
+        {
+          "type": "generator",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "identity_relation",
+          "named": true
+        },
+        {
+          "type": "integer",
+          "named": true
+        },
+        {
+          "type": "jump",
+          "named": true
+        },
+        {
+          "type": "long_denotation",
+          "named": true
+        },
+        {
+          "type": "loop_clause",
+          "named": true
+        },
+        {
+          "type": "nil",
+          "named": true
+        },
+        {
+          "type": "parallel_clause",
+          "named": true
+        },
+        {
+          "type": "real",
+          "named": true
+        },
+        {
+          "type": "routine_text",
+          "named": true
+        },
+        {
+          "type": "selection",
+          "named": true
+        },
+        {
+          "type": "skip",
+          "named": true
+        },
+        {
+          "type": "slice",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "trimmer",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "jump",
+    "named": true,
+    "fields": {
+      "label": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "label",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "labeled_unit",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "access_clause",
+          "named": true
+        },
+        {
+          "type": "assignation",
+          "named": true
+        },
+        {
+          "type": "bits",
+          "named": true
+        },
+        {
+          "type": "boolean",
+          "named": true
+        },
+        {
+          "type": "brief_choice_clause",
+          "named": true
+        },
+        {
+          "type": "brief_selection",
+          "named": true
+        },
+        {
+          "type": "call",
+          "named": true
+        },
+        {
+          "type": "case_clause",
+          "named": true
+        },
+        {
+          "type": "cast",
+          "named": true
+        },
+        {
+          "type": "closed_clause",
+          "named": true
+        },
+        {
+          "type": "conditional_clause",
+          "named": true
+        },
+        {
+          "type": "conditional_formula",
+          "named": true
+        },
+        {
+          "type": "empty",
+          "named": true
+        },
+        {
+          "type": "formula",
+          "named": true
+        },
+        {
+          "type": "generator",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "identity_relation",
+          "named": true
+        },
+        {
+          "type": "integer",
+          "named": true
+        },
+        {
+          "type": "jump",
+          "named": true
+        },
+        {
+          "type": "label",
+          "named": true
+        },
+        {
+          "type": "labeled_unit",
+          "named": true
+        },
+        {
+          "type": "long_denotation",
+          "named": true
+        },
+        {
+          "type": "loop_clause",
+          "named": true
+        },
+        {
+          "type": "nil",
+          "named": true
+        },
+        {
+          "type": "parallel_clause",
+          "named": true
+        },
+        {
+          "type": "real",
+          "named": true
+        },
+        {
+          "type": "routine_text",
+          "named": true
+        },
+        {
+          "type": "selection",
+          "named": true
+        },
+        {
+          "type": "skip",
+          "named": true
+        },
+        {
+          "type": "slice",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "long_denotation",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "bits",
+          "named": true
+        },
+        {
+          "type": "integer",
+          "named": true
+        },
+        {
+          "type": "real",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "loop_clause",
+    "named": true,
+    "fields": {
+      "by": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "access_clause",
+            "named": true
+          },
+          {
+            "type": "assignation",
+            "named": true
+          },
+          {
+            "type": "bits",
+            "named": true
+          },
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "brief_choice_clause",
+            "named": true
+          },
+          {
+            "type": "brief_selection",
+            "named": true
+          },
+          {
+            "type": "call",
+            "named": true
+          },
+          {
+            "type": "case_clause",
+            "named": true
+          },
+          {
+            "type": "cast",
+            "named": true
+          },
+          {
+            "type": "closed_clause",
+            "named": true
+          },
+          {
+            "type": "conditional_clause",
+            "named": true
+          },
+          {
+            "type": "conditional_formula",
+            "named": true
+          },
+          {
+            "type": "empty",
+            "named": true
+          },
+          {
+            "type": "formula",
+            "named": true
+          },
+          {
+            "type": "generator",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "identity_relation",
+            "named": true
+          },
+          {
+            "type": "integer",
+            "named": true
+          },
+          {
+            "type": "jump",
+            "named": true
+          },
+          {
+            "type": "long_denotation",
+            "named": true
+          },
+          {
+            "type": "loop_clause",
+            "named": true
+          },
+          {
+            "type": "nil",
+            "named": true
+          },
+          {
+            "type": "parallel_clause",
+            "named": true
+          },
+          {
+            "type": "real",
+            "named": true
+          },
+          {
+            "type": "routine_text",
+            "named": true
+          },
+          {
+            "type": "selection",
+            "named": true
+          },
+          {
+            "type": "skip",
+            "named": true
+          },
+          {
+            "type": "slice",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          }
+        ]
+      },
+      "condition": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "enquiry_clause",
+            "named": true
+          }
+        ]
+      },
+      "counter": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "from": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "access_clause",
+            "named": true
+          },
+          {
+            "type": "assignation",
+            "named": true
+          },
+          {
+            "type": "bits",
+            "named": true
+          },
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "brief_choice_clause",
+            "named": true
+          },
+          {
+            "type": "brief_selection",
+            "named": true
+          },
+          {
+            "type": "call",
+            "named": true
+          },
+          {
+            "type": "case_clause",
+            "named": true
+          },
+          {
+            "type": "cast",
+            "named": true
+          },
+          {
+            "type": "closed_clause",
+            "named": true
+          },
+          {
+            "type": "conditional_clause",
+            "named": true
+          },
+          {
+            "type": "conditional_formula",
+            "named": true
+          },
+          {
+            "type": "empty",
+            "named": true
+          },
+          {
+            "type": "formula",
+            "named": true
+          },
+          {
+            "type": "generator",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "identity_relation",
+            "named": true
+          },
+          {
+            "type": "integer",
+            "named": true
+          },
+          {
+            "type": "jump",
+            "named": true
+          },
+          {
+            "type": "long_denotation",
+            "named": true
+          },
+          {
+            "type": "loop_clause",
+            "named": true
+          },
+          {
+            "type": "nil",
+            "named": true
+          },
+          {
+            "type": "parallel_clause",
+            "named": true
+          },
+          {
+            "type": "real",
+            "named": true
+          },
+          {
+            "type": "routine_text",
+            "named": true
+          },
+          {
+            "type": "selection",
+            "named": true
+          },
+          {
+            "type": "skip",
+            "named": true
+          },
+          {
+            "type": "slice",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          }
+        ]
+      },
+      "to": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "access_clause",
+            "named": true
+          },
+          {
+            "type": "assignation",
+            "named": true
+          },
+          {
+            "type": "bits",
+            "named": true
+          },
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "brief_choice_clause",
+            "named": true
+          },
+          {
+            "type": "brief_selection",
+            "named": true
+          },
+          {
+            "type": "call",
+            "named": true
+          },
+          {
+            "type": "case_clause",
+            "named": true
+          },
+          {
+            "type": "cast",
+            "named": true
+          },
+          {
+            "type": "closed_clause",
+            "named": true
+          },
+          {
+            "type": "conditional_clause",
+            "named": true
+          },
+          {
+            "type": "conditional_formula",
+            "named": true
+          },
+          {
+            "type": "empty",
+            "named": true
+          },
+          {
+            "type": "formula",
+            "named": true
+          },
+          {
+            "type": "generator",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "identity_relation",
+            "named": true
+          },
+          {
+            "type": "integer",
+            "named": true
+          },
+          {
+            "type": "jump",
+            "named": true
+          },
+          {
+            "type": "long_denotation",
+            "named": true
+          },
+          {
+            "type": "loop_clause",
+            "named": true
+          },
+          {
+            "type": "nil",
+            "named": true
+          },
+          {
+            "type": "parallel_clause",
+            "named": true
+          },
+          {
+            "type": "real",
+            "named": true
+          },
+          {
+            "type": "routine_text",
+            "named": true
+          },
+          {
+            "type": "selection",
+            "named": true
+          },
+          {
+            "type": "skip",
+            "named": true
+          },
+          {
+            "type": "slice",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "do_part",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "mode_declaration",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "mode_definition",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "mode_definition",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "mode_indication",
+            "named": true
+          },
+          {
+            "type": "operator_indication",
+            "named": true
+          }
+        ]
+      },
+      "type": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "flexible_mode",
+            "named": true
+          },
+          {
+            "type": "mode_indication",
+            "named": true
+          },
+          {
+            "type": "primitive_mode",
+            "named": true
+          },
+          {
+            "type": "procedure_mode",
+            "named": true
+          },
+          {
+            "type": "reference_mode",
+            "named": true
+          },
+          {
+            "type": "row_mode",
+            "named": true
+          },
+          {
+            "type": "sized_mode",
+            "named": true
+          },
+          {
+            "type": "structure_mode",
+            "named": true
+          },
+          {
+            "type": "union_mode",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "module_declaration",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "module_definition",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "module_definition",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "mode_indication",
+            "named": true
+          },
+          {
+            "type": "operator_indication",
+            "named": true
+          }
+        ]
+      },
+      "prelude": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": ",",
+            "named": false
+          },
+          {
+            "type": ";",
+            "named": false
+          },
+          {
+            "type": "access_clause",
+            "named": true
+          },
+          {
+            "type": "assignation",
+            "named": true
+          },
+          {
+            "type": "bits",
+            "named": true
+          },
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "brief_choice_clause",
+            "named": true
+          },
+          {
+            "type": "brief_selection",
+            "named": true
+          },
+          {
+            "type": "call",
+            "named": true
+          },
+          {
+            "type": "case_clause",
+            "named": true
+          },
+          {
+            "type": "cast",
+            "named": true
+          },
+          {
+            "type": "closed_clause",
+            "named": true
+          },
+          {
+            "type": "completer",
+            "named": true
+          },
+          {
+            "type": "conditional_clause",
+            "named": true
+          },
+          {
+            "type": "conditional_formula",
+            "named": true
+          },
+          {
+            "type": "empty",
+            "named": true
+          },
+          {
+            "type": "formula",
+            "named": true
+          },
+          {
+            "type": "generator",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "identity_relation",
+            "named": true
+          },
+          {
+            "type": "integer",
+            "named": true
+          },
+          {
+            "type": "jump",
+            "named": true
+          },
+          {
+            "type": "labeled_unit",
+            "named": true
+          },
+          {
+            "type": "long_denotation",
+            "named": true
+          },
+          {
+            "type": "loop_clause",
+            "named": true
+          },
+          {
+            "type": "mode_declaration",
+            "named": true
+          },
+          {
+            "type": "module_declaration",
+            "named": true
+          },
+          {
+            "type": "nil",
+            "named": true
+          },
+          {
+            "type": "operation_declaration",
+            "named": true
+          },
+          {
+            "type": "parallel_clause",
+            "named": true
+          },
+          {
+            "type": "priority_declaration",
+            "named": true
+          },
+          {
+            "type": "procedure_declaration",
+            "named": true
+          },
+          {
+            "type": "real",
+            "named": true
+          },
+          {
+            "type": "routine_text",
+            "named": true
+          },
+          {
+            "type": "selection",
+            "named": true
+          },
+          {
+            "type": "skip",
+            "named": true
+          },
+          {
+            "type": "slice",
+            "named": true
+          },
+          {
+            "type": "specified_unit",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          },
+          {
+            "type": "variable_declaration",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "postlude",
+          "named": true
+        },
+        {
+          "type": "revelation",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "operation_declaration",
+    "named": true,
+    "fields": {
+      "type": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "operator_plan",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "operation_definition",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "operation_definition",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "=",
+            "named": false
+          },
+          {
+            "type": "operator",
+            "named": true
+          },
+          {
+            "type": "operator_indication",
+            "named": true
+          },
+          {
+            "type": "operator_word",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "access_clause",
+            "named": true
+          },
+          {
+            "type": "assignation",
+            "named": true
+          },
+          {
+            "type": "bits",
+            "named": true
+          },
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "brief_choice_clause",
+            "named": true
+          },
+          {
+            "type": "brief_selection",
+            "named": true
+          },
+          {
+            "type": "call",
+            "named": true
+          },
+          {
+            "type": "case_clause",
+            "named": true
+          },
+          {
+            "type": "cast",
+            "named": true
+          },
+          {
+            "type": "closed_clause",
+            "named": true
+          },
+          {
+            "type": "conditional_clause",
+            "named": true
+          },
+          {
+            "type": "conditional_formula",
+            "named": true
+          },
+          {
+            "type": "empty",
+            "named": true
+          },
+          {
+            "type": "formula",
+            "named": true
+          },
+          {
+            "type": "generator",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "identity_relation",
+            "named": true
+          },
+          {
+            "type": "integer",
+            "named": true
+          },
+          {
+            "type": "jump",
+            "named": true
+          },
+          {
+            "type": "long_denotation",
+            "named": true
+          },
+          {
+            "type": "loop_clause",
+            "named": true
+          },
+          {
+            "type": "nil",
+            "named": true
+          },
+          {
+            "type": "parallel_clause",
+            "named": true
+          },
+          {
+            "type": "real",
+            "named": true
+          },
+          {
+            "type": "routine_text",
+            "named": true
+          },
+          {
+            "type": "selection",
+            "named": true
+          },
+          {
+            "type": "skip",
+            "named": true
+          },
+          {
+            "type": "slice",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "operator_plan",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "flexible_mode",
+          "named": true
+        },
+        {
+          "type": "mode_indication",
+          "named": true
+        },
+        {
+          "type": "primitive_mode",
+          "named": true
+        },
+        {
+          "type": "procedure_mode",
+          "named": true
+        },
+        {
+          "type": "reference_mode",
+          "named": true
+        },
+        {
+          "type": "row_mode",
+          "named": true
+        },
+        {
+          "type": "sized_mode",
+          "named": true
+        },
+        {
+          "type": "structure_mode",
+          "named": true
+        },
+        {
+          "type": "union_mode",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "ouse_part",
+    "named": true,
+    "fields": {
+      "selector": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "enquiry_clause",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "in_part",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "out_part",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "access_clause",
+          "named": true
+        },
+        {
+          "type": "assignation",
+          "named": true
+        },
+        {
+          "type": "bits",
+          "named": true
+        },
+        {
+          "type": "boolean",
+          "named": true
+        },
+        {
+          "type": "brief_choice_clause",
+          "named": true
+        },
+        {
+          "type": "brief_selection",
+          "named": true
+        },
+        {
+          "type": "call",
+          "named": true
+        },
+        {
+          "type": "case_clause",
+          "named": true
+        },
+        {
+          "type": "cast",
+          "named": true
+        },
+        {
+          "type": "closed_clause",
+          "named": true
+        },
+        {
+          "type": "completer",
+          "named": true
+        },
+        {
+          "type": "conditional_clause",
+          "named": true
+        },
+        {
+          "type": "conditional_formula",
+          "named": true
+        },
+        {
+          "type": "empty",
+          "named": true
+        },
+        {
+          "type": "formula",
+          "named": true
+        },
+        {
+          "type": "generator",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "identity_relation",
+          "named": true
+        },
+        {
+          "type": "integer",
+          "named": true
+        },
+        {
+          "type": "jump",
+          "named": true
+        },
+        {
+          "type": "labeled_unit",
+          "named": true
+        },
+        {
+          "type": "long_denotation",
+          "named": true
+        },
+        {
+          "type": "loop_clause",
+          "named": true
+        },
+        {
+          "type": "mode_declaration",
+          "named": true
+        },
+        {
+          "type": "module_declaration",
+          "named": true
+        },
+        {
+          "type": "nil",
+          "named": true
+        },
+        {
+          "type": "operation_declaration",
+          "named": true
+        },
+        {
+          "type": "parallel_clause",
+          "named": true
+        },
+        {
+          "type": "priority_declaration",
+          "named": true
+        },
+        {
+          "type": "procedure_declaration",
+          "named": true
+        },
+        {
+          "type": "real",
+          "named": true
+        },
+        {
+          "type": "routine_text",
+          "named": true
+        },
+        {
+          "type": "selection",
+          "named": true
+        },
+        {
+          "type": "skip",
+          "named": true
+        },
+        {
+          "type": "slice",
+          "named": true
+        },
+        {
+          "type": "specified_unit",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "variable_declaration",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "parallel_clause",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "closed_clause",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "parameter",
+    "named": true,
+    "fields": {
+      "type": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "flexible_mode",
+            "named": true
+          },
+          {
+            "type": "mode_indication",
+            "named": true
+          },
+          {
+            "type": "primitive_mode",
+            "named": true
+          },
+          {
+            "type": "procedure_mode",
+            "named": true
+          },
+          {
+            "type": "reference_mode",
+            "named": true
+          },
+          {
+            "type": "row_mode",
+            "named": true
+          },
+          {
+            "type": "sized_mode",
+            "named": true
+          },
+          {
+            "type": "structure_mode",
+            "named": true
+          },
+          {
+            "type": "union_mode",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "parameter_name",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "parameter_list",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "parameter",
+          "named": true
+        },
+        {
+          "type": "parameter_name",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "postlude",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "access_clause",
+          "named": true
+        },
+        {
+          "type": "assignation",
+          "named": true
+        },
+        {
+          "type": "bits",
+          "named": true
+        },
+        {
+          "type": "boolean",
+          "named": true
+        },
+        {
+          "type": "brief_choice_clause",
+          "named": true
+        },
+        {
+          "type": "brief_selection",
+          "named": true
+        },
+        {
+          "type": "call",
+          "named": true
+        },
+        {
+          "type": "case_clause",
+          "named": true
+        },
+        {
+          "type": "cast",
+          "named": true
+        },
+        {
+          "type": "closed_clause",
+          "named": true
+        },
+        {
+          "type": "completer",
+          "named": true
+        },
+        {
+          "type": "conditional_clause",
+          "named": true
+        },
+        {
+          "type": "conditional_formula",
+          "named": true
+        },
+        {
+          "type": "empty",
+          "named": true
+        },
+        {
+          "type": "formula",
+          "named": true
+        },
+        {
+          "type": "generator",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "identity_relation",
+          "named": true
+        },
+        {
+          "type": "integer",
+          "named": true
+        },
+        {
+          "type": "jump",
+          "named": true
+        },
+        {
+          "type": "labeled_unit",
+          "named": true
+        },
+        {
+          "type": "long_denotation",
+          "named": true
+        },
+        {
+          "type": "loop_clause",
+          "named": true
+        },
+        {
+          "type": "mode_declaration",
+          "named": true
+        },
+        {
+          "type": "module_declaration",
+          "named": true
+        },
+        {
+          "type": "nil",
+          "named": true
+        },
+        {
+          "type": "operation_declaration",
+          "named": true
+        },
+        {
+          "type": "parallel_clause",
+          "named": true
+        },
+        {
+          "type": "priority_declaration",
+          "named": true
+        },
+        {
+          "type": "procedure_declaration",
+          "named": true
+        },
+        {
+          "type": "real",
+          "named": true
+        },
+        {
+          "type": "routine_text",
+          "named": true
+        },
+        {
+          "type": "selection",
+          "named": true
+        },
+        {
+          "type": "skip",
+          "named": true
+        },
+        {
+          "type": "slice",
+          "named": true
+        },
+        {
+          "type": "specified_unit",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "variable_declaration",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "primitive_mode",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "priority_declaration",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "priority_definition",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "priority_definition",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "=",
+            "named": false
+          },
+          {
+            "type": "operator",
+            "named": true
+          },
+          {
+            "type": "operator_indication",
+            "named": true
+          },
+          {
+            "type": "operator_word",
+            "named": true
+          }
+        ]
+      },
+      "priority": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "integer",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "procedure_declaration",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "procedure_definition",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "procedure_definition",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "access_clause",
+            "named": true
+          },
+          {
+            "type": "assignation",
+            "named": true
+          },
+          {
+            "type": "bits",
+            "named": true
+          },
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "brief_choice_clause",
+            "named": true
+          },
+          {
+            "type": "brief_selection",
+            "named": true
+          },
+          {
+            "type": "call",
+            "named": true
+          },
+          {
+            "type": "case_clause",
+            "named": true
+          },
+          {
+            "type": "cast",
+            "named": true
+          },
+          {
+            "type": "closed_clause",
+            "named": true
+          },
+          {
+            "type": "conditional_clause",
+            "named": true
+          },
+          {
+            "type": "conditional_formula",
+            "named": true
+          },
+          {
+            "type": "empty",
+            "named": true
+          },
+          {
+            "type": "formula",
+            "named": true
+          },
+          {
+            "type": "generator",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "identity_relation",
+            "named": true
+          },
+          {
+            "type": "integer",
+            "named": true
+          },
+          {
+            "type": "jump",
+            "named": true
+          },
+          {
+            "type": "long_denotation",
+            "named": true
+          },
+          {
+            "type": "loop_clause",
+            "named": true
+          },
+          {
+            "type": "nil",
+            "named": true
+          },
+          {
+            "type": "parallel_clause",
+            "named": true
+          },
+          {
+            "type": "real",
+            "named": true
+          },
+          {
+            "type": "routine_text",
+            "named": true
+          },
+          {
+            "type": "selection",
+            "named": true
+          },
+          {
+            "type": "skip",
+            "named": true
+          },
+          {
+            "type": "slice",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "procedure_mode",
+    "named": true,
+    "fields": {
+      "result": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "flexible_mode",
+            "named": true
+          },
+          {
+            "type": "mode_indication",
+            "named": true
+          },
+          {
+            "type": "primitive_mode",
+            "named": true
+          },
+          {
+            "type": "procedure_mode",
+            "named": true
+          },
+          {
+            "type": "reference_mode",
+            "named": true
+          },
+          {
+            "type": "row_mode",
+            "named": true
+          },
+          {
+            "type": "sized_mode",
+            "named": true
+          },
+          {
+            "type": "structure_mode",
+            "named": true
+          },
+          {
+            "type": "union_mode",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "flexible_mode",
+          "named": true
+        },
+        {
+          "type": "mode_indication",
+          "named": true
+        },
+        {
+          "type": "primitive_mode",
+          "named": true
+        },
+        {
+          "type": "procedure_mode",
+          "named": true
+        },
+        {
+          "type": "reference_mode",
+          "named": true
+        },
+        {
+          "type": "row_mode",
+          "named": true
+        },
+        {
+          "type": "sized_mode",
+          "named": true
+        },
+        {
+          "type": "structure_mode",
+          "named": true
+        },
+        {
+          "type": "union_mode",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "reference_mode",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "flexible_mode",
+          "named": true
+        },
+        {
+          "type": "mode_indication",
+          "named": true
+        },
+        {
+          "type": "primitive_mode",
+          "named": true
+        },
+        {
+          "type": "procedure_mode",
+          "named": true
+        },
+        {
+          "type": "reference_mode",
+          "named": true
+        },
+        {
+          "type": "row_mode",
+          "named": true
+        },
+        {
+          "type": "sized_mode",
+          "named": true
+        },
+        {
+          "type": "structure_mode",
+          "named": true
+        },
+        {
+          "type": "union_mode",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "revelation",
+    "named": true,
+    "fields": {
+      "module": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "mode_indication",
+            "named": true
+          },
+          {
+            "type": "operator_indication",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "routine_text",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "access_clause",
+            "named": true
+          },
+          {
+            "type": "assignation",
+            "named": true
+          },
+          {
+            "type": "bits",
+            "named": true
+          },
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "brief_choice_clause",
+            "named": true
+          },
+          {
+            "type": "brief_selection",
+            "named": true
+          },
+          {
+            "type": "call",
+            "named": true
+          },
+          {
+            "type": "case_clause",
+            "named": true
+          },
+          {
+            "type": "cast",
+            "named": true
+          },
+          {
+            "type": "closed_clause",
+            "named": true
+          },
+          {
+            "type": "conditional_clause",
+            "named": true
+          },
+          {
+            "type": "conditional_formula",
+            "named": true
+          },
+          {
+            "type": "empty",
+            "named": true
+          },
+          {
+            "type": "formula",
+            "named": true
+          },
+          {
+            "type": "generator",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "identity_relation",
+            "named": true
+          },
+          {
+            "type": "integer",
+            "named": true
+          },
+          {
+            "type": "jump",
+            "named": true
+          },
+          {
+            "type": "long_denotation",
+            "named": true
+          },
+          {
+            "type": "loop_clause",
+            "named": true
+          },
+          {
+            "type": "nil",
+            "named": true
+          },
+          {
+            "type": "parallel_clause",
+            "named": true
+          },
+          {
+            "type": "real",
+            "named": true
+          },
+          {
+            "type": "routine_text",
+            "named": true
+          },
+          {
+            "type": "selection",
+            "named": true
+          },
+          {
+            "type": "skip",
+            "named": true
+          },
+          {
+            "type": "slice",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          }
+        ]
+      },
+      "parameters": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "parameter_list",
+            "named": true
+          }
+        ]
+      },
+      "result": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "flexible_mode",
+            "named": true
+          },
+          {
+            "type": "mode_indication",
+            "named": true
+          },
+          {
+            "type": "primitive_mode",
+            "named": true
+          },
+          {
+            "type": "procedure_mode",
+            "named": true
+          },
+          {
+            "type": "reference_mode",
+            "named": true
+          },
+          {
+            "type": "row_mode",
+            "named": true
+          },
+          {
+            "type": "sized_mode",
+            "named": true
+          },
+          {
+            "type": "structure_mode",
+            "named": true
+          },
+          {
+            "type": "union_mode",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "row_mode",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "bounds",
+          "named": true
+        },
+        {
+          "type": "flexible_mode",
+          "named": true
+        },
+        {
+          "type": "mode_indication",
+          "named": true
+        },
+        {
+          "type": "primitive_mode",
+          "named": true
+        },
+        {
+          "type": "procedure_mode",
+          "named": true
+        },
+        {
+          "type": "reference_mode",
+          "named": true
+        },
+        {
+          "type": "row_mode",
+          "named": true
+        },
+        {
+          "type": "sized_mode",
+          "named": true
+        },
+        {
+          "type": "structure_mode",
+          "named": true
+        },
+        {
+          "type": "union_mode",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "selection",
+    "named": true,
+    "fields": {
+      "field": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "field_name",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "access_clause",
+            "named": true
+          },
+          {
+            "type": "bits",
+            "named": true
+          },
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "brief_choice_clause",
+            "named": true
+          },
+          {
+            "type": "brief_selection",
+            "named": true
+          },
+          {
+            "type": "call",
+            "named": true
+          },
+          {
+            "type": "case_clause",
+            "named": true
+          },
+          {
+            "type": "cast",
+            "named": true
+          },
+          {
+            "type": "closed_clause",
+            "named": true
+          },
+          {
+            "type": "conditional_clause",
+            "named": true
+          },
+          {
+            "type": "empty",
+            "named": true
+          },
+          {
+            "type": "generator",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "integer",
+            "named": true
+          },
+          {
+            "type": "long_denotation",
+            "named": true
+          },
+          {
+            "type": "loop_clause",
+            "named": true
+          },
+          {
+            "type": "nil",
+            "named": true
+          },
+          {
+            "type": "parallel_clause",
+            "named": true
+          },
+          {
+            "type": "real",
+            "named": true
+          },
+          {
+            "type": "selection",
+            "named": true
+          },
+          {
+            "type": "skip",
+            "named": true
+          },
+          {
+            "type": "slice",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "sized_mode",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "primitive_mode",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "skip",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "slice",
+    "named": true,
+    "fields": {
+      "index": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "indexer",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "access_clause",
+            "named": true
+          },
+          {
+            "type": "bits",
+            "named": true
+          },
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "brief_choice_clause",
+            "named": true
+          },
+          {
+            "type": "brief_selection",
+            "named": true
+          },
+          {
+            "type": "call",
+            "named": true
+          },
+          {
+            "type": "case_clause",
+            "named": true
+          },
+          {
+            "type": "cast",
+            "named": true
+          },
+          {
+            "type": "closed_clause",
+            "named": true
+          },
+          {
+            "type": "conditional_clause",
+            "named": true
+          },
+          {
+            "type": "empty",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "integer",
+            "named": true
+          },
+          {
+            "type": "long_denotation",
+            "named": true
+          },
+          {
+            "type": "loop_clause",
+            "named": true
+          },
+          {
+            "type": "nil",
+            "named": true
+          },
+          {
+            "type": "parallel_clause",
+            "named": true
+          },
+          {
+            "type": "real",
+            "named": true
+          },
+          {
+            "type": "skip",
+            "named": true
+          },
+          {
+            "type": "slice",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "source_file",
+    "named": true,
+    "root": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "access_clause",
+          "named": true
+        },
+        {
+          "type": "assignation",
+          "named": true
+        },
+        {
+          "type": "bits",
+          "named": true
+        },
+        {
+          "type": "boolean",
+          "named": true
+        },
+        {
+          "type": "brief_choice_clause",
+          "named": true
+        },
+        {
+          "type": "brief_selection",
+          "named": true
+        },
+        {
+          "type": "call",
+          "named": true
+        },
+        {
+          "type": "case_clause",
+          "named": true
+        },
+        {
+          "type": "cast",
+          "named": true
+        },
+        {
+          "type": "closed_clause",
+          "named": true
+        },
+        {
+          "type": "completer",
+          "named": true
+        },
+        {
+          "type": "conditional_clause",
+          "named": true
+        },
+        {
+          "type": "conditional_formula",
+          "named": true
+        },
+        {
+          "type": "empty",
+          "named": true
+        },
+        {
+          "type": "formula",
+          "named": true
+        },
+        {
+          "type": "generator",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "identity_relation",
+          "named": true
+        },
+        {
+          "type": "integer",
+          "named": true
+        },
+        {
+          "type": "jump",
+          "named": true
+        },
+        {
+          "type": "labeled_unit",
+          "named": true
+        },
+        {
+          "type": "long_denotation",
+          "named": true
+        },
+        {
+          "type": "loop_clause",
+          "named": true
+        },
+        {
+          "type": "mode_declaration",
+          "named": true
+        },
+        {
+          "type": "module_declaration",
+          "named": true
+        },
+        {
+          "type": "nil",
+          "named": true
+        },
+        {
+          "type": "operation_declaration",
+          "named": true
+        },
+        {
+          "type": "parallel_clause",
+          "named": true
+        },
+        {
+          "type": "priority_declaration",
+          "named": true
+        },
+        {
+          "type": "procedure_declaration",
+          "named": true
+        },
+        {
+          "type": "real",
+          "named": true
+        },
+        {
+          "type": "routine_text",
+          "named": true
+        },
+        {
+          "type": "selection",
+          "named": true
+        },
+        {
+          "type": "skip",
+          "named": true
+        },
+        {
+          "type": "slice",
+          "named": true
+        },
+        {
+          "type": "specified_unit",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "variable_declaration",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "specification",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "type": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "flexible_mode",
+            "named": true
+          },
+          {
+            "type": "mode_indication",
+            "named": true
+          },
+          {
+            "type": "primitive_mode",
+            "named": true
+          },
+          {
+            "type": "procedure_mode",
+            "named": true
+          },
+          {
+            "type": "reference_mode",
+            "named": true
+          },
+          {
+            "type": "row_mode",
+            "named": true
+          },
+          {
+            "type": "sized_mode",
+            "named": true
+          },
+          {
+            "type": "structure_mode",
+            "named": true
+          },
+          {
+            "type": "union_mode",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "specified_unit",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "access_clause",
+            "named": true
+          },
+          {
+            "type": "assignation",
+            "named": true
+          },
+          {
+            "type": "bits",
+            "named": true
+          },
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "brief_choice_clause",
+            "named": true
+          },
+          {
+            "type": "brief_selection",
+            "named": true
+          },
+          {
+            "type": "call",
+            "named": true
+          },
+          {
+            "type": "case_clause",
+            "named": true
+          },
+          {
+            "type": "cast",
+            "named": true
+          },
+          {
+            "type": "closed_clause",
+            "named": true
+          },
+          {
+            "type": "conditional_clause",
+            "named": true
+          },
+          {
+            "type": "conditional_formula",
+            "named": true
+          },
+          {
+            "type": "empty",
+            "named": true
+          },
+          {
+            "type": "formula",
+            "named": true
+          },
+          {
+            "type": "generator",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "identity_relation",
+            "named": true
+          },
+          {
+            "type": "integer",
+            "named": true
+          },
+          {
+            "type": "jump",
+            "named": true
+          },
+          {
+            "type": "long_denotation",
+            "named": true
+          },
+          {
+            "type": "loop_clause",
+            "named": true
+          },
+          {
+            "type": "nil",
+            "named": true
+          },
+          {
+            "type": "parallel_clause",
+            "named": true
+          },
+          {
+            "type": "real",
+            "named": true
+          },
+          {
+            "type": "routine_text",
+            "named": true
+          },
+          {
+            "type": "selection",
+            "named": true
+          },
+          {
+            "type": "skip",
+            "named": true
+          },
+          {
+            "type": "slice",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "specification",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "string",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "escape_sequence",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "structure_mode",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "field_declaration",
+          "named": true
+        },
+        {
+          "type": "field_name",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "then_part",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "access_clause",
+          "named": true
+        },
+        {
+          "type": "assignation",
+          "named": true
+        },
+        {
+          "type": "bits",
+          "named": true
+        },
+        {
+          "type": "boolean",
+          "named": true
+        },
+        {
+          "type": "brief_choice_clause",
+          "named": true
+        },
+        {
+          "type": "brief_selection",
+          "named": true
+        },
+        {
+          "type": "call",
+          "named": true
+        },
+        {
+          "type": "case_clause",
+          "named": true
+        },
+        {
+          "type": "cast",
+          "named": true
+        },
+        {
+          "type": "closed_clause",
+          "named": true
+        },
+        {
+          "type": "completer",
+          "named": true
+        },
+        {
+          "type": "conditional_clause",
+          "named": true
+        },
+        {
+          "type": "conditional_formula",
+          "named": true
+        },
+        {
+          "type": "empty",
+          "named": true
+        },
+        {
+          "type": "formula",
+          "named": true
+        },
+        {
+          "type": "generator",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "identity_relation",
+          "named": true
+        },
+        {
+          "type": "integer",
+          "named": true
+        },
+        {
+          "type": "jump",
+          "named": true
+        },
+        {
+          "type": "labeled_unit",
+          "named": true
+        },
+        {
+          "type": "long_denotation",
+          "named": true
+        },
+        {
+          "type": "loop_clause",
+          "named": true
+        },
+        {
+          "type": "mode_declaration",
+          "named": true
+        },
+        {
+          "type": "module_declaration",
+          "named": true
+        },
+        {
+          "type": "nil",
+          "named": true
+        },
+        {
+          "type": "operation_declaration",
+          "named": true
+        },
+        {
+          "type": "parallel_clause",
+          "named": true
+        },
+        {
+          "type": "priority_declaration",
+          "named": true
+        },
+        {
+          "type": "procedure_declaration",
+          "named": true
+        },
+        {
+          "type": "real",
+          "named": true
+        },
+        {
+          "type": "routine_text",
+          "named": true
+        },
+        {
+          "type": "selection",
+          "named": true
+        },
+        {
+          "type": "skip",
+          "named": true
+        },
+        {
+          "type": "slice",
+          "named": true
+        },
+        {
+          "type": "specified_unit",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "variable_declaration",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "trimmer",
+    "named": true,
+    "fields": {
+      "lower": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "access_clause",
+            "named": true
+          },
+          {
+            "type": "assignation",
+            "named": true
+          },
+          {
+            "type": "bits",
+            "named": true
+          },
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "brief_choice_clause",
+            "named": true
+          },
+          {
+            "type": "brief_selection",
+            "named": true
+          },
+          {
+            "type": "call",
+            "named": true
+          },
+          {
+            "type": "case_clause",
+            "named": true
+          },
+          {
+            "type": "cast",
+            "named": true
+          },
+          {
+            "type": "closed_clause",
+            "named": true
+          },
+          {
+            "type": "conditional_clause",
+            "named": true
+          },
+          {
+            "type": "conditional_formula",
+            "named": true
+          },
+          {
+            "type": "empty",
+            "named": true
+          },
+          {
+            "type": "formula",
+            "named": true
+          },
+          {
+            "type": "generator",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "identity_relation",
+            "named": true
+          },
+          {
+            "type": "integer",
+            "named": true
+          },
+          {
+            "type": "jump",
+            "named": true
+          },
+          {
+            "type": "long_denotation",
+            "named": true
+          },
+          {
+            "type": "loop_clause",
+            "named": true
+          },
+          {
+            "type": "nil",
+            "named": true
+          },
+          {
+            "type": "parallel_clause",
+            "named": true
+          },
+          {
+            "type": "real",
+            "named": true
+          },
+          {
+            "type": "routine_text",
+            "named": true
+          },
+          {
+            "type": "selection",
+            "named": true
+          },
+          {
+            "type": "skip",
+            "named": true
+          },
+          {
+            "type": "slice",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          }
+        ]
+      },
+      "revised": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "access_clause",
+            "named": true
+          },
+          {
+            "type": "assignation",
+            "named": true
+          },
+          {
+            "type": "bits",
+            "named": true
+          },
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "brief_choice_clause",
+            "named": true
+          },
+          {
+            "type": "brief_selection",
+            "named": true
+          },
+          {
+            "type": "call",
+            "named": true
+          },
+          {
+            "type": "case_clause",
+            "named": true
+          },
+          {
+            "type": "cast",
+            "named": true
+          },
+          {
+            "type": "closed_clause",
+            "named": true
+          },
+          {
+            "type": "conditional_clause",
+            "named": true
+          },
+          {
+            "type": "conditional_formula",
+            "named": true
+          },
+          {
+            "type": "empty",
+            "named": true
+          },
+          {
+            "type": "formula",
+            "named": true
+          },
+          {
+            "type": "generator",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "identity_relation",
+            "named": true
+          },
+          {
+            "type": "integer",
+            "named": true
+          },
+          {
+            "type": "jump",
+            "named": true
+          },
+          {
+            "type": "long_denotation",
+            "named": true
+          },
+          {
+            "type": "loop_clause",
+            "named": true
+          },
+          {
+            "type": "nil",
+            "named": true
+          },
+          {
+            "type": "parallel_clause",
+            "named": true
+          },
+          {
+            "type": "real",
+            "named": true
+          },
+          {
+            "type": "routine_text",
+            "named": true
+          },
+          {
+            "type": "selection",
+            "named": true
+          },
+          {
+            "type": "skip",
+            "named": true
+          },
+          {
+            "type": "slice",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          }
+        ]
+      },
+      "upper": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "access_clause",
+            "named": true
+          },
+          {
+            "type": "assignation",
+            "named": true
+          },
+          {
+            "type": "bits",
+            "named": true
+          },
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "brief_choice_clause",
+            "named": true
+          },
+          {
+            "type": "brief_selection",
+            "named": true
+          },
+          {
+            "type": "call",
+            "named": true
+          },
+          {
+            "type": "case_clause",
+            "named": true
+          },
+          {
+            "type": "cast",
+            "named": true
+          },
+          {
+            "type": "closed_clause",
+            "named": true
+          },
+          {
+            "type": "conditional_clause",
+            "named": true
+          },
+          {
+            "type": "conditional_formula",
+            "named": true
+          },
+          {
+            "type": "empty",
+            "named": true
+          },
+          {
+            "type": "formula",
+            "named": true
+          },
+          {
+            "type": "generator",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "identity_relation",
+            "named": true
+          },
+          {
+            "type": "integer",
+            "named": true
+          },
+          {
+            "type": "jump",
+            "named": true
+          },
+          {
+            "type": "long_denotation",
+            "named": true
+          },
+          {
+            "type": "loop_clause",
+            "named": true
+          },
+          {
+            "type": "nil",
+            "named": true
+          },
+          {
+            "type": "parallel_clause",
+            "named": true
+          },
+          {
+            "type": "real",
+            "named": true
+          },
+          {
+            "type": "routine_text",
+            "named": true
+          },
+          {
+            "type": "selection",
+            "named": true
+          },
+          {
+            "type": "skip",
+            "named": true
+          },
+          {
+            "type": "slice",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "union_mode",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "flexible_mode",
+          "named": true
+        },
+        {
+          "type": "mode_indication",
+          "named": true
+        },
+        {
+          "type": "primitive_mode",
+          "named": true
+        },
+        {
+          "type": "procedure_mode",
+          "named": true
+        },
+        {
+          "type": "reference_mode",
+          "named": true
+        },
+        {
+          "type": "row_mode",
+          "named": true
+        },
+        {
+          "type": "sized_mode",
+          "named": true
+        },
+        {
+          "type": "structure_mode",
+          "named": true
+        },
+        {
+          "type": "union_mode",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "variable_declaration",
+    "named": true,
+    "fields": {
+      "type": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "flexible_mode",
+            "named": true
+          },
+          {
+            "type": "mode_indication",
+            "named": true
+          },
+          {
+            "type": "primitive_mode",
+            "named": true
+          },
+          {
+            "type": "procedure_mode",
+            "named": true
+          },
+          {
+            "type": "reference_mode",
+            "named": true
+          },
+          {
+            "type": "row_mode",
+            "named": true
+          },
+          {
+            "type": "sized_mode",
+            "named": true
+          },
+          {
+            "type": "structure_mode",
+            "named": true
+          },
+          {
+            "type": "union_mode",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "defining_identifier",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "\"",
+    "named": false
+  },
+  {
+    "type": "'",
+    "named": false
+  },
+  {
+    "type": "(",
+    "named": false
+  },
+  {
+    "type": ")",
+    "named": false
+  },
+  {
+    "type": ",",
+    "named": false
+  },
+  {
+    "type": ":",
+    "named": false
+  },
+  {
+    "type": ":/=:",
+    "named": false
+  },
+  {
+    "type": ":=",
+    "named": false
+  },
+  {
+    "type": ":=:",
+    "named": false
+  },
+  {
+    "type": ";",
+    "named": false
+  },
+  {
+    "type": "=",
+    "named": false
+  },
+  {
+    "type": "@",
+    "named": false
+  },
+  {
+    "type": "[",
+    "named": false
+  },
+  {
+    "type": "]",
+    "named": false
+  },
+  {
+    "type": "access",
+    "named": false
+  },
+  {
+    "type": "andth",
+    "named": false
+  },
+  {
+    "type": "at",
+    "named": false
+  },
+  {
+    "type": "begin",
+    "named": false
+  },
+  {
+    "type": "bits",
+    "named": false
+  },
+  {
+    "type": "bits",
+    "named": true
+  },
+  {
+    "type": "bool",
+    "named": false
+  },
+  {
+    "type": "by",
+    "named": false
+  },
+  {
+    "type": "bytes",
+    "named": false
+  },
+  {
+    "type": "case",
+    "named": false
+  },
+  {
+    "type": "channel",
+    "named": false
+  },
+  {
+    "type": "char",
+    "named": false
+  },
+  {
+    "type": "comment",
+    "named": true,
+    "extra": true
+  },
+  {
+    "type": "compl",
+    "named": false
+  },
+  {
+    "type": "completer",
+    "named": true
+  },
+  {
+    "type": "def",
+    "named": false
+  },
+  {
+    "type": "do",
+    "named": false
+  },
+  {
+    "type": "elif",
+    "named": false
+  },
+  {
+    "type": "else",
+    "named": false
+  },
+  {
+    "type": "empty",
+    "named": true
+  },
+  {
+    "type": "end",
+    "named": false
+  },
+  {
+    "type": "esac",
+    "named": false
+  },
+  {
+    "type": "escape_sequence",
+    "named": true
+  },
+  {
+    "type": "false",
+    "named": false
+  },
+  {
+    "type": "fed",
+    "named": false
+  },
+  {
+    "type": "fi",
+    "named": false
+  },
+  {
+    "type": "field_name",
+    "named": true
+  },
+  {
+    "type": "file",
+    "named": false
+  },
+  {
+    "type": "flex",
+    "named": false
+  },
+  {
+    "type": "for",
+    "named": false
+  },
+  {
+    "type": "format",
+    "named": false
+  },
+  {
+    "type": "from",
+    "named": false
+  },
+  {
+    "type": "go",
+    "named": false
+  },
+  {
+    "type": "goto",
+    "named": false
+  },
+  {
+    "type": "heap",
+    "named": false
+  },
+  {
+    "type": "identifier",
+    "named": true
+  },
+  {
+    "type": "if",
+    "named": false
+  },
+  {
+    "type": "in",
+    "named": false
+  },
+  {
+    "type": "int",
+    "named": false
+  },
+  {
+    "type": "integer",
+    "named": true
+  },
+  {
+    "type": "is",
+    "named": false
+  },
+  {
+    "type": "isnt",
+    "named": false
+  },
+  {
+    "type": "loc",
+    "named": false
+  },
+  {
+    "type": "long",
+    "named": false
+  },
+  {
+    "type": "mode",
+    "named": false
+  },
+  {
+    "type": "mode_indication",
+    "named": true
+  },
+  {
+    "type": "module",
+    "named": false
+  },
+  {
+    "type": "nil",
+    "named": true
+  },
+  {
+    "type": "od",
+    "named": false
+  },
+  {
+    "type": "of",
+    "named": false
+  },
+  {
+    "type": "op",
+    "named": false
+  },
+  {
+    "type": "operator",
+    "named": true
+  },
+  {
+    "type": "operator_indication",
+    "named": true
+  },
+  {
+    "type": "operator_word",
+    "named": true
+  },
+  {
+    "type": "orel",
+    "named": false
+  },
+  {
+    "type": "ouse",
+    "named": false
+  },
+  {
+    "type": "out",
+    "named": false
+  },
+  {
+    "type": "par",
+    "named": false
+  },
+  {
+    "type": "parameter_name",
+    "named": true
+  },
+  {
+    "type": "postlude",
+    "named": false
+  },
+  {
+    "type": "pragmat",
+    "named": true,
+    "extra": true
+  },
+  {
+    "type": "prio",
+    "named": false
+  },
+  {
+    "type": "proc",
+    "named": false
+  },
+  {
+    "type": "pub",
+    "named": false
+  },
+  {
+    "type": "real",
+    "named": true
+  },
+  {
+    "type": "real",
+    "named": false
+  },
+  {
+    "type": "ref",
+    "named": false
+  },
+  {
+    "type": "sema",
+    "named": false
+  },
+  {
+    "type": "short",
+    "named": false
+  },
+  {
+    "type": "skip",
+    "named": false
+  },
+  {
+    "type": "string",
+    "named": false
+  },
+  {
+    "type": "struct",
+    "named": false
+  },
+  {
+    "type": "then",
+    "named": false
+  },
+  {
+    "type": "to",
+    "named": false
+  },
+  {
+    "type": "true",
+    "named": false
+  },
+  {
+    "type": "union",
+    "named": false
+  },
+  {
+    "type": "void",
+    "named": false
+  },
+  {
+    "type": "while",
+    "named": false
+  },
+  {
+    "type": "|",
+    "named": false
+  },
+  {
+    "type": "|:",
+    "named": false
+  },
+  {
+    "type": "~",
+    "named": false
+  }
+]

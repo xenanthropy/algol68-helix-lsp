@@ -1,0 +1,11 @@
+{ GNU Algol 68 modules: definition modules and access clauses. }
+module Counter =
+def
+   pub int count := 0;
+   pub proc bump = void: count +:= 1;
+   pub proc current = int: count;
+   pr include "helpers.a68" pr
+   skip
+postlude
+   print (("final count: ", count, newline))
+fed

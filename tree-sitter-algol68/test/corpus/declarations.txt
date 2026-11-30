@@ -1,0 +1,359 @@
+============================================================
+Mode declarations
+============================================================
+
+mode Point = struct (real x, y), List = ref Node;
+mode Shape = union (Circle, Square)
+
+---
+
+(source_file
+  (mode_declaration
+    (mode_definition
+      (mode_indication)
+      (structure_mode
+        (field_declaration
+          (primitive_mode)
+          (field_name))
+        (field_name)))
+    (mode_definition
+      (mode_indication)
+      (reference_mode
+        (mode_indication))))
+  (mode_declaration
+    (mode_definition
+      (mode_indication)
+      (union_mode
+        (mode_indication)
+        (mode_indication)))))
+
+============================================================
+Identity and variable declarations
+============================================================
+
+real pi = 3.14159, e = 2.71828;
+int count := 0, limit;
+heap Node n;
+loc int tmp := 1
+
+---
+
+(source_file
+  (variable_declaration
+    (primitive_mode)
+    (defining_identifier
+      (identifier)
+      (real))
+    (defining_identifier
+      (identifier)
+      (real)))
+  (variable_declaration
+    (primitive_mode)
+    (defining_identifier
+      (identifier)
+      (integer))
+    (defining_identifier
+      (identifier)))
+  (variable_declaration
+    (mode_indication)
+    (defining_identifier
+      (identifier)))
+  (variable_declaration
+    (primitive_mode)
+    (defining_identifier
+      (identifier)
+      (integer))))
+
+============================================================
+Row declarers
+============================================================
+
+[1:n] int a;
+flex [1:0] char buf := "";
+[,] real grid = m;
+[] int xs = (1, 2, 3)
+
+---
+
+(source_file
+  (variable_declaration
+    (row_mode
+      (bounds
+        (bound
+          (integer)
+          (identifier)))
+      (primitive_mode))
+    (defining_identifier
+      (identifier)))
+  (variable_declaration
+    (flexible_mode
+      (row_mode
+        (bounds
+          (bound
+            (integer)
+            (integer)))
+        (primitive_mode)))
+    (defining_identifier
+      (identifier)
+      (string)))
+  (variable_declaration
+    (row_mode
+      (bounds)
+      (primitive_mode))
+    (defining_identifier
+      (identifier)
+      (identifier)))
+  (variable_declaration
+    (row_mode
+      (bounds)
+      (primitive_mode))
+    (defining_identifier
+      (identifier)
+      (closed_clause
+        (integer)
+        (integer)
+        (integer)))))
+
+============================================================
+Reference and procedure declarers
+============================================================
+
+ref int r = x;
+proc (int, real) bool p := q;
+ref [] proc void handlers
+
+---
+
+(source_file
+  (variable_declaration
+    (reference_mode
+      (primitive_mode))
+    (defining_identifier
+      (identifier)
+      (identifier)))
+  (variable_declaration
+    (procedure_mode
+      (primitive_mode)
+      (primitive_mode)
+      (primitive_mode))
+    (defining_identifier
+      (identifier)
+      (identifier)))
+  (variable_declaration
+    (reference_mode
+      (row_mode
+        (bounds)
+        (procedure_mode
+          (primitive_mode))))
+    (defining_identifier
+      (identifier))))
+
+============================================================
+Procedure declarations
+============================================================
+
+proc square = (int n) int: n * n;
+proc greet = void: print ("hi");
+proc add = (int a, b, real c) real: a + b + c
+
+---
+
+(source_file
+  (procedure_declaration
+    (procedure_definition
+      (identifier)
+      (routine_text
+        (parameter_list
+          (parameter
+            (primitive_mode)
+            (parameter_name)))
+        (primitive_mode)
+        (formula
+          (identifier)
+          (operator)
+          (identifier)))))
+  (procedure_declaration
+    (procedure_definition
+      (identifier)
+      (routine_text
+        (primitive_mode)
+        (call
+          (identifier)
+          (arguments
+            (string))))))
+  (procedure_declaration
+    (procedure_definition
+      (identifier)
+      (routine_text
+        (parameter_list
+          (parameter
+            (primitive_mode)
+            (parameter_name))
+          (parameter_name)
+          (parameter
+            (primitive_mode)
+            (parameter_name)))
+        (primitive_mode)
+        (formula
+          (formula
+            (identifier)
+            (operator)
+            (identifier))
+          (operator)
+          (identifier))))))
+
+============================================================
+Operator and priority declarations
+============================================================
+
+prio MAX = 9, +* = 6;
+op MAX = (int a, b) int: (a > b | a | b);
+op + = (Point a, b) Point: (x of a + x of b, y of a + y of b);
+op abs = (Point p) real: sqrt (x of p ** 2 + y of p ** 2)
+
+---
+
+(source_file
+  (priority_declaration
+    (priority_definition
+      (operator_indication)
+      (integer))
+    (priority_definition
+      (operator)
+      (integer)))
+  (operation_declaration
+    (operation_definition
+      (operator_indication)
+      (routine_text
+        (parameter_list
+          (parameter
+            (primitive_mode)
+            (parameter_name))
+          (parameter_name))
+        (primitive_mode)
+        (brief_choice_clause
+          (enquiry_clause
+            (formula
+              (identifier)
+              (operator)
+              (identifier)))
+          (identifier)
+          (identifier)))))
+  (operation_declaration
+    (operation_definition
+      (operator)
+      (routine_text
+        (parameter_list
+          (parameter
+            (mode_indication)
+            (parameter_name))
+          (parameter_name))
+        (mode_indication)
+        (closed_clause
+          (formula
+            (selection
+              (field_name)
+              (identifier))
+            (operator)
+            (selection
+              (field_name)
+              (identifier)))
+          (formula
+            (selection
+              (field_name)
+              (identifier))
+            (operator)
+            (selection
+              (field_name)
+              (identifier)))))))
+  (operation_declaration
+    (operation_definition
+      (operator_word)
+      (routine_text
+        (parameter_list
+          (parameter
+            (mode_indication)
+            (parameter_name)))
+        (primitive_mode)
+        (call
+          (identifier)
+          (arguments
+            (formula
+              (formula
+                (formula
+                  (selection
+                    (field_name)
+                    (identifier))
+                  (operator)
+                  (integer))
+                (operator)
+                (selection
+                  (field_name)
+                  (identifier)))
+              (operator)
+              (integer))))))))
+
+============================================================
+Public declarations
+============================================================
+
+pub int counter := 0;
+pub proc reset = void: counter := 0;
+pub mode Id = int
+
+---
+
+(source_file
+  (variable_declaration
+    (primitive_mode)
+    (defining_identifier
+      (identifier)
+      (integer)))
+  (procedure_declaration
+    (procedure_definition
+      (identifier)
+      (routine_text
+        (primitive_mode)
+        (assignation
+          (identifier)
+          (integer)))))
+  (mode_declaration
+    (mode_definition
+      (mode_indication)
+      (primitive_mode))))
+
+============================================================
+Module declaration
+============================================================
+
+module Stack =
+access Lists, pub Util
+def
+   pub proc push = (int x) void: skip;
+   skip
+postlude
+   skip
+fed
+
+---
+
+(source_file
+  (module_declaration
+    (module_definition
+      (mode_indication)
+      (revelation
+        (mode_indication)
+        (mode_indication))
+      (procedure_declaration
+        (procedure_definition
+          (identifier)
+          (routine_text
+            (parameter_list
+              (parameter
+                (primitive_mode)
+                (parameter_name)))
+            (primitive_mode)
+            (skip))))
+      (skip)
+      (postlude
+        (skip)))))

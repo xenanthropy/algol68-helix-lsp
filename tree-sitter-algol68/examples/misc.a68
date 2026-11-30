@@ -1,0 +1,22 @@
+{ References, heap generators, brief selection, casts and nested { comments } . }
+begin
+   mode Node = struct (int value, ref Node next);
+   ref Node list := nil;
+   for i to 5
+   do
+      list := heap Node := (i, list)
+   od;
+   ref Node cur := list;
+   while cur isnt nil
+   do
+      print ((cur'value, " "));
+      cur := next of cur
+   od;
+   proc (int) int twice = (int v) int: v * 2;
+   real half = real (1) / 2;
+   flex [1:0] char buf := "";
+   loc int tmp := twice (21);
+   ref int alias = tmp;
+   par (print ("a"), print ("b"));
+   access Counter (bump; print (current))
+end

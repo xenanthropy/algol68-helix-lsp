@@ -1,0 +1,5 @@
+{ A module that uses another one. }
+module Report = access Counter
+def
+   pub proc show = void: print ((current, newline))
+fed

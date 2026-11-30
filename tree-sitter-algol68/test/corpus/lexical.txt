@@ -1,0 +1,139 @@
+============================================================
+Nested comments
+============================================================
+
+{ outer { inner } still outer } skip
+
+---
+
+(source_file
+  (comment)
+  (skip))
+
+============================================================
+Comment with keywords and quotes inside
+============================================================
+
+{ begin "not a string" end } skip
+
+---
+
+(source_file
+  (comment)
+  (skip))
+
+============================================================
+Pragmats
+============================================================
+
+pr include "lib.a68" pr
+pragmat something else pragmat
+skip
+
+---
+
+(source_file
+  (pragmat)
+  (pragmat)
+  (skip))
+
+============================================================
+Identifier starting with pr is not a pragmat
+============================================================
+
+print (prime)
+
+---
+
+(source_file
+  (call
+    (identifier)
+    (arguments
+      (identifier))))
+
+============================================================
+Integer, real and bits denotations
+============================================================
+
+(42, 3.14, .5, 1e10, 2.5e-3, 16r ff, 2r1010, 8r777)
+
+---
+
+(source_file
+  (closed_clause
+    (integer)
+    (real)
+    (real)
+    (real)
+    (real)
+    (bits)
+    (bits)
+    (bits)))
+
+============================================================
+Long denotations
+============================================================
+
+long long int x = long long 100
+
+---
+
+(source_file
+  (variable_declaration
+    (sized_mode
+      (primitive_mode))
+    (defining_identifier
+      (identifier)
+      (long_denotation
+        (integer)))))
+
+============================================================
+String breaks
+============================================================
+
+"tab't nl'n quote"" apos'' code'(u0041, U0001F600) brace {"
+
+---
+
+(source_file
+  (string
+    (escape_sequence)
+    (escape_sequence)
+    (escape_sequence)
+    (escape_sequence)
+    (escape_sequence)))
+
+============================================================
+Booleans, nil, skip, empty
+============================================================
+
+(true, false, nil, skip, ~, empty)
+
+---
+
+(source_file
+  (closed_clause
+    (boolean)
+    (boolean)
+    (nil)
+    (skip)
+    (skip)
+    (empty)))
+
+============================================================
+Mode and operator indications
+============================================================
+
+Point p = origin PLUS offset
+
+---
+
+(source_file
+  (variable_declaration
+    (mode_indication)
+    (defining_identifier
+      (identifier)
+      (formula
+        (identifier)
+        (operator_indication)
+        (identifier)))))

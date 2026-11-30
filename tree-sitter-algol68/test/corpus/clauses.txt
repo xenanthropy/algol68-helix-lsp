@@ -1,0 +1,274 @@
+============================================================
+Closed and collateral clauses
+============================================================
+
+begin int x := 1; x := x + 1; x end;
+(1, 2, 3)
+
+---
+
+(source_file
+  (closed_clause
+    (variable_declaration
+      (primitive_mode)
+      (defining_identifier
+        (identifier)
+        (integer)))
+    (assignation
+      (identifier)
+      (formula
+        (identifier)
+        (operator)
+        (integer)))
+    (identifier))
+  (closed_clause
+    (integer)
+    (integer)
+    (integer)))
+
+============================================================
+Trailing semicolon is tolerated
+============================================================
+
+begin a; b; end
+
+---
+
+(source_file
+  (closed_clause
+    (identifier)
+    (identifier)))
+
+============================================================
+Conditional clause
+============================================================
+
+if a then b elif c then d else e fi
+
+---
+
+(source_file
+  (conditional_clause
+    (enquiry_clause
+      (identifier))
+    (then_part
+      (identifier))
+    (elif_part
+      (enquiry_clause
+        (identifier))
+      (then_part
+        (identifier)))
+    (else_part
+      (identifier))))
+
+============================================================
+Brief conditional and brief case
+============================================================
+
+x := (a | b | c);
+y := (i | 1, 2, 3 | 0);
+z := (a | b |: c | d | e)
+
+---
+
+(source_file
+  (assignation
+    (identifier)
+    (brief_choice_clause
+      (enquiry_clause
+        (identifier))
+      (identifier)
+      (identifier)))
+  (assignation
+    (identifier)
+    (brief_choice_clause
+      (enquiry_clause
+        (identifier))
+      (integer)
+      (integer)
+      (integer)
+      (integer)))
+  (assignation
+    (identifier)
+    (brief_choice_clause
+      (enquiry_clause
+        (identifier))
+      (identifier)
+      (enquiry_clause
+        (identifier))
+      (identifier)
+      (identifier))))
+
+============================================================
+Case clause
+============================================================
+
+case i in a, b, c ouse j in d out e esac
+
+---
+
+(source_file
+  (case_clause
+    (enquiry_clause
+      (identifier))
+    (in_part
+      (identifier)
+      (identifier)
+      (identifier))
+    (ouse_part
+      (enquiry_clause
+        (identifier))
+      (in_part
+        (identifier)))
+    (out_part
+      (identifier))))
+
+============================================================
+Conformity clause
+============================================================
+
+case u in (int i): i, (real r): round r, (void): 0 esac
+
+---
+
+(source_file
+  (case_clause
+    (enquiry_clause
+      (identifier))
+    (in_part
+      (specified_unit
+        (specification
+          (primitive_mode)
+          (identifier))
+        (identifier))
+      (specified_unit
+        (specification
+          (primitive_mode)
+          (identifier))
+        (formula
+          (operator_word)
+          (identifier)))
+      (specified_unit
+        (specification
+          (primitive_mode))
+        (integer)))))
+
+============================================================
+Loop clauses
+============================================================
+
+for i from 1 by 2 to n while i < m do s +:= i od;
+to 3 do skip od;
+while going do skip od;
+do skip od
+
+---
+
+(source_file
+  (loop_clause
+    (identifier)
+    (integer)
+    (integer)
+    (identifier)
+    (enquiry_clause
+      (formula
+        (identifier)
+        (operator)
+        (identifier)))
+    (do_part
+      (formula
+        (identifier)
+        (operator)
+        (identifier))))
+  (loop_clause
+    (integer)
+    (do_part
+      (skip)))
+  (loop_clause
+    (enquiry_clause
+      (identifier))
+    (do_part
+      (skip)))
+  (loop_clause
+    (do_part
+      (skip))))
+
+============================================================
+Labels, jumps and completers
+============================================================
+
+begin
+   if x then goto out fi;
+   y exit
+out:
+   z;
+   go to out
+end
+
+---
+
+(source_file
+  (closed_clause
+    (conditional_clause
+      (enquiry_clause
+        (identifier))
+      (then_part
+        (jump
+          (identifier))))
+    (identifier)
+    (completer)
+    (labeled_unit
+      (label
+        (identifier))
+      (identifier))
+    (jump
+      (identifier))))
+
+============================================================
+Parallel and access clauses
+============================================================
+
+par (a, b);
+access Counter begin bump end
+
+---
+
+(source_file
+  (parallel_clause
+    (closed_clause
+      (identifier)
+      (identifier)))
+  (access_clause
+    (revelation
+      (mode_indication))
+    (closed_clause
+      (identifier))))
+
+============================================================
+Clauses still open at end of file are closed implicitly
+============================================================
+
+begin
+   int total := 0;
+   for i to 10 do
+      if odd i then
+
+---
+
+(source_file
+  (closed_clause
+    (variable_declaration
+      (primitive_mode)
+      (defining_identifier
+        (identifier)
+        (integer)))
+    (loop_clause
+      (identifier)
+      (integer)
+      (do_part
+        (conditional_clause
+          (enquiry_clause
+            (formula
+              (operator_word)
+              (identifier)))
+          (then_part))))))

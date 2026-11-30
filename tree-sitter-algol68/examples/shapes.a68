@@ -1,0 +1,31 @@
+{ Structures, unions, conformity clauses and user-defined operators. }
+begin
+   mode Point = struct (real x, y),
+        Circle = struct (Point centre, real radius),
+        Square = struct (Point corner, real side);
+   mode Shape = union (Circle, Square);
+
+   prio DIST = 6;
+   op DIST = (Point a, b) real:
+      sqrt ((x of a - x of b) ** 2 + (y of a - y of b) ** 2);
+
+   op = = (Point a, b) bool: x of a = x of b andth y of a = y of b;
+
+   proc area = (Shape s) real:
+      case s
+      in (Circle c): pi * radius of c ** 2,
+         (Square q): side of q * side of q
+      esac;
+
+   [] Shape shapes = (Circle (Point (0, 0), 1.5), Square (Point (1, 1), 2));
+   real total := 0;
+   for i from lwb shapes to upb shapes
+   do
+      total +:= area (shapes[i])
+   od;
+
+   Point origin = (0.0, 0.0), p = (3.0, 4.0);
+   print (("distance: ", origin DIST p, newline));
+   print (("total area: ", total, newline));
+   if origin = p then print ("same") else print ("different") fi
+end
