@@ -94,7 +94,8 @@ indentation (escape `;` as `\;` for tmux).
   e.g. `pr include "file.a68" pr`.
 - Strings: `""` is a literal quote. String breaks are `''`, `'n`, `'f`, `'r`, `'t`
   and `'(u1234, U0001F600)`.
-- `'` outside strings is brief selection (`p'x` ≡ `x of p`).
+- `'` outside strings is brief selection, read like `of`: `x'p` ≡ `x of p`,
+  `x'y'z` ≡ `x of y of z`.
 - Operator symbols: a monad `% ^ & + - ~ ! ?` or nomad `> < / = *`, optionally
   followed by a nomad, optionally followed by `:=` or `=:`.
 - ga68 has no published reserved-word list; ours is assembled from the manual's

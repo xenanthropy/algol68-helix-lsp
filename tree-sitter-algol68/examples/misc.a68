@@ -9,7 +9,7 @@ begin
    ref Node cur := list;
    while cur isnt nil
    do
-      print ((cur'value, " "));
+      print ((value'cur, " "));
       cur := next of cur
    od;
    proc (int) int twice = (int v) int: v * 2;

@@ -32,6 +32,24 @@
   body: (_) @_body
   (#not-kind-eq? @_body "closed_clause")) @indent
 
+; A declaration or assignation whose source continues on the next line:
+;
+;   string kind =               x :=
+;      if i = 3 then "middle"      long expression
+;      else "other"
+;      fi;
+;
+; Routine texts are left to the routine_text rule above.
+(defining_identifier
+  value: (_) @_value
+  (#not-kind-eq? @_value "routine_text")) @indent
+
+(assignation
+  right: (_) @_value
+  (#not-kind-eq? @_value "routine_text")) @indent
+
+(mode_definition) @indent
+
 [
   "end"
   ")"

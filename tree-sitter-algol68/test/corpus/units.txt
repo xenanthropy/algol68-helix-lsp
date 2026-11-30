@@ -112,7 +112,7 @@ p :=: q; r :/=: s; t is nil; u isnt nil; a andth b orel c
 Selections and brief selections
 ============================================================
 
-x of origin := 1; y of p of q; v := cur'value
+x of origin := 1; y of p of q; v := value'cur; name'elems[i]; x'y'z
 
 ---
 
@@ -129,9 +129,20 @@ x of origin := 1; y of p of q; v := cur'value
       (identifier)))
   (assignation
     (identifier)
-    (brief_selection
+    (selection
+      (field_name)
+      (identifier)))
+  (selection
+    (field_name)
+    (slice
       (identifier)
-      (field_name))))
+      (indexer
+        (identifier))))
+  (selection
+    (field_name)
+    (selection
+      (field_name)
+      (identifier))))
 
 ============================================================
 Calls and slices

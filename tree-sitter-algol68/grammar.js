@@ -128,7 +128,7 @@ module.exports = grammar({
     mode_definition: $ => seq(
       field('name', $._indicant),
       '=',
-      field('type', $._declarer),
+      field('type', choice($._declarer, $.incomplete)),
     ),
 
     priority_declaration: $ => prec.right(seq(
@@ -155,7 +155,7 @@ module.exports = grammar({
 
     defining_identifier: $ => prec.right(seq(
       field('name', $.identifier),
-      optional(seq(choice('=', ':='), field('value', $._unit))),
+      optional(seq(choice('=', ':='), field('value', choice($._unit, $.incomplete)))),
     )),
 
     procedure_declaration: $ => prec.right(seq(
@@ -167,7 +167,7 @@ module.exports = grammar({
     procedure_definition: $ => prec.right(seq(
       field('name', $.identifier),
       choice('=', ':='),
-      field('value', $._unit),
+      field('value', choice($._unit, $.incomplete)),
     )),
 
     operation_declaration: $ => prec.right(seq(
@@ -184,7 +184,7 @@ module.exports = grammar({
     operation_definition: $ => prec.right(seq(
       field('name', $._operator),
       '=',
-      field('value', $._unit),
+      field('value', choice($._unit, $.incomplete)),
     )),
 
     module_declaration: $ => prec.right(seq(
@@ -292,7 +292,7 @@ module.exports = grammar({
     assignation: $ => prec.right(PREC.assignation, seq(
       field('left', $._tertiary),
       ':=',
-      field('right', $._unit),
+      field('right', choice($._unit, $.incomplete)),
     )),
 
     identity_relation: $ => prec.left(PREC.relation, seq(
@@ -312,7 +312,7 @@ module.exports = grammar({
       optional(field('parameters', $.parameter_list)),
       field('result', $._declarer),
       ':',
-      field('body', $._unit),
+      field('body', choice($._unit, $.incomplete)),
     )),
 
     parameter_list: $ => seq(
@@ -360,10 +360,11 @@ module.exports = grammar({
 
     _secondary: $ => choice($.selection, $.generator, $._primary),
 
-    // `field of value`
+    // `field of value`, or GNU brief selection `field'value`. Both read the
+    // same way round: `x'y'z` is `x of y of z`.
     selection: $ => prec.right(PREC.secondary, seq(
       field('field', alias($.identifier, $.field_name)),
-      'of',
+      choice('of', '\''),
       field('value', $._secondary),
     )),
 
@@ -378,7 +379,6 @@ module.exports = grammar({
       $._enclosed_clause,
       $.call,
       $.slice,
-      $.brief_selection,
       $.cast,
       $.skip,
       $.nil,
@@ -411,17 +411,14 @@ module.exports = grammar({
 
     _revised_lower_bound: $ => seq(choice('@', 'at'), field('revised', $._unit)),
 
-    // `p'x` — GNU brief selection, equivalent to `x of p`.
-    brief_selection: $ => prec.left(PREC.primary, seq(
-      field('value', $._primary),
-      '\'',
-      field('field', alias($.identifier, $.field_name)),
-    )),
-
     cast: $ => prec(PREC.primary, seq(
       field('type', $._declarer),
       field('value', $._enclosed_clause),
     )),
+
+    // Placeholder for a source that hasn't been typed yet at end of file
+    // (`string kind =⏎`), so the declaration still forms a node.
+    incomplete: $ => $._implicit_end,
 
     skip: _ => choice('skip', '~'),
     nil: _ => 'nil',

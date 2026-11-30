@@ -289,8 +289,17 @@
           "type": "FIELD",
           "name": "type",
           "content": {
-            "type": "SYMBOL",
-            "name": "_declarer"
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "_declarer"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "incomplete"
+              }
+            ]
           }
         }
       ]
@@ -482,8 +491,17 @@
                     "type": "FIELD",
                     "name": "value",
                     "content": {
-                      "type": "SYMBOL",
-                      "name": "_unit"
+                      "type": "CHOICE",
+                      "members": [
+                        {
+                          "type": "SYMBOL",
+                          "name": "_unit"
+                        },
+                        {
+                          "type": "SYMBOL",
+                          "name": "incomplete"
+                        }
+                      ]
                     }
                   }
                 ]
@@ -577,8 +595,17 @@
             "type": "FIELD",
             "name": "value",
             "content": {
-              "type": "SYMBOL",
-              "name": "_unit"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "_unit"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "incomplete"
+                }
+              ]
             }
           }
         ]
@@ -714,8 +741,17 @@
             "type": "FIELD",
             "name": "value",
             "content": {
-              "type": "SYMBOL",
-              "name": "_unit"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "_unit"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "incomplete"
+                }
+              ]
             }
           }
         ]
@@ -1461,8 +1497,17 @@
             "type": "FIELD",
             "name": "right",
             "content": {
-              "type": "SYMBOL",
-              "name": "_unit"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "_unit"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "incomplete"
+                }
+              ]
             }
           }
         ]
@@ -1620,8 +1665,17 @@
             "type": "FIELD",
             "name": "body",
             "content": {
-              "type": "SYMBOL",
-              "name": "_unit"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "_unit"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "incomplete"
+                }
+              ]
             }
           }
         ]
@@ -2089,8 +2143,17 @@
             }
           },
           {
-            "type": "STRING",
-            "value": "of"
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "STRING",
+                "value": "of"
+              },
+              {
+                "type": "STRING",
+                "value": "'"
+              }
+            ]
           },
           {
             "type": "FIELD",
@@ -2155,10 +2218,6 @@
         {
           "type": "SYMBOL",
           "name": "slice"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "brief_selection"
         },
         {
           "type": "SYMBOL",
@@ -2410,40 +2469,6 @@
         }
       ]
     },
-    "brief_selection": {
-      "type": "PREC_LEFT",
-      "value": 8,
-      "content": {
-        "type": "SEQ",
-        "members": [
-          {
-            "type": "FIELD",
-            "name": "value",
-            "content": {
-              "type": "SYMBOL",
-              "name": "_primary"
-            }
-          },
-          {
-            "type": "STRING",
-            "value": "'"
-          },
-          {
-            "type": "FIELD",
-            "name": "field",
-            "content": {
-              "type": "ALIAS",
-              "content": {
-                "type": "SYMBOL",
-                "name": "identifier"
-              },
-              "named": true,
-              "value": "field_name"
-            }
-          }
-        ]
-      }
-    },
     "cast": {
       "type": "PREC",
       "value": 8,
@@ -2468,6 +2493,10 @@
           }
         ]
       }
+    },
+    "incomplete": {
+      "type": "SYMBOL",
+      "name": "_implicit_end"
     },
     "skip": {
       "type": "CHOICE",
