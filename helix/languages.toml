@@ -1,6 +1,10 @@
 # Algol 68 (SUPPER stropping) for Helix.
 # Merge this into ~/.config/helix/languages.toml, then run:
 #   hx --grammar fetch && hx --grammar build
+#
+# The language server (algol68-ls) is optional: build and install it as the
+# README describes, or drop the `language-servers` line and the
+# [language-server.algol68-ls] section.
 
 [[language]]
 name = "algol68"
@@ -10,7 +14,11 @@ roots = []
 block-comment-tokens = { start = "{", end = "}" }
 indent = { tab-width = 3, unit = "   " }
 auto-pairs = { '(' = ')', '[' = ']', '{' = '}', '"' = '"' }
+language-servers = ["algol68-ls"]
 
 [[grammar]]
 name = "algol68"
 source = { git = "https://github.com/xenanthropy/algol68-helix-lsp", rev = "claude/magical-wright-y2izc3", subpath = "tree-sitter-algol68" }
+
+[language-server.algol68-ls]
+command = "algol68-ls"   # or the full path, e.g. "/home/you/.local/bin/algol68-ls"

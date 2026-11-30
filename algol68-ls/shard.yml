@@ -1,0 +1,15 @@
+name: algol68-ls
+version: 0.1.0
+
+description: Language server for Algol 68 (SUPPER stropping, GNU ga68)
+
+authors:
+  - algol68-helix-lsp contributors
+
+crystal: ">= 1.12.0"
+
+license: GPL-3.0-or-later
+
+targets:
+  algol68-ls:
+    main: src/main.cr

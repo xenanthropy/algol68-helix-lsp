@@ -16,8 +16,18 @@ What you get:
 - **Text objects**: `mif`/`maf` and `]f`/`[f` on procedures and operators,
   `mit`/`mat` on mode declarations, `mia` on parameters, `mic` on comments.
 - **Comment toggling** with `{ }` (`Ctrl-c`).
+- **Language server** (`algol68-ls`, optional) with completion:
+  - typing `begin`, `if`, `case`, `for`, `while`, `proc`, `op`, `mode`,
+    `module`, … offers a snippet that inserts the whole clause with its
+    closing word (`begin … end`, `if … fi`, `case … esac`, `do … od`, …) and
+    puts the cursor inside; Tab jumps between the placeholders
+  - `if` also offers `if … else … fi`, `if … elif … fi` and the one-line
+    brief form `( … | … | … )`
+  - keywords, standard modes, prelude procedures (`print`, `puts`, `whole`,
+    …) and, for capitalised words, standard operators (`ABS`, `UPB`, …)
+  - nothing is offered inside comments, strings or pragmats
 
-A language server (compiler diagnostics, completion, snippets) is planned.
+  Compiler diagnostics and more are planned.
 
 ## Installing
 
@@ -40,7 +50,19 @@ A language server (compiler diagnostics, completion, snippets) is planned.
    cp -r helix/queries/algol68 ~/.config/helix/runtime/queries/
    ```
 
-4. Check that everything is found:
+4. Optionally, build and install the language server (needs
+   [Crystal](https://crystal-lang.org) 1.12 or later and a C compiler):
+
+   ```bash
+   cd algol68-ls
+   make install            # installs ~/.local/bin/algol68-ls
+   ```
+
+   It is a single executable with the tree-sitter parser built in. If
+   `~/.local/bin` is not on your `PATH`, put the full path in the
+   `command = …` line of the `[language-server.algol68-ls]` section.
+
+5. Check that everything is found:
 
    ```bash
    hx --health algol68
@@ -55,7 +77,8 @@ Open any `.a68` file and it should be highlighted.
 | `tree-sitter-algol68/` | The tree-sitter grammar. The generated parser in `src/` is committed, so building it only needs a C compiler. |
 | `tree-sitter-algol68/test/corpus/` | Grammar tests (`tree-sitter test`). The grammar is also checked against every SUPPER program in GCC's Algol 68 testsuite. |
 | `tree-sitter-algol68/examples/` | Sample Algol 68 programs. |
-| `helix/languages.toml` | Language and grammar configuration for Helix. |
+| `algol68-ls/` | The language server, in Crystal. `vendor/tree-sitter/` is the tree-sitter C runtime (MIT), compiled in together with the grammar. |
+| `helix/languages.toml` | Language, grammar and language-server configuration for Helix. |
 | `helix/queries/algol68/` | Highlight, indent and text-object queries. |
 
 ## Known limitations

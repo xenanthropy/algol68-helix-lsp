@@ -5,7 +5,7 @@ Algol 68 support for the [Helix](https://helix-editor.com) editor, targeting the
 
 Helix does all highlighting, indentation and text-object selection through
 tree-sitter, so the core of this project is a tree-sitter grammar plus Helix
-query files. A small language server comes later.
+query files, with an optional language server (`algol68-ls`, Crystal) on top.
 
 ## Ground rules
 
@@ -34,6 +34,18 @@ tree-sitter-algol68/      tree-sitter grammar (self-contained, could be publishe
 helix/
   languages.toml          snippet to merge into ~/.config/helix/languages.toml
   queries/algol68/*.scm   highlights / indents / textobjects queries
+algol68-ls/               language server (Crystal, no shard dependencies)
+  Makefile                compiles vendor/ + ../tree-sitter-algol68/src into build/libalgol68ts.a, then the binary
+  src/main.cr             entry point (hand-rolled args; OptionParser would link libpcre2)
+  src/algol68_ls/
+    transport.cr          JSON-RPC over stdio with Content-Length framing
+    server.cr             dispatch, document store, initialize/completion handlers
+    document.cr           text, parse tree, LSP position <-> byte offset (utf-8/16/32)
+    context.cr            comment/string/pragmat region + word prefix at the cursor (raw-text scan)
+    completion.cr         snippets, keywords, modes, prelude names and operators
+    tree_sitter.cr        minimal FFI binding to the tree-sitter runtime + grammar
+  spec/                   crystal spec (unit + in-memory protocol round trips)
+  vendor/tree-sitter/     tree-sitter C runtime v0.25.10 (lib/ only, no wasm), MIT
 ```
 
 ## Commands
@@ -58,6 +70,17 @@ tree-sitter parse --paths supper.txt --quiet --stat
 ```
 
 Always regenerate and commit `src/` after editing `grammar.js`.
+
+Language server, from `algol68-ls/` (Crystal ≥ 1.12; developed with 1.22):
+
+```bash
+make            # debug build -> bin/algol68-ls
+make spec       # run the specs
+make release    # optimised build; `make install` puts it in ~/.local/bin
+```
+
+The server links the grammar's generated `parser.c`/`scanner.c` directly, so
+after regenerating the grammar run `make clean && make` here too.
 
 ## Design notes
 
@@ -86,6 +109,33 @@ Always regenerate and commit `src/` after editing `grammar.js`.
   B = real, proc f = …` may mix kinds).
 - **Helix picks the first matching pattern** in `highlights.scm`: keep specific
   patterns above generic ones and `(identifier) @variable` last.
+- **Keywords are not strictly reserved by the parser.** When a keyword is not
+  valid at a position, tree-sitter's keyword extraction falls back to reading
+  it as an identifier (`x := end` parses). True reserved words need
+  tree-sitter's `reserved` feature, which requires ABI 15 and would break
+  older Helix releases; real errors come from ga68 diagnostics instead.
+
+### Language server
+
+- **No shards.** `elbywan/crystal-lsp` hard-codes its method table (no
+  `textDocument/codeAction`), and the Crystal tree-sitter shards link a
+  system libtree-sitter and dlopen grammars. Instead: a small JSON-RPC layer
+  on stdlib `JSON`, and an FFI binding to a vendored tree-sitter runtime, so
+  the result is one executable depending only on libc/libgcc. Keep it free of
+  `Regex` (and OptionParser) so it doesn't pick up libpcre2.
+- **Full document sync**; every change reparses the whole text (fast enough).
+- **Position encoding**: utf-8 when the client offers it (Helix does), else
+  utf-16.
+- **Cursor context is scanned from raw text**, not the tree, because
+  completion happens on half-typed code. An unclosed string ends at the end of
+  the line so it doesn't swallow the rest of the file; comments do nest and
+  span lines.
+- **Snippets** use `\t` for one indentation level; Helix re-indents
+  multi-line snippets to the surrounding code (verified in Helix 25.07).
+  Block openers sort the snippet above the plain keyword; `to`/`do`/`while`
+  sort the plain keyword first, since they also appear inside loop headers.
+- **Prelude names** in `completion.cr` come from ga68's
+  `a68-parser-prelude.cc` and libga68's `standard.a68.in` / `posix.a68`.
 
 ## Testing in a real Helix
 
@@ -96,7 +146,10 @@ whose grammar source is `{ path = "<repo>/tree-sitter-algol68" }`, plus
 `<tmp>/helix/runtime/grammars/` before `hx --grammar build` (the build doesn't
 create it), and symlink `helix/queries/algol68` into
 `<tmp>/helix/runtime/queries/`. Drive `hx` in tmux with `send-keys` to check
-indentation (escape `;` as `\;` for tmux).
+indentation (escape `;` as `\;` for tmux). To try the language server, add
+`language-servers = ["algol68-ls"]` and a `[language-server.algol68-ls]`
+section pointing at `algol68-ls/bin/algol68-ls`. In the completion menu, Tab
+selects the first item and Enter accepts it.
 
 ## SUPPER stropping conventions the grammar relies on
 
@@ -137,11 +190,12 @@ indentation (escape `;` as `\;` for tmux).
 1. **Phase 1 (done):** grammar + `highlights.scm`, `indents.scm`,
    `textobjects.scm`, `languages.toml`, README install steps.
 2. **Phase 2:** `algol68-ls` in Crystal.
-   - Snippet completions for block openers (`begin`→`end`, `if`→`fi`,
+   - ✅ Snippet completions for block openers (`begin`→`end`, `if`→`fi`,
      `case`→`esac`, loops→`od`, `proc`/`op`, `module`→`fed`) plus a one-line
      brief `(c | a | b)` variant; none inside comments or strings.
+   - ✅ Keyword, standard mode, prelude identifier and operator completion.
    - Diagnostics via `ga68 -fsyntax-only`.
-   - Keyword/prelude completion, document symbols.
+   - Document symbols.
    - Field completion with `.`: `bolts.` offers `qty'bolts`, `name'bolts` and
      rewrites the text (`.` has no meaning in Algol 68 code, so it is a safe
      trigger); nested records chain (`centre'c.` → `x'centre'c`).
