@@ -44,8 +44,8 @@ What you get:
   runs `ga68 -fsyntax-only` on it (from the file's directory, so
   `[[include]]` and module `access` resolve as in a real build) and shows the
   errors and warnings in Helix. Use `Space d` for the list, or set
-  `end-of-line-diagnostics = "hint"` under `[editor.inline-diagnostics]` in
-  your Helix `config.toml` to see the messages next to the code. If ga68 is not
+  `end-of-line-diagnostics = "hint"` under `[editor]` in your Helix
+  `config.toml` to see the messages next to the code. If ga68 is not
   on your `PATH`, set its location in the `config = { ga68 = … }` line of
   `languages.toml`; extra compiler flags go in `ga68Args`.
 
