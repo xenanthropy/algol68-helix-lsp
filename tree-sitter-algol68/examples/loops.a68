@@ -1,7 +1,8 @@
 { Every shape of loop clause, plus jumps, completers and labels. }
 begin
-   int sum := 0, n = 10;
-   to 3 do print ("x") od;
+   int sum := 0;
+   int n = 10;
+   to 3 do puts ("x") od;
    for i to n do sum +:= i od;
    for i from 2 by 2 to n do sum -:= i od;
    from 1 by -1 to -5 do skip od;
@@ -16,7 +17,7 @@ begin
    real r = 3.14e-2;
    char nl = "'n";
    string s = "a ""quoted"" word, a tab't and a smiley'(U0001F600)";
-   bool ok = (k = 0 | true | false);
+   bool ok := (k = 0 | true | false);
    int choice = (k | 10, 20, 30 | 0);
    ok := NOT ok orel ABS k > 2;
    sum := (k > 0 | sum |: k < 0 | -sum | 0);

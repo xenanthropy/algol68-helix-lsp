@@ -69,6 +69,61 @@ module Algol68LS
       {line, units}
     end
 
+    # Byte offset of a 1-based display column (as GCC's SARIF output reports
+    # them) on a 0-based line. A tab advances to the next multiple of 8 (GCC
+    # always uses 8 there, whatever -ftabstop says); wide characters count as
+    # two columns, combining marks as none.
+    def offset_for_display_column(line : Int32, column : Int32) : Int32
+      return @text.bytesize if line >= @line_starts.size
+      start = @line_starts[line]
+      finish = line + 1 < @line_starts.size ? @line_starts[line + 1] - 1 : @text.bytesize
+      offset = start
+      col = 0 # 0-based display column of the character at `offset`
+      reader = Char::Reader.new(@text, start)
+      while offset < finish && col < column - 1
+        char = reader.current_char
+        col = char == '\t' ? (col // 8 + 1) * 8 : col + Document.display_width(char)
+        offset += char.bytesize
+        reader.next_char
+      end
+      offset
+    end
+
+    # Whether the bytes on both sides of `offset` belong to one word.
+    def inside_word?(offset : Int32) : Bool
+      return false if offset <= 0 || offset >= @text.bytesize
+      word_byte?(@text.byte_at(offset - 1)) && word_byte?(@text.byte_at(offset))
+    end
+
+    private def word_byte?(b : UInt8) : Bool
+      b.unsafe_chr.ascii_alphanumeric? || b == '_'.ord
+    end
+
+    # The end of the word starting at `offset` (at least one character on).
+    def end_of_word(offset : Int32) : Int32
+      reader = Char::Reader.new(@text, offset.clamp(0, @text.bytesize))
+      finish = offset
+      while reader.has_next? && (reader.current_char.alphanumeric? || reader.current_char == '_')
+        finish += reader.current_char.bytesize
+        reader.next_char
+      end
+      finish == offset && offset < @text.bytesize ? offset + reader.current_char.bytesize : finish
+    end
+
+    # Approximates wcwidth(3): enough for the characters likely to appear in
+    # Algol 68 source (CJK, Hangul, emoji, combining accents).
+    def self.display_width(char : Char) : Int32
+      c = char.ord
+      return 0 if (0x0300..0x036F).includes?(c) || (0x200B..0x200F).includes?(c) || (0xFE00..0xFE0F).includes?(c)
+      wide = (0x1100..0x115F).includes?(c) || (0x2E80..0x303E).includes?(c) ||
+             (0x3041..0xA4CF).includes?(c) || (0xAC00..0xD7A3).includes?(c) ||
+             (0xF900..0xFAFF).includes?(c) || (0xFE30..0xFE4F).includes?(c) ||
+             (0xFF00..0xFF60).includes?(c) || (0xFFE0..0xFFE6).includes?(c) ||
+             (0x1F300..0x1F64F).includes?(c) || (0x1F900..0x1F9FF).includes?(c) ||
+             (0x20000..0x3FFFD).includes?(c)
+      wide ? 2 : 1
+    end
+
     private def compute_line_starts(text : String) : Array(Int32)
       starts = [0]
       text.each_byte.with_index { |b, i| starts << i + 1 if b == '\n'.ord }

@@ -1,5 +1,6 @@
-{ A module that uses another one. }
+{ A module that uses another one (compile modules.a68 first). }
 module Report = access Counter
 def
-   pub proc show = void: print ((current, newline))
+   pub proc show = void: puts (whole (current, 0) + "'n");
+   skip
 fed

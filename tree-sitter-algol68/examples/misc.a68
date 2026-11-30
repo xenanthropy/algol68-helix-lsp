@@ -7,9 +7,10 @@ begin
       list := heap Node := (i, list)
    od;
    ref Node cur := list;
-   while cur isnt nil
+   { cur is a variable (ref ref Node); the cast compares what it refers to. }
+   while ref Node (cur) isnt nil
    do
-      print ((value'cur, " "));
+      puts (whole (value'cur, 0) + " ");
       cur := next of cur
    od;
    proc (int) int twice = (int v) int: v * 2;
@@ -17,6 +18,6 @@ begin
    flex [1:0] char buf := "";
    loc int tmp := twice (21);
    ref int alias = tmp;
-   par (print ("a"), print ("b"));
-   access Counter (bump; print (current))
+   par (puts ("a"), puts ("b"));
+   puts ("'n")
 end

@@ -3,6 +3,7 @@ require "log"
 require "./transport"
 require "./document"
 require "./completion"
+require "./diagnostics"
 
 module Algol68LS
   VERSION = "0.1.0"
@@ -18,6 +19,8 @@ module Algol68LS
     @encoding = PositionEncoding::UTF16
     @initialized = false
     @shutdown = false
+    @ga68 = Diagnostics::Config.new
+    @ga68_warned = false
 
     def initialize(@transport : Transport)
       @parser = TreeSitter::Parser.new
@@ -82,6 +85,9 @@ module Algol68LS
         doc = params["textDocument"]
         uri = doc["uri"].as_s
         @documents[uri] = Document.new(uri, doc["text"].as_s, doc["version"].as_i64, @parser)
+        check(uri)
+      when "textDocument/didSave"
+        check(params["textDocument"]["uri"].as_s)
       when "textDocument/didChange"
         uri = params["textDocument"]["uri"].as_s
         version = params["textDocument"]["version"].as_i64
@@ -93,7 +99,9 @@ module Algol68LS
           @documents[uri] = Document.new(uri, text, version, @parser)
         end
       when "textDocument/didClose"
-        @documents.delete(params["textDocument"]["uri"].as_s)
+        uri = params["textDocument"]["uri"].as_s
+        @documents.delete(uri)
+        publish(uri, [] of JSON::Any, nil)
       end
     end
 
@@ -108,14 +116,55 @@ module Algol68LS
           PositionEncoding::UTF16
         end
 
+      if options = params["initializationOptions"]?.try(&.as_h?)
+        command = options["ga68"]?.try(&.as_s?) || "ga68"
+        args = options["ga68Args"]?.try(&.as_a?).try(&.compact_map(&.as_s?)) || [] of String
+        @ga68 = Diagnostics::Config.new(command, args)
+      end
+
       {
         capabilities: {
           positionEncoding: @encoding.to_lsp,
-          textDocumentSync: 1, # full
+          textDocumentSync: {openClose: true, change: 1, save: {includeText: false}}, # full sync
           completionProvider: {resolveProvider: false},
         },
         serverInfo: {name: "algol68-ls", version: VERSION},
       }
+    end
+
+    # Compiles the saved file with ga68 in the background and publishes the
+    # result. Only files on disk can be checked: ga68 resolves includes and
+    # module access relative to the file.
+    private def check(uri : String) : Nil
+      return unless uri.starts_with?("file://")
+      document = @documents[uri]? || return
+      path = URI.decode(URI.parse(uri).path)
+      return unless File.file?(path)
+      version = document.version
+      spawn do
+        result = Diagnostics.check(path, document, @encoding, @ga68)
+        if failure = result.failure
+          warn_once(failure)
+        elsif @documents[uri]?.try(&.version) == version
+          publish(uri, result.diagnostics, version)
+        end
+      end
+    end
+
+    private def publish(uri : String, diagnostics : Array(JSON::Any), version : Int64?) : Nil
+      @transport.notify("textDocument/publishDiagnostics",
+        {uri: uri, version: version, diagnostics: diagnostics})
+    end
+
+    private def warn_once(message : String) : Nil
+      Log.warn { message }
+      return if @ga68_warned
+      @ga68_warned = true
+      @transport.notify("window/showMessage", {
+        type:    2,
+        message: "algol68-ls: #{message}. Compiler diagnostics are disabled; " \
+                 "set `ga68` in the language server config to the compiler's path.",
+      })
     end
 
     private def completion(params : JSON::Any)

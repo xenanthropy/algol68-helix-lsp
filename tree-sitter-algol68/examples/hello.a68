@@ -1,4 +1,4 @@
 { The classic first program. }
 begin
-   print (("Hello, world!", newline))
+   puts ("Hello, world!'n")
 end

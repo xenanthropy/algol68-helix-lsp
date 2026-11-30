@@ -1,0 +1,2 @@
+{ Included into modules.a68 by an include pragmat. }
+pub int max_count = 100;

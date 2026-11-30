@@ -1,11 +1,12 @@
-{ GNU Algol 68 modules: definition modules and access clauses. }
+{ GNU Algol 68 modules: a definition module with a postlude.
+  Compile it first; report.a68 accesses it. }
 module Counter =
 def
    pub int count := 0;
    pub proc bump = void: count +:= 1;
    pub proc current = int: count;
-   [[include "helpers.a68"]]
+   [[include "counter-limits.a68"]]
    skip
 postlude
-   print (("final count: ", count, newline))
+   puts ("final count: " + whole (count, 0) + "'n")
 fed

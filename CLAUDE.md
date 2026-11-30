@@ -43,6 +43,7 @@ algol68-ls/               language server (Crystal, no shard dependencies)
     document.cr           text, parse tree, LSP position <-> byte offset (utf-8/16/32)
     context.cr            comment/string/pragmat region + word prefix at the cursor (raw-text scan)
     completion.cr         snippets, keywords, modes, prelude names and operators
+    diagnostics.cr        runs ga68 -fsyntax-only, converts its SARIF output to LSP diagnostics
     tree_sitter.cr        minimal FFI binding to the tree-sitter runtime + grammar
   spec/                   crystal spec (unit + in-memory protocol round trips)
   vendor/tree-sitter/     tree-sitter C runtime v0.25.10 (lib/ only, no wasm), MIT
@@ -135,7 +136,24 @@ after regenerating the grammar run `make clean && make` here too.
   Block openers sort the snippet above the plain keyword; `to`/`do`/`while`
   sort the plain keyword first, since they also appear inside loop headers.
 - **Prelude names** in `completion.cr` come from ga68's
-  `a68-parser-prelude.cc` and libga68's `standard.a68.in` / `posix.a68`.
+  `a68-parser-prelude.cc` and libga68's `standard.a68.in` / `posix.a68`, and
+  each one has been confirmed by compiling a program that uses it. ga68 has
+  **no `print`, `read`, `put` or `get`** (in the prelude source those are only
+  prefixes in a macro); programs write with `puts`, formatting numbers with
+  `whole (i, width)` / `fixed (r, width, decimals)`.
+- **Diagnostics** run on didOpen/didSave only (ga68 needs the file on disk:
+  includes and module access resolve relative to it), in a fiber, from the
+  file's directory with `-I <dir>`. Output is
+  `-fdiagnostics-format=sarif-stderr`. Results for a stale document version
+  are dropped. If ga68 can't be run, one `window/showMessage` warning is sent
+  and diagnostics stay off. Config arrives as `initializationOptions`
+  (`ga68`, `ga68Args`), i.e. Helix's `config = { … }`.
+- **SARIF columns are display columns**: GCC expands tabs to multiples of 8
+  (ignoring `-ftabstop`) and counts wide characters as 2. Text output's
+  `-fdiagnostics-column-unit=byte` has no effect on SARIF.
+  `Document#offset_for_display_column` undoes this. ga68 also measures tags
+  without their stropping underscores, so ranges ending mid-word are extended
+  to the end of the word.
 
 ## Testing in a real Helix
 
@@ -146,7 +164,24 @@ whose grammar source is `{ path = "<repo>/tree-sitter-algol68" }`, plus
 `<tmp>/helix/runtime/grammars/` before `hx --grammar build` (the build doesn't
 create it), and symlink `helix/queries/algol68` into
 `<tmp>/helix/runtime/queries/`. Drive `hx` in tmux with `send-keys` to check
-indentation (escape `;` as `\;` for tmux). To try the language server, add
+indentation (escape `;` as `\;` for tmux).
+
+**ga68 for testing.** Ubuntu 24.04 has no GCC 16, so build the C and Algol 68
+front ends from a shallow GCC clone (about 45 minutes with 4 cores; needs
+`libgmp-dev libmpfr-dev libmpc-dev flex bison`):
+
+```bash
+git clone --depth 1 https://github.com/gcc-mirror/gcc.git gcc-full
+mkdir gcc-build && cd gcc-build
+../gcc-full/configure --prefix=$PWD/../ga68 --enable-languages=c,algol68 \
+  --disable-bootstrap --disable-multilib --disable-libsanitizer --disable-werror
+make -j4 && make install
+```
+
+Then `GA68=<prefix>/bin/ga68 make spec` also runs the live compiler spec, and
+running a compiled program needs `LD_LIBRARY_PATH=<prefix>/lib64`. The
+programs in `tree-sitter-algol68/examples/` all pass `ga68 -fsyntax-only`
+(`report.a68` after compiling `modules.a68`); keep it that way. To try the language server, add
 `language-servers = ["algol68-ls"]` and a `[language-server.algol68-ls]`
 section pointing at `algol68-ls/bin/algol68-ls`. In the completion menu, Tab
 selects the first item and Enter accepts it.
@@ -194,7 +229,7 @@ selects the first item and Enter accepts it.
      `case`→`esac`, loops→`od`, `proc`/`op`, `module`→`fed`) plus a one-line
      brief `(c | a | b)` variant; none inside comments or strings.
    - ✅ Keyword, standard mode, prelude identifier and operator completion.
-   - Diagnostics via `ga68 -fsyntax-only`.
+   - ✅ Diagnostics via `ga68 -fsyntax-only` (on open and save).
    - Document symbols.
    - Field completion with `.`: `bolts.` offers `qty'bolts`, `name'bolts` and
      rewrites the text (`.` has no meaning in Algol 68 code, so it is a safe

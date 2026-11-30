@@ -70,7 +70,7 @@ module Algol68LS
     # Identifiers from ga68's standard prelude and its Standard and POSIX
     # modules (those most commonly needed; `long`/`short` variants omitted).
     PRELUDE_IDENTIFIERS = %w(
-      print put get read puts gets putchar getchar fputs fgets fputc fgetc
+      puts gets putchar getchar fputs fgets fputc fgetc
       whole fixed float int_width real_width exp_width
       fopen fcreate fclose fsize lseek fconnect perror strerror errno getenv
       argc argv posix_exit stdin stdout stderr
