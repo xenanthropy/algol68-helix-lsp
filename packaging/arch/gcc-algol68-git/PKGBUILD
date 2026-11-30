@@ -2,8 +2,9 @@
 #
 # Only the C and Algol 68 front ends are built, without the three-stage
 # bootstrap, and everything is installed under /opt/gcc-algol68 so it never
-# touches the system GCC. /usr/bin/ga68 is a symlink into it, and an ld.so
-# config entry lets compiled programs find libga68.
+# touches the system GCC. /usr/bin/ga68 is a small wrapper that adds an rpath
+# when linking, so programs it builds find this compiler's runtime libraries
+# (libga68, libgcc_s) without putting them on the system-wide library path.
 #
 # The first `makepkg` clones the GCC repository (a few GB); later runs only
 # fetch new commits. Rebuild whenever you want the latest Algol 68 changes:
@@ -89,12 +90,14 @@ package() {
   cd build
   make DESTDIR="$pkgdir" install
 
+  # The runtime libraries land in lib64 (GCC's target libraries ignore
+  # --libdir). They include a trunk libgcc_s, so they must not go on the
+  # system-wide library path; an rpath points only ga68's programs at them.
+  # -Wl options are ignored when ga68 doesn't link (-c, -fsyntax-only).
   install -d "$pkgdir/usr/bin"
-  ln -s "$_prefix/bin/ga68" "$pkgdir/usr/bin/ga68"
-
-  # Let programs built with ga68 find libga68.so at run time.
-  install -d "$pkgdir/etc/ld.so.conf.d"
-  echo "$_prefix/lib" > "$pkgdir/etc/ld.so.conf.d/gcc-algol68.conf"
+  printf '#!/bin/sh\nexec %s/bin/ga68 -Wl,-rpath,%s/lib64 "$@"\n' "$_prefix" "$_prefix" \
+    > "$pkgdir/usr/bin/ga68"
+  chmod 755 "$pkgdir/usr/bin/ga68"
 
   install -Dm644 "$srcdir/gcc/COPYING3" "$srcdir/gcc/COPYING.RUNTIME" \
     -t "$pkgdir/usr/share/licenses/$pkgname/"
