@@ -16,6 +16,12 @@ What you get:
 - **Text objects**: `mif`/`maf` and `]f`/`[f` on procedures and operators,
   `mit`/`mat` on mode declarations, `mia` on parameters, `mic` on comments.
 - **Comment toggling** with `{ }` (`Ctrl-c`).
+- **Rainbow brackets** (Helix newer than 25.07, with `rainbow-brackets = true`
+  under `[editor]`): besides `( )` and `[ ]`, matching keywords share a
+  colour per nesting level: `begin`/`end`, `if`/`then`/`else`/`fi`,
+  `case`/`in`/`out`/`esac`, loop headers with `do`/`od`, and
+  `def`/`postlude`/`fed`. A run of `end`s at the bottom of nested blocks is
+  easy to match up.
 - **Language server** (`algol68-ls`, optional) with completion:
   - typing `begin`, `if`, `case`, `for`, `while`, `proc`, `op`, `mode`,
     `module`, … offers a snippet that inserts the whole clause with its

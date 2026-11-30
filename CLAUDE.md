@@ -33,7 +33,7 @@ tree-sitter-algol68/      tree-sitter grammar (self-contained, could be publishe
   examples/*.a68          sample programs (written fresh)
 helix/
   languages.toml          snippet to merge into ~/.config/helix/languages.toml
-  queries/algol68/*.scm   highlights / indents / textobjects queries
+  queries/algol68/*.scm   highlights / indents / textobjects / rainbows queries
 algol68-ls/               language server (Crystal, no shard dependencies)
   Makefile                compiles vendor/ + ../tree-sitter-algol68/src into build/libalgol68ts.a, then the binary
   src/main.cr             entry point (hand-rolled args; OptionParser would link libpcre2)
@@ -111,8 +111,15 @@ after regenerating the grammar run `make clean && make` here too.
   `( Mode x` + `)` (routine parameters / declaration / conformity
   specification), bold word role, and comma-joined declarations (`mode A = int,
   B = real, proc f = …` may mix kinds).
-- **Helix picks the first matching pattern** in `highlights.scm`: keep specific
-  patterns above generic ones and `(identifier) @variable` last.
+- **Helix (25.07+, including helix-git) uses the LAST matching pattern** in
+  `highlights.scm`, like its own bundled queries: generic catch-alls such as
+  `(identifier) @variable` go first, specific patterns (calls, definitions,
+  labels) after them. Older Helix used the first match; we target 25.07+.
+- **Rainbow brackets** (`rainbows.scm`, Helix newer than 25.07): every
+  bracketing clause is a `@rainbow.scope`, and its keywords (`begin`/`end`,
+  `if`/`then`/`else`/`fi`, `case`/`in`/`out`/`esac`, loop headers + `do`/`od`,
+  `def`/`postlude`/`fed`, brief `|`/`|:`) are `@rainbow.bracket`s captured only
+  inside their own clause, so `go to`'s `to` stays plain.
 - **Keywords are not strictly reserved by the parser.** When a keyword is not
   valid at a position, tree-sitter's keyword extraction falls back to reading
   it as an identifier (`x := end` parses). True reserved words need
