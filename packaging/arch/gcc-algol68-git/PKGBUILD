@@ -39,6 +39,14 @@ pkgver() {
 
 prepare() {
   mkdir -p build
+
+  # A git checkout has no pre-generated gengtype-lex.cc, so flex generates
+  # it. Some flex releases (2.6.10 does; 2.6.4 and 2.7.x don't) define a
+  # yybegin() macro in generated scanners, which clashes with gengtype's own
+  # yybegin()/yyend() functions. Renaming GCC's pair works with every flex.
+  # The sed is idempotent, and makepkg resets tracked files on each run.
+  sed -i 's/\byybegin\b/gengtype_yybegin/g; s/\byyend\b/gengtype_yyend/g' \
+    gcc/gcc/gengtype.h gcc/gcc/gengtype-lex.l gcc/gcc/gengtype-parse.cc
 }
 
 build() {
