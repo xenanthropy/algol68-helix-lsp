@@ -53,3 +53,11 @@ dkms.conf
 
 # debug information files
 *.dwo
+
+# PKGBUILD related stuff
+packaging/arch/gcc-algol68-git/gcc
+packaging/arch/gcc-algol68-git/resume.log
+packaging/arch/gcc-algol68-git/src
+packaging/arch/gcc-algol68-git/pkg
+*.tar.gz
+*.pkg.tar.*
