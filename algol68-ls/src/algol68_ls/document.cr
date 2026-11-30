@@ -1,4 +1,5 @@
 require "./tree_sitter"
+require "./analysis"
 
 module Algol68LS
   # How LSP positions count characters within a line.
@@ -23,10 +24,12 @@ module Algol68LS
     getter version : Int64
     getter tree : TreeSitter::Tree
     @line_starts : Array(Int32)
+    @analysis : Analysis?
 
     def initialize(@uri : String, @text : String, @version : Int64, @parser : TreeSitter::Parser)
       @tree = @parser.parse(@text)
       @line_starts = compute_line_starts(@text)
+      @analysis = nil
     end
 
     def update(text : String, version : Int64) : Nil
@@ -34,6 +37,18 @@ module Algol68LS
       @version = version
       @tree = @parser.parse(@text)
       @line_starts = compute_line_starts(@text)
+      @analysis = nil
+    end
+
+    def analysis : Analysis
+      @analysis ||= Analysis.new(@tree.root)
+    end
+
+    # An LSP range for a byte span.
+    def range(start : Int32, finish : Int32, encoding : PositionEncoding)
+      s = position_at(start, encoding)
+      e = position_at(finish, encoding)
+      {start: {line: s[0], character: s[1]}, end: {line: e[0], character: e[1]}}
     end
 
     # Converts an LSP position to a byte offset into `text`, clamped to the line.

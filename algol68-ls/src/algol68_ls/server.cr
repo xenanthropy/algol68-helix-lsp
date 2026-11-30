@@ -4,6 +4,8 @@ require "./transport"
 require "./document"
 require "./completion"
 require "./diagnostics"
+require "./symbols"
+require "./selections"
 
 module Algol68LS
   VERSION = "0.1.0"
@@ -25,6 +27,9 @@ module Algol68LS
     def initialize(@transport : Transport)
       @parser = TreeSitter::Parser.new
       @documents = {} of String => Document
+      # Compiler diagnostics from the last ga68 run, kept so they can be
+      # republished together with the server's own hints.
+      @compiler_diagnostics = {} of String => Array(JSON::Any)
     end
 
     # Runs until `exit`; returns the process exit code.
@@ -74,6 +79,12 @@ module Algol68LS
         @transport.respond(id, nil)
       when "textDocument/completion"
         @transport.respond(id, completion(params))
+      when "textDocument/documentSymbol"
+        @transport.respond(id, document_symbols(params))
+      when "textDocument/hover"
+        @transport.respond(id, hover(params))
+      when "textDocument/codeAction"
+        @transport.respond(id, code_actions(params))
       else
         @transport.respond_error(id, METHOD_NOT_FOUND, "unsupported method #{method}")
       end
@@ -85,6 +96,7 @@ module Algol68LS
         doc = params["textDocument"]
         uri = doc["uri"].as_s
         @documents[uri] = Document.new(uri, doc["text"].as_s, doc["version"].as_i64, @parser)
+        publish_all(uri)
         check(uri)
       when "textDocument/didSave"
         check(params["textDocument"]["uri"].as_s)
@@ -98,9 +110,11 @@ module Algol68LS
         else
           @documents[uri] = Document.new(uri, text, version, @parser)
         end
+        publish_all(uri)
       when "textDocument/didClose"
         uri = params["textDocument"]["uri"].as_s
         @documents.delete(uri)
+        @compiler_diagnostics.delete(uri)
         publish(uri, [] of JSON::Any, nil)
       end
     end
@@ -126,7 +140,10 @@ module Algol68LS
         capabilities: {
           positionEncoding: @encoding.to_lsp,
           textDocumentSync: {openClose: true, change: 1, save: {includeText: false}}, # full sync
-          completionProvider: {resolveProvider: false},
+          completionProvider: {resolveProvider: false, triggerCharacters: ["."]},
+          documentSymbolProvider: true,
+          hoverProvider: true,
+          codeActionProvider: {codeActionKinds: ["quickfix"]},
         },
         serverInfo: {name: "algol68-ls", version: VERSION},
       }
@@ -146,9 +163,17 @@ module Algol68LS
         if failure = result.failure
           warn_once(failure)
         elsif @documents[uri]?.try(&.version) == version
-          publish(uri, result.diagnostics, version)
+          @compiler_diagnostics[uri] = result.diagnostics
+          publish_all(uri)
         end
       end
+    end
+
+    # Publishes compiler diagnostics plus the server's own hints.
+    private def publish_all(uri : String) : Nil
+      document = @documents[uri]? || return
+      hints = Selections.hint_diagnostics(document, @encoding)
+      publish(uri, (@compiler_diagnostics[uri]? || [] of JSON::Any) + hints, document.version)
     end
 
     private def publish(uri : String, diagnostics : Array(JSON::Any), version : Int64?) : Nil
@@ -177,12 +202,37 @@ module Algol68LS
       context = CursorContext.at(document.text, offset)
       return nil unless context.code?
 
+      if fields = Selections.field_completions(document, context, offset, @encoding, @parser)
+        return {isIncomplete: false, items: fields}
+      end
+
       start_line, start_char = document.position_at(context.prefix_start, @encoding)
       edit_range = {
         start: {line: start_line, character: start_char},
         end:   {line: line, character: character},
       }
       {isIncomplete: false, items: Completion.items(context, edit_range)}
+    end
+
+    private def document_symbols(params : JSON::Any)
+      document = @documents[params["textDocument"]["uri"].as_s]? || return nil
+      Symbols.for(document, @encoding)
+    end
+
+    private def hover(params : JSON::Any)
+      document = @documents[params["textDocument"]["uri"].as_s]? || return nil
+      position = params["position"]
+      offset = document.offset_at(position["line"].as_i, position["character"].as_i, @encoding)
+      Selections.hover(document, offset, @encoding)
+    end
+
+    private def code_actions(params : JSON::Any)
+      uri = params["textDocument"]["uri"].as_s
+      document = @documents[uri]? || return nil
+      range = params["range"]
+      start = document.offset_at(range["start"]["line"].as_i, range["start"]["character"].as_i, @encoding)
+      finish = document.offset_at(range["end"]["line"].as_i, range["end"]["character"].as_i, @encoding)
+      Selections.code_actions(document, uri, start, finish, @encoding)
     end
   end
 end

@@ -27,6 +27,19 @@ What you get:
     …) and, for capitalised words, standard operators (`ABS`, `UPB`, …)
   - nothing is offered inside comments, strings or pragmats
 
+  **field access help** for Algol 68's field-first selections
+  (`qty'bolts` means "qty of bolts"):
+  - type `bolts.` as you would in other languages and pick a field: it is
+    rewritten to `qty'bolts`. This chains, so `centre'c.` offers `x'centre'c`
+  - a record-first chain like `bolts'qty` gets a warning and a quick fix
+    (`Space a`) that turns it into `qty'bolts`
+  - hover a selection to see it read out ("`qty` of `bolts`") with its mode;
+    hover a variable to see its mode and fields, or a mode to see its
+    definition
+
+  an **outline** for `Space s`: modes, procedures, operators, modules and
+  top-level variables, nested where they're declared,
+
   and **compiler diagnostics**: when a file is opened or saved, the server
   runs `ga68 -fsyntax-only` on it (from the file's directory, so
   `[[include]]` and module `access` resolve as in a real build) and shows the

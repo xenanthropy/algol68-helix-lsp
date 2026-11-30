@@ -44,6 +44,9 @@ algol68-ls/               language server (Crystal, no shard dependencies)
     context.cr            comment/string/pragmat region + word prefix at the cursor (raw-text scan)
     completion.cr         snippets, keywords, modes, prelude names and operators
     diagnostics.cr        runs ga68 -fsyntax-only, converts its SARIF output to LSP diagnostics
+    analysis.cr           scope-aware modes of identifiers and fields of structure modes
+    selections.cr         `record.` field completion, reversed-selection hints/quick fixes, hover
+    symbols.cr            textDocument/documentSymbol outline
     tree_sitter.cr        minimal FFI binding to the tree-sitter runtime + grammar
   spec/                   crystal spec (unit + in-memory protocol round trips)
   vendor/tree-sitter/     tree-sitter C runtime v0.25.10 (lib/ only, no wasm), MIT
@@ -148,6 +151,23 @@ after regenerating the grammar run `make clean && make` here too.
   are dropped. If ga68 can't be run, one `window/showMessage` warning is sent
   and diagnostics stay off. Config arrives as `initializationOptions`
   (`ga68`, `ga68Args`), i.e. Helix's `config = { … }`.
+- **Analysis** (`analysis.cr`) is deliberately approximate: it records the
+  declarer of every identifier (variable/identity declarations, parameters,
+  conformity specifications) with its range, and the declarer of every mode
+  indication. Lookup follows Algol 68 scoping: visible throughout the
+  declaring range, innermost wins. `resolve` follows mode indications and
+  dereferences `ref`. Tags compare without underscores, bold words
+  upper-cased, as ga68 does. It does not type expressions (slices, calls,
+  formulas), so chains must end in a plain identifier.
+- **Selections** (`x'y'z` ≡ `x of y of z`). Field completion triggers on `.`,
+  which has no meaning in Algol 68 code. The text is re-parsed with the `.`
+  blanked out, and the item's textEdit replaces `record.` with
+  `field'record` (filterText `record.field`, so Helix keeps filtering while
+  the field is typed). The reversed-selection hint fires only when a chain
+  fails to resolve **and** its reverse resolves, so unknown names never
+  trigger it; it was checked against all of GCC's SUPPER tests (no hits).
+  Compiler diagnostics are stored per document and republished together with
+  these hints, so neither overwrites the other.
 - **SARIF columns are display columns**: GCC expands tabs to multiples of 8
   (ignoring `-ftabstop`) and counts wide characters as 2. Text output's
   `-fdiagnostics-column-unit=byte` has no effect on SARIF.
@@ -230,11 +250,13 @@ selects the first item and Enter accepts it.
      brief `(c | a | b)` variant; none inside comments or strings.
    - ✅ Keyword, standard mode, prelude identifier and operator completion.
    - ✅ Diagnostics via `ga68 -fsyntax-only` (on open and save).
-   - Document symbols.
-   - Field completion with `.`: `bolts.` offers `qty'bolts`, `name'bolts` and
-     rewrites the text (`.` has no meaning in Algol 68 code, so it is a safe
-     trigger); nested records chain (`centre'c.` → `x'centre'c`).
-   - Backwards-selection hint: when `z'y'x` does not resolve but `x'y'z` does,
-     warn "record'field instead of field'record?" with a quick fix.
-   - Hover on selections showing the plain reading and resulting mode.
+   - ✅ Document symbols.
+   - ✅ Field completion with `.`: `bolts.` offers `qty'bolts`, `name'bolts`
+     and rewrites the text; nested records chain (`centre'c.` → `x'centre'c`).
+   - ✅ Backwards-selection hint: when `z'y'x` does not resolve but `x'y'z`
+     does, a warning with a quick fix.
+   - ✅ Hover on selections (plain reading and mode), variables and modes.
+   - Ideas: go-to-definition (the analysis already knows declarations), a
+     hint for comparing a `ref ref` variable with `nil` (needs a cast:
+     `ref Node (cur) isnt nil`), signature help for prelude procedures.
 3. Maybe later: UPPER stropping as a separate `algol68-upper` language.
