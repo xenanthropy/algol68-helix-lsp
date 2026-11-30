@@ -26,8 +26,8 @@ Comment with keywords and quotes inside
 Pragmats
 ============================================================
 
-pr include "lib.a68" pr
-pragmat something else pragmat
+[[include "lib.a68"]]
+[[access Json in "json.a68"]]
 skip
 
 ---
@@ -38,10 +38,10 @@ skip
   (skip))
 
 ============================================================
-Identifier starting with pr is not a pragmat
+Words pr and co are plain identifiers in SUPPER
 ============================================================
 
-print (prime)
+print (pr, co, prime)
 
 ---
 
@@ -49,13 +49,15 @@ print (prime)
   (call
     (identifier)
     (arguments
+      (identifier)
+      (identifier)
       (identifier))))
 
 ============================================================
 Integer, real and bits denotations
 ============================================================
 
-(42, 3.14, .5, 1e10, 2.5e-3, 16r ff, 2r1010, 8r777)
+(42, 3.14, .5, 1e10, 1.e5, 2.5e-3, 16r ff, 2r1010, 8r777, 2r 1010 0101, 10r99)
 
 ---
 
@@ -66,6 +68,9 @@ Integer, real and bits denotations
     (real)
     (real)
     (real)
+    (real)
+    (bits)
+    (bits)
     (bits)
     (bits)
     (bits)))
@@ -74,7 +79,8 @@ Integer, real and bits denotations
 Long denotations
 ============================================================
 
-long long int x = long long 100
+long long int x = long long 100;
+word bits w = word 16rff
 
 ---
 
@@ -85,7 +91,14 @@ long long int x = long long 100
     (defining_identifier
       (identifier)
       (long_denotation
-        (integer)))))
+        (integer))))
+  (variable_declaration
+    (sized_mode
+      (primitive_mode))
+    (defining_identifier
+      (identifier)
+      (long_denotation
+        (bits)))))
 
 ============================================================
 String breaks
@@ -124,7 +137,9 @@ Booleans, nil, skip, empty
 Mode and operator indications
 ============================================================
 
-Point p = origin PLUS offset
+Point p = origin PLUS offset;
+NP np;
+j := Leng 1.2 + Abs x
 
 ---
 
@@ -135,5 +150,19 @@ Point p = origin PLUS offset
       (identifier)
       (formula
         (identifier)
+        (operator_indication)
+        (identifier))))
+  (variable_declaration
+    (mode_indication)
+    (defining_identifier
+      (identifier)))
+  (assignation
+    (identifier)
+    (formula
+      (formula
+        (operator_indication)
+        (real))
+      (operator)
+      (formula
         (operator_indication)
         (identifier)))))

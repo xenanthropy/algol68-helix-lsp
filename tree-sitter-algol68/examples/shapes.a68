@@ -19,7 +19,7 @@ begin
 
    [] Shape shapes = (Circle (Point (0, 0), 1.5), Square (Point (1, 1), 2));
    real total := 0;
-   for i from lwb shapes to upb shapes
+   for i from LWB shapes to UPB shapes
    do
       total +:= area (shapes[i])
    od;

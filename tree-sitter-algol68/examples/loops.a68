@@ -9,7 +9,7 @@ begin
    while k < n do k +:= 1 od;
    for i while i < 100 do ~ od;
    [1:n] int squares;
-   for i from lwb squares to upb squares do squares[i] := i * i od;
+   for i from LWB squares to UPB squares do squares[i] := i * i od;
    [] int middle = squares[3:7 @ 1];
    bits mask = 16r ff, low = 2r1010;
    long int big = long 1000000;
@@ -18,7 +18,7 @@ begin
    string s = "a ""quoted"" word, a tab't and a smiley'(U0001F600)";
    bool ok = (k = 0 | true | false);
    int choice = (k | 10, 20, 30 | 0);
-   ok := not ok orel abs k > 2;
+   ok := NOT ok orel ABS k > 2;
    sum := (k > 0 | sum |: k < 0 | -sum | 0);
    do
       k -:= 1;

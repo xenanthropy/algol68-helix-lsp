@@ -127,7 +127,7 @@ case i in a, b, c ouse j in d out e esac
 Conformity clause
 ============================================================
 
-case u in (int i): i, (real r): round r, (void): 0 esac
+case u in (int i): i, (real r): ROUND r, (void): 0 esac
 
 ---
 
@@ -146,7 +146,7 @@ case u in (int i): i, (real r): round r, (void): 0 esac
           (primitive_mode)
           (identifier))
         (formula
-          (operator_word)
+          (operator_indication)
           (identifier)))
       (specified_unit
         (specification
@@ -240,7 +240,7 @@ access Counter begin bump end
       (identifier)))
   (access_clause
     (revelation
-      (mode_indication))
+      (module_indication))
     (closed_clause
       (identifier))))
 
@@ -251,7 +251,7 @@ Clauses still open at end of file are closed implicitly
 begin
    int total := 0;
    for i to 10 do
-      if odd i then
+      if ODD i then
 
 ---
 
@@ -268,7 +268,8 @@ begin
       (do_part
         (conditional_clause
           (enquiry_clause
-            (formula
-              (operator_word)
-              (identifier)))
+            (variable_declaration
+              (mode_indication)
+              (defining_identifier
+                (identifier))))
           (then_part))))))

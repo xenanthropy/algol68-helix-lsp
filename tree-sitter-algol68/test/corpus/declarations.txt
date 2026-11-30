@@ -34,7 +34,8 @@ Identity and variable declarations
 real pi = 3.14159, e = 2.71828;
 int count := 0, limit;
 heap Node n;
-loc int tmp := 1
+loc int tmp := 1;
+Item a, bool found := false
 
 ---
 
@@ -62,7 +63,15 @@ loc int tmp := 1
     (primitive_mode)
     (defining_identifier
       (identifier)
-      (integer))))
+      (integer)))
+  (variable_declaration
+    (mode_indication)
+    (defining_identifier
+      (identifier))
+    (primitive_mode)
+    (defining_identifier
+      (identifier)
+      (boolean))))
 
 ============================================================
 Row declarers
@@ -209,7 +218,7 @@ Operator and priority declarations
 prio MAX = 9, +* = 6;
 op MAX = (int a, b) int: (a > b | a | b);
 op + = (Point a, b) Point: (x of a + x of b, y of a + y of b);
-op abs = (Point p) real: sqrt (x of p ** 2 + y of p ** 2)
+op ABS = (Point p) real: sqrt (x of p ** 2 + y of p ** 2)
 
 ---
 
@@ -217,9 +226,10 @@ op abs = (Point p) real: sqrt (x of p ** 2 + y of p ** 2)
   (priority_declaration
     (priority_definition
       (operator_indication)
-      (integer))
-    (priority_definition
-      (operator)
+      (integer)))
+  (formula
+    (operator)
+    (formula
       (integer)))
   (operation_declaration
     (operation_definition
@@ -268,7 +278,7 @@ op abs = (Point p) real: sqrt (x of p ** 2 + y of p ** 2)
               (identifier)))))))
   (operation_declaration
     (operation_definition
-      (operator_word)
+      (operator_indication)
       (routine_text
         (parameter_list
           (parameter
@@ -299,7 +309,9 @@ Public declarations
 
 pub int counter := 0;
 pub proc reset = void: counter := 0;
-pub mode Id = int
+pub mode Id = int;
+pub heap proc hv := (int a) int: a;
+mode A = int, B = real, proc f = void: skip
 
 ---
 
@@ -320,7 +332,30 @@ pub mode Id = int
   (mode_declaration
     (mode_definition
       (mode_indication)
-      (primitive_mode))))
+      (primitive_mode)))
+  (procedure_declaration
+    (procedure_definition
+      (identifier)
+      (routine_text
+        (parameter_list
+          (parameter
+            (primitive_mode)
+            (parameter_name)))
+        (primitive_mode)
+        (identifier))))
+  (mode_declaration
+    (mode_definition
+      (mode_indication)
+      (primitive_mode))
+    (mode_definition
+      (mode_indication)
+      (primitive_mode)))
+  (procedure_declaration
+    (procedure_definition
+      (identifier)
+      (routine_text
+        (primitive_mode)
+        (skip)))))
 
 ============================================================
 Module declaration
@@ -340,10 +375,10 @@ fed
 (source_file
   (module_declaration
     (module_definition
-      (mode_indication)
+      (module_indication)
       (revelation
-        (mode_indication)
-        (mode_indication))
+        (module_indication)
+        (module_indication))
       (procedure_declaration
         (procedure_definition
           (identifier)

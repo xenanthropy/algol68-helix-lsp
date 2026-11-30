@@ -14,7 +14,7 @@
 (integer) @constant.numeric.integer
 (real) @constant.numeric.float
 (bits) @constant.numeric
-(long_denotation ["long" "short"] @keyword.storage.modifier)
+(long_denotation ["long" "short" "word"] @keyword.storage.modifier)
 
 (boolean) @constant.builtin.boolean
 [(nil) (skip) (empty)] @constant.builtin
@@ -27,8 +27,8 @@
 (operation_definition name: (_) @function.special)
 (priority_definition name: (_) @function.special)
 (mode_definition name: (_) @type)
-(module_definition name: (_) @namespace)
-(revelation module: (_) @namespace)
+(module_indication) @namespace
+(language_indication) @namespace
 
 (label name: (identifier) @label)
 (jump label: (identifier) @label)
@@ -62,7 +62,6 @@
 
 (operator) @operator
 (operator_indication) @operator
-(operator_word) @keyword.operator
 (formula operator: "=" @operator)
 (formula operator: "~" @operator)
 
@@ -132,7 +131,10 @@
   "begin"
   "end"
   "par"
+  "assert"
 ] @keyword
+
+"nest" @keyword.directive
 
 [
   "mode"
@@ -151,6 +153,7 @@
   "flex"
   "long"
   "short"
+  "word"
   "loc"
   "heap"
 ] @keyword.storage.modifier

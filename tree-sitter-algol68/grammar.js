@@ -23,21 +23,19 @@ const PREC = {
   primary: 8, // calls, slices, brief selections
 };
 
-// Standard-prelude operators that SUPPER spells as lowercase reserved words.
-const STD_OPERATORS = [
-  'abs', 'sign', 'odd', 'not', 'and', 'or', 'xor',
-  'over', 'mod', 'elem', 'elems', 'upb', 'lwb',
-  'eq', 'ne', 'lt', 'le', 'gt', 'ge',
-  'plusab', 'minusab', 'timesab', 'divab', 'overab', 'modab', 'plusto',
-  'shl', 'shr', 'up', 'down', 'bin', 'repr', 'round', 'entier',
-  'leng', 'shorten', 're', 'im', 'arg', 'conj',
-];
-
-// Standard modes that are reserved words.
+// Standard modes that are reserved words in ga68.
 const STD_MODES = [
   'int', 'real', 'bool', 'char', 'string', 'bits', 'bytes', 'compl',
-  'void', 'sema', 'format', 'file', 'channel',
+  'void', 'sema', 'file', 'channel',
 ];
+
+// Bold words (mode, operator and module indications) are scanned by the
+// external scanner. Spelling does not say whether a bold word is a mode or an
+// operator, so the role normally comes from its position. The exception is
+// the standard-prelude operators (ABS, UPB, DOWN, ...), which the scanner
+// recognises in any capitalisation and reports as `_prelude_operator`; this
+// resolves phrases such as `DOWN mutex` or `Abs (x)` that position alone
+// cannot.
 
 const commaSep1 = (rule) => seq(rule, repeat(seq(',', rule)));
 
@@ -54,6 +52,8 @@ module.exports = grammar({
     // open while the user is typing get closed and remain real nodes (which
     // keeps highlighting and auto-indentation working on unfinished code).
     $._implicit_end,
+    $._bold_tag,
+    $._prelude_operator,
     $._error_sentinel,
   ],
 
@@ -64,6 +64,17 @@ module.exports = grammar({
     // vs. `(int a): ...` conformity specification; the token after `)` decides.
     [$.parameter, $.defining_identifier],
     [$.specification, $.defining_identifier, $.parameter],
+    // `Thing x` at the start of a phrase: a declaration of `x` with mode
+    // Thing, or the monadic operator Thing applied to `x`. Declarations win.
+    [$.mode_indication, $.operator_indication],
+    // Declarations may be joined by commas, even of different kinds:
+    // `mode A = int, B = real, proc f = void: skip`. After a comma, the next
+    // token decides whether the same declaration continues.
+    [$.mode_declaration],
+    [$.priority_declaration],
+    [$.procedure_declaration],
+    [$.operation_declaration],
+    [$.module_declaration],
   ],
 
   rules: {
@@ -119,23 +130,23 @@ module.exports = grammar({
       $.module_declaration,
     ),
 
-    mode_declaration: $ => prec.right(seq(
+    mode_declaration: $ => seq(
       optional('pub'),
       'mode',
       commaSep1($.mode_definition),
-    )),
+    ),
 
     mode_definition: $ => seq(
-      field('name', $._indicant),
+      field('name', $.mode_indication),
       '=',
       field('type', choice($._declarer, $.incomplete)),
     ),
 
-    priority_declaration: $ => prec.right(seq(
+    priority_declaration: $ => seq(
       optional('pub'),
       'prio',
       commaSep1($.priority_definition),
-    )),
+    ),
 
     priority_definition: $ => seq(
       field('name', $._operator),
@@ -146,23 +157,28 @@ module.exports = grammar({
     // Covers identity declarations (`real pi = 3.14`) and variable
     // declarations (`int x := 0`, `heap Node n`). They differ only in the
     // symbol before the source, so one rule is simpler and more forgiving.
-    variable_declaration: $ => prec.right(seq(
+    // Dynamic precedence: when `Thing x` could also be a monadic formula, the
+    // declaration reading is preferred.
+    variable_declaration: $ => prec.dynamic(1, prec.right(seq(
       optional('pub'),
       optional(choice('loc', 'heap')),
       field('type', $._declarer),
-      commaSep1($.defining_identifier),
-    )),
+      $.defining_identifier,
+      // `Item a, bool found := false`: a later item may bring its own declarer.
+      repeat(seq(',', optional(field('type', $._declarer)), $.defining_identifier)),
+    ))),
 
     defining_identifier: $ => prec.right(seq(
       field('name', $.identifier),
       optional(seq(choice('=', ':='), field('value', choice($._unit, $.incomplete)))),
     )),
 
-    procedure_declaration: $ => prec.right(seq(
+    procedure_declaration: $ => seq(
       optional('pub'),
+      optional(choice('loc', 'heap')),
       'proc',
       commaSep1($.procedure_definition),
-    )),
+    ),
 
     procedure_definition: $ => prec.right(seq(
       field('name', $.identifier),
@@ -170,12 +186,12 @@ module.exports = grammar({
       field('value', choice($._unit, $.incomplete)),
     )),
 
-    operation_declaration: $ => prec.right(seq(
+    operation_declaration: $ => seq(
       optional('pub'),
       'op',
       optional(field('type', $.operator_plan)),
       commaSep1($.operation_definition),
-    )),
+    ),
 
     operator_plan: $ => seq(
       '(', commaSep1($._declarer), ')', $._declarer,
@@ -187,13 +203,13 @@ module.exports = grammar({
       field('value', choice($._unit, $.incomplete)),
     )),
 
-    module_declaration: $ => prec.right(seq(
+    module_declaration: $ => seq(
       'module',
       commaSep1($.module_definition),
-    )),
+    ),
 
     module_definition: $ => seq(
-      field('name', $._indicant),
+      field('name', $.module_indication),
       '=',
       optional($.revelation),
       'def',
@@ -207,7 +223,7 @@ module.exports = grammar({
     // `access Foo, pub Bar`
     revelation: $ => seq(
       'access',
-      commaSep1(seq(optional('pub'), field('module', $._indicant))),
+      commaSep1(seq(optional('pub'), field('module', $.module_indication))),
     ),
 
     // ------------------------------------------------------------------
@@ -228,7 +244,7 @@ module.exports = grammar({
 
     primitive_mode: _ => choice(...STD_MODES),
 
-    sized_mode: $ => seq(repeat1(choice('long', 'short')), $.primitive_mode),
+    sized_mode: $ => seq(repeat1(choice('long', 'short', 'word')), $.primitive_mode),
 
     reference_mode: $ => prec.right(seq('ref', $._declarer)),
 
@@ -268,13 +284,14 @@ module.exports = grammar({
       field('result', $._declarer),
     )),
 
-    // Bold words: a capitalised word containing a lowercase letter is taken to
-    // be a mode indication, an all-caps one an operator indication. This is a
-    // convention, not a rule of the language, so declarations accept either.
-    mode_indication: _ => /[A-Z][A-Z0-9_]*[a-z][A-Za-z0-9_]*/,
-    operator_indication: _ => /[A-Z][A-Z0-9_]*/,
+    // A bold word in declarer position. A prelude operator name is accepted
+    // too, in case a program declares a mode with that name.
+    mode_indication: $ => choice($._bold_tag, $._prelude_operator),
 
-    _indicant: $ => choice($.mode_indication, $.operator_indication),
+    // A bold word in operator position.
+    operator_indication: $ => choice($._bold_tag, $._prelude_operator),
+
+    module_indication: $ => $._bold_tag,
 
     // ------------------------------------------------------------------
     // Units
@@ -286,6 +303,8 @@ module.exports = grammar({
       $.conditional_formula,
       $.routine_text,
       $.jump,
+      $.formal_hole,
+      $.assertion,
       $._tertiary,
     ),
 
@@ -329,6 +348,15 @@ module.exports = grammar({
       field('label', $.identifier),
     )),
 
+    // `nest "name"` / `nest C "name"`: a routine provided by another language.
+    formal_hole: $ => seq(
+      'nest',
+      optional(field('language', alias($._bold_tag, $.language_indication))),
+      field('name', $.string),
+    ),
+
+    assertion: $ => seq('assert', $._enclosed_clause),
+
     _tertiary: $ => choice($.formula, $._secondary),
 
     formula: $ => choice(
@@ -346,7 +374,6 @@ module.exports = grammar({
     _operator: $ => choice(
       $.operator,
       $.operator_indication,
-      alias(choice(...STD_OPERATORS), $.operator_word),
       '=',
     ),
 
@@ -397,7 +424,13 @@ module.exports = grammar({
       field('index', $.indexer),
     )),
 
-    indexer: $ => seq('[', commaSep1(choice($._unit, $.trimmer)), ']'),
+    // Empty positions are allowed: `a[2,]` takes a whole row.
+    indexer: $ => seq(
+      '[',
+      optional(choice($._unit, $.trimmer)),
+      repeat(seq(',', optional(choice($._unit, $.trimmer)))),
+      ']',
+    ),
 
     trimmer: $ => choice(
       seq(
@@ -523,15 +556,20 @@ module.exports = grammar({
     integer: _ => /[0-9]+/,
 
     real: _ => token(choice(
-      seq(/[0-9]*/, '.', /[0-9]+/, optional(seq(/[eE\\]/, optional(/[+-]/), /[0-9]+/))),
-      seq(/[0-9]+/, /[eE\\]/, optional(/[+-]/), /[0-9]+/),
+      seq(/[0-9]*/, '.', /[0-9]+/, optional(seq(/[eE]/, optional(/[+-]/), /[0-9]+/))),
+      seq(/[0-9]+/, '.', /[eE]/, optional(/[+-]/), /[0-9]+/),
+      seq(/[0-9]+/, /[eE]/, optional(/[+-]/), /[0-9]+/),
     )),
 
-    // Radix 2, 4, 8 or 16; a space may separate the radix from the digits.
-    bits: _ => token(seq(choice('2r', '4r', '8r', '16r'), /[ \t]*/, /[0-9a-fA-F]+/)),
+    // Radix 2, 4, 8, 10 (GNU) or 16. Blanks may follow the `r`; between the
+    // digits they are allowed except for radix 16. Hex digits are lowercase.
+    bits: _ => token(choice(
+      seq('16r', /[ \t]*/, /[0-9a-f]+/),
+      seq(choice('2r', '4r', '8r', '10r'), /[ \t]*/, /[0-9]+([ \t]+[0-9]+)*/),
+    )),
 
     long_denotation: $ => seq(
-      repeat1(choice('long', 'short')),
+      repeat1(choice('long', 'short', 'word')),
       choice($.integer, $.real, $.bits),
     ),
 

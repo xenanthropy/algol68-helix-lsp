@@ -13,8 +13,10 @@ query files. A small language server comes later.
   going to be merged to `main`; do not open PRs against `main`.
 - **Provenance:** language facts (reserved words, denotation syntax, comment and
   pragmat forms, clause structure) come from the language definition itself:
-  the GNU `ga68` manual (https://gcc.gnu.org/onlinedocs/ga68/) and the Revised
-  Report on Algol 68. Existing editor modes for other editors may be consulted
+  the GNU `ga68` manual (https://gcc.gnu.org/onlinedocs/ga68/), the ga68
+  compiler sources (`gcc/algol68/` in GCC; the scanner and keyword table are
+  the final word when they disagree with the manual) and the Revised Report on
+  Algol 68. Existing editor modes for other editors may be consulted
   only to sanity-check behaviour. Never copy their code, regexes, comments or
   structure, and do not name or credit their authors in this repo. Write
   everything from scratch in our own words.
@@ -25,7 +27,7 @@ query files. A small language server comes later.
 ```
 tree-sitter-algol68/      tree-sitter grammar (self-contained, could be published alone)
   grammar.js              grammar definition
-  src/scanner.c           external scanner: nestable comments, pragmats
+  src/scanner.c           external scanner: comments, pragmats, strings, bold words, implicit end
   src/parser.c …          GENERATED; committed so Helix can build it with only a C compiler
   test/corpus/*.txt       tree-sitter corpus tests
   examples/*.a68          sample programs (written fresh)
@@ -44,6 +46,17 @@ tree-sitter test
 tree-sitter parse examples/*.a68 --quiet   # should report no ERROR/MISSING nodes
 ```
 
+**Real-world check against GCC's testsuite** (should stay at 100%): fetch only
+the Algol 68 directories, then parse every SUPPER test that is expected to
+compile (UPPER-stropped tests and tests with expected errors are skipped):
+
+```bash
+git clone --depth 1 --filter=blob:none --sparse https://github.com/gcc-mirror/gcc.git gcc
+git -C gcc sparse-checkout set gcc/algol68 gcc/testsuite/algol68
+grep -rL 'stropping=upper\|dg-error\|dg-warning\|dg-excess' gcc/gcc/testsuite/algol68 --include=*.a68 > supper.txt
+tree-sitter parse --paths supper.txt --quiet --stat
+```
+
 Always regenerate and commit `src/` after editing `grammar.js`.
 
 ## Design notes
@@ -58,9 +71,19 @@ Always regenerate and commit `src/` after editing `grammar.js`.
 - **Formula precedence is flat.** User `prio` declarations can't be known while
   parsing, so all dyadic operators share one left-associative level. Monadic
   binds tighter.
-- **Conflicts** are kept minimal. The only genuine one is `( Mode x` followed
-  by `)` — a routine-text parameter list, a declaration in a closed clause, or a
-  conformity specification. The token after `)` decides.
+- **Bold words get their role from position.** Spelling never says whether a
+  bold word is a mode or an operator (`NP` can be a mode, `Abs` an operator;
+  ga68 upper-cases every bold word). The scanner reads the whole word,
+  normalises it like ga68 does, and reports standard-prelude operators
+  (`PRELUDE_OPERATORS` in scanner.c, taken from ga68's prelude) as
+  `_prelude_operator`; every other bold word is `_bold_tag`, which becomes a
+  `mode_indication`, `operator_indication` or `module_indication` according
+  to where it appears. For `Thing x` at the start of a phrase (declaration or
+  monadic formula?) the declaration wins via dynamic precedence.
+- **Conflicts** are only declared where the next token genuinely decides:
+  `( Mode x` + `)` (routine parameters / declaration / conformity
+  specification), bold word role, and comma-joined declarations (`mode A = int,
+  B = real, proc f = …` may mix kinds).
 - **Helix picks the first matching pattern** in `highlights.scm`: keep specific
   patterns above generic ones and `(identifier) @variable` last.
 
@@ -77,34 +100,52 @@ indentation (escape `;` as `\;` for tmux).
 
 ## SUPPER stropping conventions the grammar relies on
 
-- Reserved words are lowercase (`begin`, `if`, `proc`, `mode`, …).
-- Identifiers (tags) are lowercase letters/digits with single underscores: `my_var`.
-- Bold tags start with an uppercase letter. A bold tag containing a lowercase
-  letter (`Point`, `List_node`) is treated as a **mode indication**. An all-caps
-  bold tag (`PLUS`, `ELEM`) is treated as an **operator indication**. This is a
-  highlighting heuristic, not a language rule. Defining positions
-  (`mode X =`, `module X =`, `prio X =`, `op X =`) accept either kind.
-- Bold words: a non-reserved bold word (mode or operator indication) must start
-  with an uppercase letter. Lowercase bold words are reserved words, including the
-  standard prelude operators (`abs`, `mod`, `upb`, `elem`, …).
-- Underscores in tags/bold words are stropping, not significant (`foo_bar` ≡ `foobar`).
+- Reserved words are lowercase (`begin`, `if`, `proc`, `mode`, …), taken from
+  ga68's keyword table (`a68-parser-keywords.cc`). GNU additions: `andth`,
+  `orel`, `access`, `def`, `postlude`, `fed`, `module`, `pub`, `nest`, `egg`,
+  `assert`, `word`. A word with an underscore next to a taggle is never a
+  keyword (`begin_` is an identifier).
+- Identifiers (tags) are lowercase letters and digits; underscores are allowed
+  between taggles and are not significant (`foo_bar` ≡ `foobar`).
+- Bold tags (mode, operator and module indications) start with an uppercase
+  letter; the rest may be any mix of letters and digits. ga68 upper-cases them,
+  so `Abs` ≡ `ABS`.
+- **Standard-prelude operators are bold tags**, not reserved words: `ABS x`,
+  `UPB a`, `x MOD y`, `NOT ok`, `DOWN sema` (or `Abs`, `Upb`, …). A lowercase
+  `abs` is an ordinary identifier. (The manual's lowercase bold in operator
+  tables is typesetting, not SUPPER spelling.)
+- `word` is a sizety like `long`/`short`: `word bits`, `word 16rff`.
+- `nest "name"` / `nest C "name"` is a formal hole (foreign routine);
+  `assert (…)` takes an enclosed clause.
 - Comments: SUPPER has **only** `{ … }`, which nests. (`co`, `comment`, `#` and
   `note` are UPPER-only.)
-- Pragmats: `pr … pr` or `pragmat … pragmat`, not nestable,
-  e.g. `pr include "file.a68" pr`.
+- Pragmats: SUPPER has **only** `[[ … ]]` (not nestable), e.g.
+  `[[include "file.a68"]]`, `[[access Foo in "foo.a68"]]`. `pr`/`pragmat` are
+  UPPER-only, despite the manual's examples.
+- Denotations: reals `3.14`, `.5`, `1.e5`, `2.5e-3` (exponent `e`/`E` only);
+  bits `2r`, `4r`, `8r`, `16r`, plus GNU `10r`. Hex digits are lowercase.
+  Blanks may follow the `r`, and may separate digits except for radix 16.
 - Strings: `""` is a literal quote. String breaks are `''`, `'n`, `'f`, `'r`, `'t`
   and `'(u1234, U0001F600)`.
 - `'` outside strings is brief selection, read like `of`: `x'p` ≡ `x of p`,
   `x'y'z` ≡ `x of y of z`.
 - Operator symbols: a monad `% ^ & + - ~ ! ?` or nomad `> < / = *`, optionally
   followed by a nomad, optionally followed by `:=` or `=:`.
-- ga68 has no published reserved-word list; ours is assembled from the manual's
-  examples and standard-prelude pages (see `STD_MODES` and `STD_OPERATORS` in grammar.js).
 
 ## Roadmap
 
 1. **Phase 1 (done):** grammar + `highlights.scm`, `indents.scm`,
    `textobjects.scm`, `languages.toml`, README install steps.
-2. **Phase 2:** `algol68-ls` in Crystal. Diagnostics via `ga68 -fsyntax-only`,
-   keyword/prelude/snippet completion, document symbols.
+2. **Phase 2:** `algol68-ls` in Crystal.
+   - Snippet completions for block openers (`begin`→`end`, `if`→`fi`,
+     `case`→`esac`, loops→`od`, `proc`/`op`, `module`→`fed`) plus a one-line
+     brief `(c | a | b)` variant; none inside comments or strings.
+   - Diagnostics via `ga68 -fsyntax-only`.
+   - Keyword/prelude completion, document symbols.
+   - Field completion with `.`: `bolts.` offers `qty'bolts`, `name'bolts` and
+     rewrites the text (`.` has no meaning in Algol 68 code, so it is a safe
+     trigger); nested records chain (`centre'c.` → `x'centre'c`).
+   - Backwards-selection hint: when `z'y'x` does not resolve but `x'y'z` does,
+     warn "record'field instead of field'record?" with a quick fix.
+   - Hover on selections showing the plain reading and resulting mode.
 3. Maybe later: UPPER stropping as a separate `algol68-upper` language.

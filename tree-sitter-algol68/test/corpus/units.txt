@@ -20,7 +20,7 @@ a := b := c + 1
 Dyadic and monadic formulas
 ============================================================
 
-x := - a * b + abs c ** 2 / d
+x := - a * b + ABS c ** 2 / d; i := Abs (x Shl 2); DOWN mutex
 
 ---
 
@@ -38,11 +38,24 @@ x := - a * b + abs c ** 2 / d
             (identifier))
           (operator)
           (formula
-            (operator_word)
+            (operator_indication)
             (identifier)))
         (operator)
         (integer))
       (operator)
+      (identifier)))
+  (assignation
+    (identifier)
+    (formula
+      (operator_indication)
+      (closed_clause
+        (formula
+          (identifier)
+          (operator_indication)
+          (integer)))))
+  (variable_declaration
+    (mode_indication)
+    (defining_identifier
       (identifier))))
 
 ============================================================
@@ -148,7 +161,7 @@ x of origin := 1; y of p of q; v := value'cur; name'elems[i]; x'y'z
 Calls and slices
 ============================================================
 
-f (a, b); m[i, j]; s[2:5]; s[:n]; s[2: @ 1]; t[3:7 at 1]
+f (a, b); m[i, j]; s[2:5]; s[:n]; s[2: @ 1]; t[3:7 at 1]; m[2,]
 
 ---
 
@@ -186,7 +199,11 @@ f (a, b); m[i, j]; s[2:5]; s[:n]; s[2: @ 1]; t[3:7 at 1]
       (trimmer
         (integer)
         (integer)
-        (integer)))))
+        (integer))))
+  (slice
+    (identifier)
+    (indexer
+      (integer))))
 
 ============================================================
 Casts and generators
@@ -227,7 +244,9 @@ real (1) / 2; ref Node (n); heap Node := (1, nil); loc [1:10] int
 Routine text as an argument
 ============================================================
 
-apply ((int x) int: x * 2, 5)
+apply ((int x) int: x * 2, 5);
+proc c_puts = (string s) void: nest C "puts";
+assert (n > 0)
 
 ---
 
@@ -245,4 +264,22 @@ apply ((int x) int: x * 2, 5)
           (identifier)
           (operator)
           (integer)))
-      (integer))))
+      (integer)))
+  (procedure_declaration
+    (procedure_definition
+      (identifier)
+      (routine_text
+        (parameter_list
+          (parameter
+            (primitive_mode)
+            (parameter_name)))
+        (primitive_mode)
+        (formal_hole
+          (language_indication)
+          (string)))))
+  (assertion
+    (closed_clause
+      (formula
+        (identifier)
+        (operator)
+        (integer)))))

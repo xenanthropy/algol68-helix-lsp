@@ -4,7 +4,7 @@ def
    pub int count := 0;
    pub proc bump = void: count +:= 1;
    pub proc current = int: count;
-   pr include "helpers.a68" pr
+   [[include "helpers.a68"]]
    skip
 postlude
    print (("final count: ", count, newline))

@@ -10,7 +10,7 @@ What you get:
 - **Syntax highlighting** for keywords, standard and user-defined modes,
   operators, denotations (including `16r ff` bits and `long` denotations),
   strings with string breaks (`'n`, `'(u0041)`), nested `{ }` comments and
-  `pr … pr` pragmats.
+  `[[ … ]]` pragmats.
 - **Auto-indentation** for `begin … end`, `if … fi`, `case … esac`,
   `do … od`, brief `( … | … )` clauses, modules and routine texts.
 - **Text objects**: `mif`/`maf` and `]f`/`[f` on procedures and operators,
@@ -53,7 +53,7 @@ Open any `.a68` file and it should be highlighted.
 | Path | What it is |
 |---|---|
 | `tree-sitter-algol68/` | The tree-sitter grammar. The generated parser in `src/` is committed, so building it only needs a C compiler. |
-| `tree-sitter-algol68/test/corpus/` | Grammar tests (`tree-sitter test`). |
+| `tree-sitter-algol68/test/corpus/` | Grammar tests (`tree-sitter test`). The grammar is also checked against every SUPPER program in GCC's Algol 68 testsuite. |
 | `tree-sitter-algol68/examples/` | Sample Algol 68 programs. |
 | `helix/languages.toml` | Language and grammar configuration for Helix. |
 | `helix/queries/algol68/` | Highlight, indent and text-object queries. |
@@ -61,8 +61,11 @@ Open any `.a68` file and it should be highlighted.
 ## Known limitations
 
 - Only SUPPER stropping is supported (UPPER stropping, `pr UPPER pr`, is not).
-- Telling modes from operators relies on the usual convention: `Point` (has a
-  lowercase letter) is a mode, `DIST` (all capitals) is an operator.
+- Whether a bold word is a mode or an operator is worked out from where it
+  appears (standard operators like `ABS`, `UPB` and `DOWN` are always
+  recognised). A phrase like `Thing x` is read as a declaration, so a
+  user-defined monadic operator used as a statement on its own is highlighted
+  as a mode.
 - Helix sets the indentation when a new line is opened and does not re-indent
   as you type, so after typing `fi`, `od`, `end`, etc. on a fresh line you may
   need to dedent it yourself (`<` in normal mode).
