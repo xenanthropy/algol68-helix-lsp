@@ -20,7 +20,7 @@ Programs in this guide are written for ga68.
 
 Check that it works:
 
-```text,nocheck
+```console,nocheck
 $ ga68 --version
 ga68 (GCC) 17.0.0 …
 ```
@@ -35,6 +35,13 @@ begin
 end
 ```
 
+```text,output
+Hello, world!
+```
+
+<details class="compare">
+<summary>C and Python equivalents</summary>
+
 ```c
 #include <stdio.h>
 
@@ -48,13 +55,11 @@ int main(void) {
 print("Hello, world!")
 ```
 
-```text,output
-Hello, world!
-```
+</details>
 
 Compile and run it like a C program:
 
-```text,nocheck
+```console,nocheck
 $ ga68 hello.a68 -o hello
 $ ./hello
 Hello, world!
@@ -86,7 +91,7 @@ ga68 accepts the usual GCC options:
 When the compiler finds a problem it reports the file, line and column, like
 GCC does for C:
 
-```text,nocheck
+```console,nocheck
 hello.a68:3:4: error: tag 'put' has not been declared properly
 ```
 

@@ -15,6 +15,13 @@ begin
 end
 ```
 
+```text,output
+Ada Lovelace, 37
+```
+
+<details class="compare">
+<summary>C and Python equivalents</summary>
+
 ```c
 #include <stdio.h>
 #include <string.h>
@@ -49,9 +56,7 @@ ada.name += " Lovelace"
 print(f"{ada.name}, {ada.age}")
 ```
 
-```text,output
-Ada Lovelace, 37
-```
+</details>
 
 - **`mode Person = struct (string name, int age)`** declares the mode.
   Fields of the same mode can share it: `struct (real x, y)`.
@@ -90,6 +95,13 @@ begin
 end
 ```
 
+```text,output
+1.0 5.0 3.0
+```
+
+<details class="compare">
+<summary>C and Python equivalents</summary>
+
 ```c
 #include <stdio.h>
 
@@ -125,9 +137,7 @@ c.centre.y = 5
 print(f"{c.centre.x:.1f} {c.centre.y:.1f} {c.radius:.1f}")
 ```
 
-```text,output
-1.0 5.0 3.0
-```
+</details>
 
 Writing it record-first, `c'centre'x`, is wrong, and the error message is
 not obvious: ga68 reports *tag 'x' has not been declared properly*. It reads
@@ -180,6 +190,15 @@ begin
 end
 ```
 
+```text,output
+the integer 42
+the real 2.50
+the string "hello"
+```
+
+<details class="compare">
+<summary>C and Python equivalents</summary>
+
 ```c
 #include <stdio.h>
 
@@ -220,11 +239,7 @@ for v in [42, 2.5, "hello"]:
     print(describe(v))
 ```
 
-```text,output
-the integer 42
-the real 2.50
-the string "hello"
-```
+</details>
 
 - Each alternative is `(mode identifier): unit`. Inside the unit,
   the identifier has that mode. The identifier is optional:
@@ -264,6 +279,13 @@ begin
    puts (fixed (total, 0, 2) + "'n")
 end
 ```
+
+```text,output
+9.14
+```
+
+<details class="compare">
+<summary>C and Python equivalents</summary>
 
 ```c
 #include <stdio.h>
@@ -332,9 +354,7 @@ shapes = [Circle((0, 0), 1), Rectangle((0, 0), 2, 3)]
 print(f"{sum(area(s) for s in shapes):.2f}")
 ```
 
-```text,output
-9.14
-```
+</details>
 
 `Circle ((0, 0), 1)` is a cast of a structure display to `Circle`, needed
 here because the row's elements have the union mode `Shape`, so the compiler

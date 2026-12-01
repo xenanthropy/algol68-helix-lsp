@@ -21,9 +21,14 @@ or an interpreter, and you can write real programs with it.
 
 You already program in some other language, and you want to read and write
 Algol 68 without first studying the Revised Report. The guide explains each
-part of the language with small, complete programs, and shows the same
-program in **C** and **Python** next to it, so you can map what you see onto
-what you know.
+part of the language with small, complete programs. Under most of them, after
+the program's output, a collapsed **C and Python equivalents** section shows
+the same program in those two languages, so you can map what you see onto
+what you know. Open it when a comparison helps, skip it when it doesn't.
+
+Every code block is labelled with its language in its top-left corner.
+Programs that are *meant* not to compile, in the chapter on mistakes, are
+labelled "does not compile".
 
 Most existing Algol 68 material was written for older compilers. It is
 correct about the language, but code copied from it usually won't compile with
@@ -36,7 +41,7 @@ here is written for ga68 as it is today.
 Every program in this guide is compiled and run by a script
 (`guide/check-examples.py` in the repository) with ga68, and the C and Python
 versions are compiled and run too. The script checks that all three print
-exactly the output shown under them, and that the examples of *mistakes*
+exactly the output shown, and that the examples of *mistakes*
 really are rejected by the compiler. So what you read here is what ga68 does,
 not what an old textbook says it should do.
 

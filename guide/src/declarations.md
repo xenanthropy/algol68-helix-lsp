@@ -28,6 +28,13 @@ begin
 end
 ```
 
+```text,output
+10 6.2832
+```
+
+<details class="compare">
+<summary>C and Python equivalents</summary>
+
 ```c
 #include <stdio.h>
 
@@ -51,9 +58,7 @@ count = count * 2
 print(f"{count} {PI2:.4f}")
 ```
 
-```text,output
-10 6.2832
-```
+</details>
 
 Use `=` whenever a value doesn't need to change. It documents intent, and the
 compiler holds you to it:
@@ -118,6 +123,13 @@ begin
 end
 ```
 
+```text,output
+7
+```
+
+<details class="compare">
+<summary>C and Python equivalents</summary>
+
 ```c
 #include <stdio.h>
 
@@ -139,9 +151,7 @@ also_x[0] = 7
 print(x[0])
 ```
 
-```text,output
-7
-```
+</details>
 
 Unlike C, there's no `*` or `&`: whether `also_x` means "the name" or "the
 value it refers to" is decided by context. [References and the
@@ -174,6 +184,13 @@ begin
 end
 ```
 
+```text,output
+2 1
+```
+
+<details class="compare">
+<summary>C and Python equivalents</summary>
+
 ```c
 #include <stdio.h>
 
@@ -202,9 +219,7 @@ inner()
 print(f" {x}")
 ```
 
-```text,output
-2 1
-```
+</details>
 
 Blocks with their own declarations are everywhere: `begin … end` and
 `( … )`, but also the parts of `if`, `case` and loops. A loop's counter, for

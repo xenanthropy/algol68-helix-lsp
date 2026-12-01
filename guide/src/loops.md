@@ -36,6 +36,13 @@ begin
 end
 ```
 
+```text,output
+10 7 4 1 = 22
+```
+
+<details class="compare">
+<summary>C and Python equivalents</summary>
+
 ```c
 #include <stdio.h>
 
@@ -58,9 +65,7 @@ for i in range(10, 0, -3):
 print(f"= {total}")
 ```
 
-```text,output
-10 7 4 1 = 22
-```
+</details>
 
 The counter, `i` here, is declared by the loop itself. It is a **constant
 inside the body** (assigning to it is an error) and it **doesn't exist after
@@ -77,6 +82,13 @@ begin
    puts (whole (n, 0) + "'n")
 end
 ```
+
+```text,output
+1024
+```
+
+<details class="compare">
+<summary>C and Python equivalents</summary>
 
 ```c
 #include <stdio.h>
@@ -96,9 +108,7 @@ while n < 1000:
 print(n)
 ```
 
-```text,output
-1024
-```
+</details>
 
 The `while` part is a small block of its own: it may contain declarations and
 several steps, and its last unit is the condition. That lets a loop compute
@@ -117,6 +127,13 @@ begin
    puts (whole (steps, 0) + "'n")
 end
 ```
+
+```text,output
+111
+```
+
+<details class="compare">
+<summary>C and Python equivalents</summary>
 
 ```c
 #include <stdio.h>
@@ -141,9 +158,7 @@ while n != 1:
 print(steps)
 ```
 
-```text,output
-111
-```
+</details>
 
 ## Counting with a condition
 
@@ -160,6 +175,13 @@ begin
    puts (whole (found, 0) + "'n")
 end
 ```
+
+```text,output
+2
+```
+
+<details class="compare">
+<summary>C and Python equivalents</summary>
 
 ```c
 #include <stdio.h>
@@ -184,9 +206,7 @@ for i, value in enumerate(values, start=1):
 print(found)
 ```
 
-```text,output
-2
-```
+</details>
 
 `UPB values` is the upper bound of the row (its last index); Algol 68 rows
 start at 1 by default. See [Rows](rows.md).
@@ -212,6 +232,13 @@ finished:
 end
 ```
 
+```text,output
+8
+```
+
+<details class="compare">
+<summary>C and Python equivalents</summary>
+
 ```c
 #include <stdio.h>
 
@@ -235,9 +262,7 @@ while True:
 print(i)
 ```
 
-```text,output
-8
-```
+</details>
 
 A label may only stand before a statement, not before a declaration. To
 "continue", put the rest of the body in an `if`.

@@ -9,12 +9,14 @@ string after the language is a comma-separated list of flags):
   ```algol68,fragment   a piece of a program: wrapped in `begin ... end`
                         and checked with -fsyntax-only
   ```algol68,error      must FAIL to compile (examples of mistakes)
-  ```c / ```python      comparison programs; run when an output block follows
-  ```text,output        the expected output of the code blocks just before
-                        it (since the previous output block or heading); every
-                        Algol 68, C and Python program in that group must
-                        print exactly this
-  any block with ,nocheck is skipped
+  ```c / ```python      comparison programs, run against the example's output
+  ```text,output        the expected output of one example: the Algol 68
+                        program(s) before it, plus the C and Python versions
+                        before or after it (the chapters put them after, in a
+                        collapsed <details>); an example ends at the next
+                        Algol 68 block, heading or output block. Every
+                        program in it must print exactly this
+  any block with ,nocheck is skipped (```console,nocheck for terminal sessions)
 
 Environment: GA68 (default "ga68"), CC (default "cc"), PYTHON (default
 "python3"). Programs built by ga68 are run with the compiler's lib64 on
@@ -139,26 +141,34 @@ CHECKERS = {"algol68": check_algol68, "c": check_c, "python": check_python}
 
 def check_file(path):
     failures, count = [], 0
-    pending = []
+    group = []          # code blocks sharing one expected output
+    expected = None     # that output, once its block has been seen
 
-    def flush(expected):
-        nonlocal count
-        for block in pending:
+    def flush():
+        nonlocal count, expected
+        for block in group:
             with tempfile.TemporaryDirectory() as d:
                 count += 1
                 problem = CHECKERS[block.lang](block, pathlib.Path(d), expected)
                 if problem:
                     failures.append(f"{block.where()} ({block.lang}): {problem}")
-        pending.clear()
+        group.clear()
+        expected = None
 
     for kind, block in blocks(path):
         if kind == "heading":
-            flush(None)
+            flush()
         elif block.lang == "text" and "output" in block.flags:
-            flush(block.code)
+            if expected is not None:
+                flush()
+            expected = block.code
         elif block.lang in CHECKERS and "nocheck" not in block.flags:
-            pending.append(block)
-    flush(None)
+            # An Algol 68 block after an output starts the next example; C and
+            # Python blocks after the output belong to the same example.
+            if block.lang == "algol68" and expected is not None:
+                flush()
+            group.append(block)
+    flush()
     return count, failures
 
 

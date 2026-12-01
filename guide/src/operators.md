@@ -25,6 +25,13 @@ begin
 end
 ```
 
+```text,output
+4.0 6.0 11.0
+```
+
+<details class="compare">
+<summary>C and Python equivalents</summary>
+
 ```c
 #include <stdio.h>
 
@@ -63,9 +70,7 @@ w = u + v
 print(f"{w.x:.1f} {w.y:.1f} {u.dot(v):.1f}")
 ```
 
-```text,output
-4.0 6.0 11.0
-```
+</details>
 
 An operator declaration looks like a procedure declaration with `op` instead
 of `proc`. The operands are the parameters, one for a **monadic** (prefix)
@@ -177,6 +182,13 @@ begin
 end
 ```
 
+```text,output
+ababab xyxy
+```
+
+<details class="compare">
+<summary>C and Python equivalents</summary>
+
 ```c
 #include <stdio.h>
 #include <string.h>
@@ -199,9 +211,7 @@ int main(void) {
 print("ab" * 3 + " " + 2 * "xy")
 ```
 
-```text,output
-ababab xyxy
-```
+</details>
 
 ## Operators are procedures
 

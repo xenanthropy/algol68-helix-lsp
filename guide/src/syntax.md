@@ -41,6 +41,13 @@ begin
 end
 ```
 
+```text,output
+55
+```
+
+<details class="compare">
+<summary>C and Python equivalents</summary>
+
 ```c
 #include <stdio.h>
 
@@ -59,9 +66,7 @@ for i in range(1, 11):
 print(total)
 ```
 
-```text,output
-55
-```
+</details>
 
 `whole (total, 0)` converts the integer to a string (the `0` means "no
 padding"); [Strings, characters and output](strings.md) covers formatting.
@@ -150,6 +155,13 @@ begin
 end
 ```
 
+```text,output
+42
+```
+
+<details class="compare">
+<summary>C and Python equivalents</summary>
+
 ```c
 #include <stdio.h>
 
@@ -170,9 +182,7 @@ area = width * height
 print(area)
 ```
 
-```text,output
-42
-```
+</details>
 
 `if` and `case` are expressions in the same way, which is why Algol 68 needs
 no separate "ternary operator": see [Choosing: if and case](choices.md).

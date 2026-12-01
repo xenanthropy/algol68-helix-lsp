@@ -18,6 +18,13 @@ begin
 end
 ```
 
+```text,output
+16 5 2 5
+```
+
+<details class="compare">
+<summary>C and Python equivalents</summary>
+
 ```c
 #include <stdio.h>
 
@@ -39,9 +46,7 @@ primes = (2, 3, 5, 7, 11)
 print(squares[3], len(squares), primes[0], len(primes))
 ```
 
-```text,output
-16 5 2 5
-```
+</details>
 
 - **`[1:5] int squares`** declares a row variable of five `int`s, indexed 1
   to 5. Any bounds are allowed (`[0:9]`, `[-3:3]`), and they may be
@@ -75,6 +80,13 @@ begin
 end
 ```
 
+```text,output
+1 99
+```
+
+<details class="compare">
+<summary>C and Python equivalents</summary>
+
 ```c
 #include <stdio.h>
 #include <string.h>
@@ -96,9 +108,7 @@ copy[0] = 99
 print(original[0], copy[0])
 ```
 
-```text,output
-1 99
-```
+</details>
 
 Assigning a row of a different size to a fixed-size row variable is a
 run-time error (*multiple bounds mismatch in assignation*). So is assigning a
@@ -125,6 +135,13 @@ begin
    puts (whole (UPB numbers, 0) + " " + whole (numbers[4], 0) + "'n")
 end
 ```
+
+```text,output
+0 3 4 20
+```
+
+<details class="compare">
+<summary>C and Python equivalents</summary>
 
 ```c
 #include <stdio.h>
@@ -155,9 +172,7 @@ numbers.append(20)
 print(len(numbers), numbers[3])
 ```
 
-```text,output
-0 3 4 20
-```
+</details>
 
 `flex [1:0] int` starts empty: upper bound 0, below the lower bound 1. There
 is no `append`; you build the new row and assign it, as shown. **`string`
@@ -180,6 +195,13 @@ begin
 end
 ```
 
+```text,output
+20 1..3 2 40
+```
+
+<details class="compare">
+<summary>C and Python equivalents</summary>
+
 ```c
 #include <stdio.h>
 
@@ -198,9 +220,7 @@ head, tail = a[:2], a[3:]
 print(middle[0], f"{1}..{len(middle)}", len(head), tail[0])
 ```
 
-```text,output
-20 1..3 2 40
-```
+</details>
 
 To keep or choose the numbering, add `@` (or `at`) and the new lower bound:
 `a[2:4 @ 2]` has bounds 2 to 4. A slice of a variable can be assigned to, as
@@ -222,6 +242,13 @@ begin
 end
 ```
 
+```text,output
+34 4 21
+```
+
+<details class="compare">
+<summary>C and Python equivalents</summary>
+
 ```c
 #include <stdio.h>
 
@@ -241,9 +268,7 @@ second_row = table[1]
 print(table[2][3], len(table[0]), second_row[0])
 ```
 
-```text,output
-34 4 21
-```
+</details>
 
 - `table[i, j]` indexes, with one subscript per dimension.
 - `1 UPB table` and `2 UPB table` are the upper bounds of the first and second

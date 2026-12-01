@@ -15,6 +15,14 @@ begin
 end
 ```
 
+```text,output
+22 12 85
+3 2 3.4 25
+```
+
+<details class="compare">
+<summary>C and Python equivalents</summary>
+
 ```c
 #include <stdio.h>
 
@@ -32,10 +40,7 @@ print(a + b, a - b, a * b)
 print(a // b, a % b, f"{a / b:.1f}", b**2)
 ```
 
-```text,output
-22 12 85
-3 2 3.4 25
-```
+</details>
 
 The table below lists what each operator means. **Watch out for `%`**: in
 Algol 68 it is *division*, not remainder.
@@ -91,6 +96,13 @@ begin
 end
 ```
 
+```text,output
+not big
+```
+
+<details class="compare">
+<summary>C and Python equivalents</summary>
+
 ```c
 #include <stdbool.h>
 #include <stdio.h>
@@ -109,9 +121,7 @@ big = divisor != 0 and 10 // divisor > 1
 print("big" if big else "not big")
 ```
 
-```text,output
-not big
-```
+</details>
 
 With `AND` instead of `andth`, that program divides by zero and crashes.
 

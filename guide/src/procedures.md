@@ -19,6 +19,14 @@ begin
 end
 ```
 
+```text,output
+Hello, Ada!
+144 5.0
+```
+
+<details class="compare">
+<summary>C and Python equivalents</summary>
+
 ```c
 #include <math.h>
 #include <stdio.h>
@@ -56,10 +64,7 @@ greet("Ada")
 print(square(12), f"{hypotenuse(3, 4):.1f}")
 ```
 
-```text,output
-Hello, Ada!
-144 5.0
-```
+</details>
 
 Reading the first declaration: `square` is a procedure taking `(int n)`,
 yielding `int`, and its body is `n * n`.
@@ -91,6 +96,13 @@ begin
 end
 ```
 
+```text,output
+1 2
+```
+
+<details class="compare">
+<summary>C and Python equivalents</summary>
+
 ```c
 #include <stdio.h>
 
@@ -121,9 +133,7 @@ second = next_ticket()
 print(first, second)
 ```
 
-```text,output
-1 2
-```
+</details>
 
 (`calls +:= 1` yields the variable `calls`, which is then dereferenced to its
 new value: so `next_ticket` returns the incremented count.)
@@ -147,6 +157,13 @@ begin
    puts (whole (n, 0) + " " + whole (m, 0) + "'n")
 end
 ```
+
+```text,output
+9 6
+```
+
+<details class="compare">
+<summary>C and Python equivalents</summary>
 
 ```c
 #include <stdio.h>
@@ -181,9 +198,7 @@ n, m = m, n
 print(n, m)
 ```
 
-```text,output
-9 6
-```
+</details>
 
 Compared with C there's no `&` at the call and no `*` inside: the mode
 `ref int` says that a name is wanted, and Algol 68 passes the variable's name
@@ -206,6 +221,13 @@ begin
    puts (whole (sum ((1, 2, 3, 4)), 0) + "'n")
 end
 ```
+
+```text,output
+10
+```
+
+<details class="compare">
+<summary>C and Python equivalents</summary>
 
 ```c
 #include <stdio.h>
@@ -234,9 +256,7 @@ def total(values: list[int]) -> int:
 print(total([1, 2, 3, 4]))
 ```
 
-```text,output
-10
-```
+</details>
 
 Note the double parentheses in `sum ((1, 2, 3, 4))`: the outer pair is the
 argument list, the inner pair the row display.
@@ -290,6 +310,14 @@ begin
 end
 ```
 
+```text,output
+7 81
+40
+```
+
+<details class="compare">
+<summary>C and Python equivalents</summary>
+
 ```c
 #include <stdio.h>
 
@@ -324,10 +352,7 @@ operation = lambda n: n * 10
 print(operation(4))
 ```
 
-```text,output
-7 81
-40
-```
+</details>
 
 `proc (int) int operation := add_one` is an ordinary variable declaration:
 its mode is `proc (int) int`, and it holds a procedure.

@@ -6,5 +6,6 @@ language = "en"
 src = "src"
 
 [output.html]
-additional-js = ["assets/algol68-highlight.js"]
+additional-js = ["assets/algol68-highlight.js", "assets/code-labels.js"]
+additional-css = ["assets/guide.css"]
 git-repository-url = "https://github.com/xenanthropy/algol68-helix-lsp"

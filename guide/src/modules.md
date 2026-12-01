@@ -94,7 +94,7 @@ Each module is compiled on its own with `-c`, which produces an object file
 that also carries the module's interface. The program is then compiled
 against it, and linked with it:
 
-```text,nocheck
+```console,nocheck
 $ ga68 -c counter.a68 -o counter.o
 $ ga68 main.a68 counter.o -o main
 $ ./main

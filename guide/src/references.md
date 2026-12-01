@@ -20,6 +20,13 @@ begin
 end
 ```
 
+```text,output
+1 20 20
+```
+
+<details class="compare">
+<summary>C and Python equivalents</summary>
+
 ```c
 #include <stdio.h>
 
@@ -43,9 +50,7 @@ p[0] = 20
 print(a[0], b[0], p[0])
 ```
 
-```text,output
-1 20 20
-```
+</details>
 
 The mode of `p` is `ref ref int`: a name (the variable `p`) of a name (of an
 `int`). That's why the two assignments differ:
@@ -72,6 +77,13 @@ begin
 end
 ```
 
+```text,output
+same different equal
+```
+
+<details class="compare">
+<summary>C and Python equivalents</summary>
+
 ```c
 #include <stdio.h>
 
@@ -91,9 +103,7 @@ print("same" if p is q else "different", "same" if p is r else "different",
       "equal" if p == r else "unequal")
 ```
 
-```text,output
-same different equal
-```
+</details>
 
 `p` and `r` refer to different variables, which happen to hold equal values.
 
@@ -125,6 +135,13 @@ begin
    puts ("'n")
 end
 ```
+
+```text,output
+16 9 4 1 
+```
+
+<details class="compare">
+<summary>C and Python equivalents</summary>
 
 ```c
 #include <stdio.h>
@@ -171,9 +188,7 @@ while cur is not None:
 print()
 ```
 
-```text,output
-16 9 4 1 
-```
+</details>
 
 Things to notice:
 
@@ -241,6 +256,13 @@ begin
 end
 ```
 
+```text,output
+3 3
+```
+
+<details class="compare">
+<summary>C and Python equivalents</summary>
+
 ```c
 #include <stdio.h>
 #include <stdlib.h>
@@ -287,9 +309,7 @@ for v in (1, 2, 3):
 print(length(stack), stack.value)
 ```
 
-```text,output
-3 3
-```
+</details>
 
 `push` takes `ref ref Node`, the name of the caller's list variable (like
 C's `Node **`), and assigns a new node to it. `length` only reads the list,

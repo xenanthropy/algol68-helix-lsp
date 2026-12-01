@@ -20,6 +20,16 @@ begin
 end
 ```
 
+```text,output
+Hello, world!
+13 Hello world! H
+ababab sorted
+Jello, world
+```
+
+<details class="compare">
+<summary>C and Python equivalents</summary>
+
 ```c
 #include <stdio.h>
 #include <string.h>
@@ -49,12 +59,7 @@ greeting = "J" + greeting[1:]  # Python strings can't be changed in place
 print(greeting)
 ```
 
-```text,output
-Hello, world!
-13 Hello world! H
-ababab sorted
-Jello, world
-```
+</details>
 
 | Operation | Algol 68 | C | Python |
 |---|---|---|---|
@@ -86,6 +91,13 @@ begin
 end
 ```
 
+```text,output
+ALGOL 68 65
+```
+
+<details class="compare">
+<summary>C and Python equivalents</summary>
+
 ```c
 #include <stdio.h>
 
@@ -112,9 +124,7 @@ result = "".join(upper(c) for c in text)
 print(result, ord("A"))
 ```
 
-```text,output
-ALGOL 68 65
-```
+</details>
 
 ## Special characters in strings
 
@@ -136,6 +146,13 @@ begin
 end
 ```
 
+```text,output
+He said "it's done".
+```
+
+<details class="compare">
+<summary>C and Python equivalents</summary>
+
 ```c
 #include <stdio.h>
 
@@ -149,9 +166,7 @@ int main(void) {
 print('He said "it\'s done".')
 ```
 
-```text,output
-He said "it's done".
-```
+</details>
 
 A single apostrophe always starts an escape, so `"it's"` is an error (*invalid
 string break sequence*: `'s` is not an escape). Write `''` for an apostrophe,
@@ -191,6 +206,14 @@ begin
 end
 ```
 
+```text,output
+[42] [  +42] [   42]
+[3.14] [   3.142] [.50] [ 0.50]
+```
+
+<details class="compare">
+<summary>C and Python equivalents</summary>
+
 ```c
 #include <stdio.h>
 
@@ -206,10 +229,7 @@ print(f"[{42}] [{42:+5d}] [{42:5d}]")
 print(f"[{3.14159:.2f}] [{3.14159:8.3f}] [.50] [{0.5:5.2f}]")
 ```
 
-```text,output
-[42] [  +42] [   42]
-[3.14] [   3.142] [.50] [ 0.50]
-```
+</details>
 
 Notice `fixed (0.5, 0, 2)` gives `.50`: with width 0 there is no room left
 for the `0` before the decimal point, so it is left out. Give a width (a
@@ -264,6 +284,13 @@ begin
 end
 ```
 
+```text,output
+124
+```
+
+<details class="compare">
+<summary>C and Python equivalents</summary>
+
 ```c
 #include <stdio.h>
 #include <stdlib.h>
@@ -278,9 +305,7 @@ int main(void) {
 print(int("123") + 1)
 ```
 
-```text,output
-124
-```
+</details>
 
 ## Command-line arguments and the environment
 

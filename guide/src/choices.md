@@ -15,6 +15,16 @@ begin
 end
 ```
 
+```text,output
+-10: freezing
+5: cold
+20: pleasant
+35: hot
+```
+
+<details class="compare">
+<summary>C and Python equivalents</summary>
+
 ```c
 #include <stdio.h>
 
@@ -44,12 +54,7 @@ for temperature in range(-10, 36, 15):
     print(f"{temperature}: {feel}")
 ```
 
-```text,output
--10: freezing
-5: cold
-20: pleasant
-35: hot
-```
+</details>
 
 The keywords are `if`, `then`, `elif`, `else` and `fi` (*if* backwards). The
 condition needs no parentheses, and each part may hold several statements
@@ -88,6 +93,15 @@ begin
 end
 ```
 
+```text,output
+negative
+zero
+positive
+```
+
+<details class="compare">
+<summary>C and Python equivalents</summary>
+
 ```c
 #include <stdio.h>
 
@@ -103,11 +117,7 @@ for n in range(-1, 2):
     print("negative" if n < 0 else "zero" if n == 0 else "positive")
 ```
 
-```text,output
-negative
-zero
-positive
-```
+</details>
 
 `(done | "true" | "false")` is the usual way to turn a `bool` into text.
 
@@ -126,6 +136,13 @@ begin
    puts ("'n")
 end
 ```
+
+```text,output
+? Mon Tue Wed Thu Fri Sat Sun ? 
+```
+
+<details class="compare">
+<summary>C and Python equivalents</summary>
 
 ```c
 #include <stdio.h>
@@ -149,9 +166,7 @@ for day in range(0, 9):
 print()
 ```
 
-```text,output
-? Mon Tue Wed Thu Fri Sat Sun ? 
-```
+</details>
 
 - `case e in a, b, c out d esac` yields `a` when `e` is 1, `b` when 2, `c`
   when 3, and `d` otherwise. Each alternative is a single unit (use

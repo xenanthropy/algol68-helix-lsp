@@ -102,8 +102,17 @@ mdbook build guide                                  # or `mdbook serve guide`
 - Code blocks: ```` ```algol68 ```` is a complete program (compiled; run when
   a ```` ```text,output ```` block follows), ```` ```algol68,fragment ```` is
   wrapped in `begin … end` and syntax-checked, ```` ```algol68,error ```` must
-  fail to compile, `,nocheck` skips a block. ```` ```c ```` and
-  ```` ```python ```` blocks before an output block must print the same output.
+  fail to compile, `,nocheck` skips a block, ```` ```console,nocheck ```` is
+  a terminal session.
+- Example layout: Algol 68 program, then its ```` ```text,output ````, then
+  the comparisons collapsed in `<details class="compare">` with
+  `<summary>C and Python equivalents</summary>` (blank lines around the
+  fences inside it). The checker groups an output with the Algol 68 block(s)
+  before it and the C/Python blocks after it, until the next Algol 68 block,
+  heading or output; all must print the same output.
+- `assets/code-labels.js` labels blocks by class (Algol 68, "does not
+  compile", fragment, C, Python, Output, Terminal); `assets/guide.css` styles
+  the labels and the `details.compare` sections with mdBook theme variables.
   Multi-file module examples and stdin/argv examples are `nocheck` and were
   verified by hand; re-verify them when editing.
 - Every claim about ga68 behaviour or error wording in the guide was checked

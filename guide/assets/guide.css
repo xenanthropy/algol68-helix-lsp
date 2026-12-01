@@ -1,0 +1,63 @@
+/* Language labels on code blocks (added by code-labels.js). */
+
+pre.labelled {
+  position: relative;
+}
+
+pre.labelled > code {
+  padding-top: 2.1em;
+}
+
+.code-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  padding: 0.15em 0.75em;
+  border-bottom-right-radius: 6px;
+  background: var(--table-header-bg);
+  color: var(--icons);
+  font-family: var(--mono-font);
+  font-size: 0.75em;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Mistakes in the gotchas chapter: mark them clearly. */
+pre.labelled-error {
+  border-left: 3px solid var(--warning-border);
+}
+
+.code-label-error {
+  color: var(--fg);
+}
+
+/* Program output reads as a result, not as code. */
+pre.labelled-output > code {
+  font-style: normal;
+}
+
+/* The collapsed C and Python equivalents under each example. */
+
+details.compare {
+  margin: -0.4em 0 1.2em 0;
+  padding: 0 0 0 0.9em;
+  border-left: 3px solid var(--quote-border);
+}
+
+details.compare > summary {
+  cursor: pointer;
+  padding: 0.25em 0;
+  color: var(--icons);
+  font-size: 0.9em;
+  user-select: none;
+}
+
+details.compare > summary:hover {
+  color: var(--icons-hover);
+}
+
+details.compare[open] > summary {
+  margin-bottom: 0.4em;
+}

@@ -34,6 +34,13 @@ begin
 end
 ```
 
+```text,output
+42 1.50 false A Ada
+```
+
+<details class="compare">
+<summary>C and Python equivalents</summary>
+
 ```c
 #include <stdbool.h>
 #include <stdio.h>
@@ -58,9 +65,7 @@ name = "Ada"
 print(f"{count} {ratio:.2f} {'true' if done else 'false'} {initial} {name}")
 ```
 
-```text,output
-42 1.50 false A Ada
-```
+</details>
 
 Some details worth knowing:
 
@@ -121,6 +126,14 @@ begin
 end
 ```
 
+```text,output
+2432902008176640000
+2147483647 9223372036854775807
+```
+
+<details class="compare">
+<summary>C and Python equivalents</summary>
+
 ```c
 #include <limits.h>
 #include <stdio.h>
@@ -143,10 +156,7 @@ print(math.factorial(20))
 print(2**31 - 1, 2**63 - 1)
 ```
 
-```text,output
-2432902008176640000
-2147483647 9223372036854775807
-```
+</details>
 
 20! doesn't fit in an `int`, which is why the loop uses `long int`.
 
@@ -176,6 +186,14 @@ begin
 end
 ```
 
+```text,output
+3.5 7.0 4 3
+97 b
+```
+
+<details class="compare">
+<summary>C and Python equivalents</summary>
+
 ```c
 #include <math.h>
 #include <stdio.h>
@@ -204,10 +222,7 @@ print(f"{half:.1f} {widened:.1f} {rounded} {floored}")
 print(f"{ord(c)} {chr(ord(c) + 1)}")
 ```
 
-```text,output
-3.5 7.0 4 3
-97 b
-```
+</details>
 
 Trying to put a `real` into an `int` without saying how is an error:
 
@@ -235,6 +250,13 @@ begin
 end
 ```
 
+```text,output
+10.44
+```
+
+<details class="compare">
+<summary>C and Python equivalents</summary>
+
 ```c
 #include <stdio.h>
 
@@ -258,9 +280,7 @@ time: Seconds = 9.58
 print(f"{distance / time:.2f}")
 ```
 
-```text,output
-10.44
-```
+</details>
 
 As with `typedef`, the new name is only another name: `Meters` and `Seconds`
 are both just `real`, and the compiler won't stop you mixing them. Modes become
@@ -282,6 +302,13 @@ begin
 end
 ```
 
+```text,output
+13 26 4
+```
+
+<details class="compare">
+<summary>C and Python equivalents</summary>
+
 ```c
 #include <stdio.h>
 
@@ -299,9 +326,7 @@ flags = flags | 0b1000
 print(flags, flags << 1, flags & 0x6)
 ```
 
-```text,output
-13 26 4
-```
+</details>
 
 `ABS` turns `bits` into an `int`, and `BIN` turns an `int` into `bits`. Note
 that hexadecimal digits must be lowercase (`16rff`, not `16rFF`), and that
