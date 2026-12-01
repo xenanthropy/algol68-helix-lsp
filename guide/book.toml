@@ -1,0 +1,10 @@
+[book]
+title = "Learning Algol 68 with ga68"
+authors = ["algol68-helix-lsp contributors"]
+description = "A practical introduction to Algol 68 as compiled by GNU ga68, with C and Python comparisons."
+language = "en"
+src = "src"
+
+[output.html]
+additional-js = ["assets/algol68-highlight.js"]
+git-repository-url = "https://github.com/xenanthropy/algol68-helix-lsp"
