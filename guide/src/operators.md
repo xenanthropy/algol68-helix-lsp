@@ -76,7 +76,7 @@ operator, two for a **dyadic** (infix) one. Then:
   `+` is used (*overloading*);
 - a new dyadic operator must be given a **priority** with `prio` before it
   can be used, here 7, the same as `*`. Without it, ga68 reports
-  *DOT has no priority declaration*. Existing operators like `+` already
+  *dyadic DOT has no priority declaration*. Existing operators like `+` already
   have one.
 
 (`x of a` selects field `x` of `a`; see [Structures](structures.md).)

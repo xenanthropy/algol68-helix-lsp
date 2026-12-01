@@ -55,6 +55,23 @@ What you get:
   on your `PATH`, set its location in the `config = { ga68 = … }` line of
   `languages.toml`; extra compiler flags go in `ga68Args`.
 
+## Learning Algol 68
+
+[`guide/`](guide/) is a practical introduction to Algol 68 as ga68 compiles
+it, from the vocabulary and syntax through modes, procedures, operators,
+structures, rows, references and modules, ending with a chapter of common
+mistakes and the compiler messages they produce. Every example is shown next
+to the same program in C and Python, and every example is compiled and run
+by `guide/check-examples.py`, so the output shown is what ga68 really does.
+
+Read the Markdown files in `guide/src/` directly, or build the book with
+[mdBook](https://rust-lang.github.io/mdBook/) (`pacman -S mdbook` on Arch, a
+single binary):
+
+```bash
+mdbook serve guide --open
+```
+
 ## Installing
 
 1. Add the contents of [`helix/languages.toml`](helix/languages.toml) to your
@@ -103,6 +120,7 @@ Open any `.a68` file and it should be highlighted.
 | `tree-sitter-algol68/` | The tree-sitter grammar. The generated parser in `src/` is committed, so building it only needs a C compiler. |
 | `tree-sitter-algol68/test/corpus/` | Grammar tests (`tree-sitter test`). The grammar is also checked against every SUPPER program in GCC's Algol 68 testsuite. |
 | `tree-sitter-algol68/examples/` | Sample Algol 68 programs. |
+| `guide/` | The Algol 68 guide (mdBook), its example checker and its highlight.js support for Algol 68. |
 | `algol68-ls/` | The language server, in Crystal. `vendor/tree-sitter/` is the tree-sitter C runtime (MIT), compiled in together with the grammar. |
 | `helix/languages.toml` | Language, grammar and language-server configuration for Helix. |
 | `helix/queries/algol68/` | Highlight, indent and text-object queries. |

@@ -34,6 +34,10 @@ tree-sitter-algol68/      tree-sitter grammar (self-contained, could be publishe
 helix/
   languages.toml          snippet to merge into ~/.config/helix/languages.toml
   queries/algol68/*.scm   highlights / indents / textobjects / rainbows queries
+guide/                    "Learning Algol 68 with ga68" (mdBook)
+  src/*.md                chapters; SUMMARY.md is the table of contents
+  check-examples.py       compiles/runs every example (ga68, cc, python3) and compares output
+  assets/algol68-highlight.js   Algol 68 language for mdBook's bundled highlight.js 10
 algol68-ls/               language server (Crystal, no shard dependencies)
   Makefile                compiles vendor/ + ../tree-sitter-algol68/src into build/libalgol68ts.a, then the binary
   src/main.cr             entry point (hand-rolled args; OptionParser would link libpcre2)
@@ -85,6 +89,36 @@ make release    # optimised build; `make install` puts it in ~/.local/bin
 
 The server links the grammar's generated `parser.c`/`scanner.c` directly, so
 after regenerating the grammar run `make clean && make` here too.
+
+Guide, from the repository root (needs ga68, a C compiler and python3):
+
+```bash
+GA68=/path/to/ga68 guide/check-examples.py          # every chapter; must report 0 failed
+mdbook build guide                                  # or `mdbook serve guide`
+```
+
+## Guide conventions
+
+- Code blocks: ```` ```algol68 ```` is a complete program (compiled; run when
+  a ```` ```text,output ```` block follows), ```` ```algol68,fragment ```` is
+  wrapped in `begin … end` and syntax-checked, ```` ```algol68,error ```` must
+  fail to compile, `,nocheck` skips a block. ```` ```c ```` and
+  ```` ```python ```` blocks before an output block must print the same output.
+  Multi-file module examples and stdin/argv examples are `nocheck` and were
+  verified by hand; re-verify them when editing.
+- Every claim about ga68 behaviour or error wording in the guide was checked
+  against the compiler; keep it that way (quote messages exactly).
+- Write for programmers new to Algol 68: explain, compare with C and Python,
+  and translate Algol 68 vocabulary (mode, unit, name, …).
+- Don't name third-party authors (see Provenance).
+- Facts the guide relies on that surprised us: `real` is single precision
+  (`long real` is double); `%` is integer division and `MOD` is never
+  negative; `AND`/`OR` don't short-circuit (`andth`/`orel` do); `-2 ** 2` = 4
+  and `**` groups left; `"x"` is a `char`; slices renumber from 1; `fixed` with
+  width 0 drops the leading zero and positive widths add `+`; `word`, `empty`,
+  `at`, `is`, `in`, `out`, `by`, `go`, `def`, `egg`, `nest`, `file` are
+  reserved; `string_to_real` misbehaves and `string_to_int` isn't public in
+  the ga68 build used; module postludes didn't produce output in our tests.
 
 ## Design notes
 
@@ -266,4 +300,5 @@ selects the first item and Enter accepts it.
    - Ideas: go-to-definition (the analysis already knows declarations), a
      hint for comparing a `ref ref` variable with `nil` (needs a cast:
      `ref Node (cur) isnt nil`), signature help for prelude procedures.
-3. Maybe later: UPPER stropping as a separate `algol68-upper` language.
+3. ✅ Guide (`guide/`): 16 chapters, every example checked against ga68.
+4. Maybe later: UPPER stropping as a separate `algol68-upper` language.

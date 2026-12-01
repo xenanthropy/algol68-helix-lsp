@@ -1,0 +1,141 @@
+# Modules
+
+The Revised Report defines no way to split a program into separately
+compiled parts. ga68 adds **modules** as an extension: a module is a file
+that publishes some declarations, and a program (or another module)
+*accesses* it to use them.
+
+## Writing a module
+
+A module is a file containing a single *module declaration*:
+
+```algol68,nocheck
+{ counter.a68 }
+module Counter =
+def
+   pub mode Tally = struct (string label, int count);
+   pub int total := 0;
+
+   pub proc bump = (ref Tally t) void:
+      begin count of t +:= 1; total +:= 1 end;
+
+   int secret = 42;     { not pub: only visible inside the module }
+   skip
+fed
+```
+
+- `module Counter = def … fed` declares the module. Its name is a bold word,
+  so it starts with a capital.
+- Declarations marked **`pub`** are the module's interface. Anything else,
+  like `secret`, is private to the module.
+- The part between `def` and `fed` (the module's *prelude*) is an ordinary
+  sequence of declarations and statements that runs once, before the program
+  that uses the module starts. It **must end with a unit, not a
+  declaration**, which is why modules usually end with `skip`.
+
+A module can also have a *postlude*, statements that run after the program
+that accessed it has finished, for cleaning up:
+
+```algol68,nocheck
+module Log =
+def
+   pub proc log = (string message) void: puts ("log: " + message + "'n");
+   log ("started");
+   skip
+postlude
+   log ("finished")
+fed
+```
+
+> **Note:** with the development version of ga68 used for this guide, the
+> postlude was compiled but its output did not appear when the program ended.
+> Treat postludes as experimental for now.
+
+## Using a module
+
+A program uses a module's public declarations by **accessing** it:
+
+```algol68,nocheck
+{ main.a68 }
+access Counter
+begin
+   Tally apples := ("apples", 0);
+   bump (apples);
+   bump (apples);
+   puts (label of apples + ": " + whole (count of apples, 0) +
+         ", total " + whole (total, 0) + "'n")
+end
+```
+
+Running it prints `apples: 2, total 2`.
+
+`access Counter` followed by a clause makes `Counter`'s public declarations
+visible inside that clause. Here it covers the whole program, which is the
+usual form, but it can be used on any block, so that a module is only in
+scope where it is needed:
+
+```algol68,nocheck
+begin
+   puts ("before'n");
+   access Counter
+   begin
+      Tally t := ("t", 0);
+      bump (t)
+   end;
+   puts ("after'n")
+end
+```
+
+Several modules are accessed at once with commas: `access Counter, Log`.
+
+## Compiling
+
+Each module is compiled on its own with `-c`, which produces an object file
+that also carries the module's interface. The program is then compiled
+against it, and linked with it:
+
+```text,nocheck
+$ ga68 -c counter.a68 -o counter.o
+$ ga68 main.a68 counter.o -o main
+$ ./main
+apples: 2, total 2
+```
+
+To find module `Counter`, ga68 lowercases its name and looks for
+`counter.m68`, `libcounter.so`, `libcounter.a` or `counter.o`, in the current
+directory and in any directory given with `-I`. So keep each module in a file
+named after it, or tell ga68 about other names with
+`-fmodules-map=filename=Module`.
+
+Compared with the alternatives:
+
+| | Algol 68 (ga68) | C | Python |
+|---|---|---|---|
+| publish | `pub` in a `module` | declarations in a `.h` header | everything at top level (`_name` by convention) |
+| use | `access Counter` | `#include "counter.h"` | `import counter` |
+| private | anything without `pub` | `static` | (convention only) |
+| build | `ga68 -c` each module, then link | `cc -c` each file, then link | none |
+
+## Modules that use modules
+
+A module can access other modules, by putting `access` between `=` and
+`def`. Adding `pub` before the accessed name re-exports it, so programs
+accessing the outer module get the inner one too:
+
+```algol68,nocheck
+module Report = access pub Counter
+def
+   pub proc show = (Tally t) void:
+      puts (label of t + ": " + whole (count of t, 0) + "'n");
+   skip
+fed
+```
+
+## Including files
+
+For simply pasting another file's text in, without separate compilation, use
+the `include` pragmat (the path is relative to the including file):
+
+```algol68,nocheck
+[[include "helpers.a68"]]
+```
