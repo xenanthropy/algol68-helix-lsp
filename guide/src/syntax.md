@@ -95,6 +95,68 @@ end
 3
 ```
 
+## Naming conventions
+
+Because capitals change what a word *is* (a lowercase word is an identifier,
+a capitalised one is a mode or an operator), the naming style is partly
+dictated by the language. Within those rules, this is the usual style, and
+the one this guide follows:
+
+| What | Style | Examples |
+|---|---|---|
+| variables, constants | lowercase, `_` between words | `total`, `max_count` |
+| procedures (functions) | lowercase, `_` between words | `square`, `push_front` |
+| fields of a structure | lowercase, `_` between words | `name`, `next_node` |
+| labels | lowercase | `done`, `next_line` |
+| modes (types) | capitalised, CamelCase | `Point`, `LinkedList`, `HashTable` |
+| operators made of words | ALL CAPS | `DIST`, `DOT`, `PUSH` |
+| modules | capitalised, CamelCase | `Counter`, `LinkedList` |
+
+Some things to keep in mind:
+
+- **Modes and procedures are told apart by case.** A mode is a *type*, so
+  it is capitalised like a class name in other languages (`Point`). A
+  procedure is a *function*, so it is lowercase like a variable (`square`).
+  When you're unsure what something is, look at the first letter.
+- **Operators in ALL CAPS** stand out from modes in a formula: in
+  `a DIST b`, `DIST` is clearly an operator. The standard ones follow this
+  style: `ABS`, `MOD`, `UPB`.
+- **Bold words ignore case and underscores after the first letter**, so
+  `LinkedList`, `Linkedlist`, `LINKEDLIST` and `Linked_List` are all the same
+  name. Pick one spelling and stick to it; the compiler won't complain about
+  inconsistency.
+
+```algol68
+begin
+   mode LinkedList = struct (string name, int length);
+   LINKEDLIST a := ("a", 1);        { the same mode, spelt differently }
+   Linked_List b := ("b", 2);
+   puts (whole (length of a + length of b, 0) + "'n")
+end
+```
+
+```text,output
+3
+```
+
+The flip side is that two names you meant to be different can collide:
+
+```algol68,error
+begin
+   mode LinkedList = struct (int length);
+   mode LINKED_LIST = struct (real total);
+   skip
+end
+```
+
+> error: multiple declaration of mode indicant 'LINKEDLIST'
+
+- **Prefer CamelCase over underscores in bold words.** Underscores in modes,
+  operators and module names are a GNU extension (rejected with
+  `-std=algol68`), and CamelCase keeps module file names obvious: ga68 looks
+  for module `LinkedList` in `linkedlist.a68` / `linkedlist.o`, the name in
+  lowercase with no underscores. See [Modules](modules.md#compiling).
+
 ## Comments
 
 Comments are written in braces and may be nested, so you can comment out a

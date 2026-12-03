@@ -18,3 +18,4 @@
 - [References and the heap](references.md)
 - [Modules](modules.md)
 - [Common mistakes and confusing errors](gotchas.md)
+- [Quick reference](reference.md)

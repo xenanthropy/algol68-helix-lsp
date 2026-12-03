@@ -88,6 +88,24 @@ end
 
 Several modules are accessed at once with commas: `access Counter, Log`.
 
+> **Known problem: modes containing rows.** With the development version of
+> ga68 used for this guide, if a module publishes a mode that is or contains
+> a row (`pub mode IntStack = flex [1:0] int`, or a `struct` with a row
+> field), then *declaring a variable of that mode in the program that
+> accesses the module* crashes the compiler with an *internal compiler
+> error*. Two ways around it work:
+>
+> - Let the module create the values: publish a procedure such as
+>   `pub proc new_stack = ref IntStack: heap IntStack`, and in the program
+>   write `ref IntStack s = new_stack`. The program then only holds a
+>   reference, and the module's procedures work on it as usual.
+> - Or, for code you only reuse as source, put the declarations in a file
+>   (without `module … def` and `fed`) and paste it in with
+>   `[[include "stack.a68"]]`; the mode is then local to the program.
+>
+> Modes without rows, such as `struct (string label, int count)`, are not
+> affected.
+
 ## Compiling
 
 Each module is compiled on its own with `-c`, which produces an object file

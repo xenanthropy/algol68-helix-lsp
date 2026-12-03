@@ -298,6 +298,14 @@ fed
 The part between `def` and `fed` must end with a unit. Add `; skip` after
 the last declaration.
 
+### *internal compiler error* when using a module's mode
+
+If declaring a variable of a mode that a module publishes crashes ga68 with
+*internal compiler error: Segmentation fault*, the mode is or contains a row:
+a known problem in the development version used for this guide. See the note
+in [Modules](modules.md#using-a-module) for two workarounds (a `new_…`
+procedure in the module, or `[[include]]`).
+
 ### *cannot find module 'COUNTER'*
 
 ga68 looks for module `Counter` in `counter.o` (or `counter.m68`,
