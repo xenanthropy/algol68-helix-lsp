@@ -230,6 +230,27 @@ mode of what it holds.**
 Identity declarations (`=`) don't have this problem, since they aren't
 variables: with `ref Node head = …`, `head isnt nil` means what it says.
 
+**Fields have it too.** Selecting a field from a node gives you the *field
+itself*, something you could assign to, so `next of node` is a
+`ref ref Node` just like a variable, whether `node` was declared with `=` or
+`:=`. Comparing it with `nil` compares the field, not the node it points to:
+
+```algol68
+begin
+   mode Node = struct (int value, ref Node next);
+   ref Node last = heap Node := (1, nil);
+   puts ((next of last is nil | "nil" | "not nil") + " ");
+   puts ((ref Node (next of last) is nil | "nil" | "not nil") + "'n")
+end
+```
+
+```text,output
+not nil nil
+```
+
+So the rule is: **when comparing anything with `nil`, cast it to the mode it
+holds**: `ref Node (cur) isnt nil`, `ref Node (next of cur) is nil`.
+
 ## Building a structure in a procedure
 
 A procedure parameter can be a name too, so a procedure can change a list

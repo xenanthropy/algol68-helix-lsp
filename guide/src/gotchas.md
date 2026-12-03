@@ -269,7 +269,9 @@ while ref Node (cur) isnt nil do … od      { right }
 
 `cur` is a variable, so `cur isnt nil` compares the variable itself (never
 nil) instead of the node it holds, and the loop runs off the end of the list.
-Cast it to the mode of its contents. See
+Cast it to the mode of its contents. The same goes for fields:
+`next of node is nil` is always false, because a selected field is itself
+assignable; write `ref Node (next of node) is nil`. See
 [References](references.md#the-ref-ref-trap).
 
 ## Output
