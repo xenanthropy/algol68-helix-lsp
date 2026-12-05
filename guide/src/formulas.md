@@ -81,8 +81,13 @@ like Python's `%`.
 | `andth` | | `&&` | `and` |
 | `orel` | | `\|\|` | `or` |
 
-`=` compares; assignment is `:=`, so the two can't be confused as they are in
-C.
+In a formula, `=` compares, and assignment is always `:=`, so the two can't be
+confused as they are in C (`if (x = 0)`). `=` has one other job: in a
+declaration it means *is defined as*, as in `int limit = 10`, `mode Point = …`
+or `proc square = …`. That isn't an assignment: nothing is stored that could
+change later, `limit` simply *is* 10 (see [Declarations](declarations.md)).
+A declaration always starts with a mode or a keyword such as `proc`, so the
+compiler, and you, can always tell which `=` is meant.
 
 **`AND` and `OR` always evaluate both operands**, unlike `&&` and `and`. When
 the right-hand side is only safe to evaluate if the left-hand side was true,
