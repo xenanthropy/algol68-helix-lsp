@@ -382,6 +382,76 @@ routine would outlive `n`. Python's closures and C++ lambdas that capture by
 value allow this; Algol 68 doesn't promise it works. ga68 compiles it, and
 warns about it with `-Wscope`.
 
+## No default arguments
+
+Every call must pass every argument; leaving one out is an error
+(*incorrect number of arguments for proc (int, int) int*). There are two
+usual substitutes:
+
+- **A second procedure** that fills in the default and calls the first, such
+  as `proc pad_default = (string s) string: pad (s, 8)`. It needs its own
+  name, because procedures can't share a name (see below).
+- **An optional parameter:** make the parameter a union with `void`, so the
+  caller can pass `empty`, the one value of mode `void`, to mean "not given".
+  A conformity `case` then supplies the default:
+
+```algol68
+begin
+   mode MaybeInt = union (int, void);
+
+   proc pad = (string s, MaybeInt width) string:
+      begin
+         int w = case width in (int n): n out 8 esac;   { 8 when not given }
+         string result := s;
+         while UPB result < w do result := " " + result od;
+         result
+      end;
+
+   puts ("[" + pad ("ab", 5) + "] [" + pad ("ab", empty) + "]'n")
+end
+```
+
+```text,output
+[   ab] [      ab]
+```
+
+<details class="compare">
+<summary>C and Python equivalents</summary>
+
+```c
+#include <stdio.h>
+
+/* C has no default arguments either; a sentinel value is the usual trick. */
+#define DEFAULT_WIDTH (-1)
+
+void pad(char *out, const char *s, int width) {
+    int w = width == DEFAULT_WIDTH ? 8 : width;
+    sprintf(out, "%*s", w, s);
+}
+
+int main(void) {
+    char a[32], b[32];
+    pad(a, "ab", 5);
+    pad(b, "ab", DEFAULT_WIDTH);
+    printf("[%s] [%s]\n", a, b);
+    return 0;
+}
+```
+
+```python
+def pad(s: str, width: int | None = None) -> str:
+    w = 8 if width is None else width
+    return s.rjust(w)
+
+
+print(f"[{pad('ab', 5)}] [{pad('ab')}]")
+```
+
+</details>
+
+`empty` plays the role of Python's `None` here, and the union mode says
+exactly which values are allowed: an `int`, or nothing.
+
 ## No overloading
 
 Two procedures in the same block can't share a name, even with different
