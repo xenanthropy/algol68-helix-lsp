@@ -1,7 +1,9 @@
 # Quick reference
 
 A one-page reminder of what things *look like*. For what Algol 68's words
-*mean* (mode, unit, name, …), see [The vocabulary](vocabulary.md). Each
+*mean* (mode, unit, name, …), see [The vocabulary](vocabulary.md); for
+every standard operator and the common procedures, see
+[Standard operators and procedures](standard-operators.md). Each
 section here links back to the chapter that explains it, and all the snippets
 on this page compile.
 

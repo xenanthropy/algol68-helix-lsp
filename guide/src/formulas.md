@@ -2,7 +2,9 @@
 
 A *formula* is an expression made of operators and operands: `a + b * c`.
 Algol 68's standard operators are mostly what you'd expect, with a few
-important differences in meaning and in precedence.
+important differences in meaning and in precedence. This chapter covers the
+everyday ones; [Standard operators and procedures](standard-operators.md)
+lists all of them, with the modes each one takes.
 
 ## Arithmetic
 
@@ -167,6 +169,10 @@ end
 `-2 ** 2` is `(-2) ** 2` = 4, because the monadic minus applies first; in
 Python `-2 ** 2` is -4. And `2 ** 3 ** 2` is `(2 ** 3) ** 2` = 64, where
 Python computes `2 ** (3 ** 2)` = 512. Use parentheses whenever it matters.
+
+The bold operators in this table (`SHL`, `ELEM`, `SET`, …) are explained in
+[Standard operators and procedures](standard-operators.md), along with
+the monadic ones such as `ABS`, `REPR` and `ROUND`.
 
 You can choose the priority of operators you define yourself with `prio`; see
 [Defining your own operators](operators.md).

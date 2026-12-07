@@ -127,7 +127,11 @@ mdbook build guide                                  # or `mdbook serve guide`
   width 0 drops the leading zero and positive widths add `+`; `word`, `empty`,
   `at`, `is`, `in`, `out`, `by`, `go`, `def`, `egg`, `nest`, `file` are
   reserved; `string_to_real` misbehaves and `string_to_int` isn't public in
-  the ga68 build used; module postludes didn't produce output in our tests. A module that publishes a
+  the ga68 build used; `SET`/`CLEAR`/`TEST` number bits from the
+  least significant, starting at 0, while `ELEM` counts from the most
+  significant, starting at 1; plain `ELEMS` on a 2-D row gives only the first
+  dimension; `LEVEL`, sema `UP`/`DOWN` and `compl ** int` aren't implemented
+  ("no lowering routine"); module postludes didn't produce output in our tests. A module that publishes a
   mode which is or contains a row (`flex [1:0] int`, or a struct with a row
   field) makes ga68 crash (internal compiler error in `fill_in_buffer`) when
   the accessing program declares a variable of that mode; workarounds are a
@@ -314,6 +318,6 @@ selects the first item and Enter accepts it.
    - Ideas: go-to-definition (the analysis already knows declarations), a
      hint for comparing a `ref ref` variable with `nil` (needs a cast:
      `ref Node (cur) isnt nil`), signature help for prelude procedures.
-3. ✅ Guide (`guide/`): 16 chapters plus a quick reference, every example
-   checked against ga68.
+3. ✅ Guide (`guide/`): 16 chapters plus a quick reference and a standard
+   operator/procedure reference, every example checked against ga68.
 4. Maybe later: UPPER stropping as a separate `algol68-upper` language.

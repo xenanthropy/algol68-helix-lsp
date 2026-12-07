@@ -19,3 +19,4 @@
 - [Modules](modules.md)
 - [Common mistakes and confusing errors](gotchas.md)
 - [Quick reference](reference.md)
+- [Standard operators and procedures](standard-operators.md)
