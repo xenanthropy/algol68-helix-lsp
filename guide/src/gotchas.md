@@ -313,5 +313,7 @@ procedure in the module, or `[[include]]`).
 ga68 looks for module `Counter` in `counter.o` (or `counter.m68`,
 `libcounter.a`, `libcounter.so`) in the current directory and in `-I`
 directories. Compile the module first with `ga68 -c counter.a68`, keep the
-file name in lowercase, and pass `-I dir` if it is elsewhere. See
+file name in lowercase without underscores (`StringUtils` is looked up as
+`stringutils.o`, never `string_utils.o`), and pass `-I dir` if it is
+elsewhere. See
 [Modules](modules.md#compiling).

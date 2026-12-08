@@ -4,6 +4,7 @@ require "./transport"
 require "./document"
 require "./completion"
 require "./diagnostics"
+require "./modules"
 require "./symbols"
 require "./selections"
 
@@ -22,6 +23,7 @@ module Algol68LS
     @initialized = false
     @shutdown = false
     @ga68 = Diagnostics::Config.new
+    @modules : Modules? = nil
     @ga68_warned = false
 
     def initialize(@transport : Transport)
@@ -135,6 +137,7 @@ module Algol68LS
         args = options["ga68Args"]?.try(&.as_a?).try(&.compact_map(&.as_s?)) || [] of String
         @ga68 = Diagnostics::Config.new(command, args)
       end
+      @modules = Modules.new(@ga68.command, @ga68.args)
 
       {
         capabilities: {
@@ -158,8 +161,12 @@ module Algol68LS
       path = URI.decode(URI.parse(uri).path)
       return unless File.file?(path)
       version = document.version
+      text = document.text
+      modules = @modules
       spawn do
-        result = Diagnostics.check(path, document, @encoding, @ga68)
+        # Build the modules the file accesses first, so ga68 can find them.
+        extra = modules.try(&.prepare(path, text)) || [] of String
+        result = Diagnostics.check(path, document, @encoding, @ga68, extra)
         if failure = result.failure
           warn_once(failure)
         elsif @documents[uri]?.try(&.version) == version

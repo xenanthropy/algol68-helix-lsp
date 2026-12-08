@@ -49,7 +49,11 @@ What you get:
   and **compiler diagnostics**: when a file is opened or saved, the server
   runs `ga68 -fsyntax-only` on it (from the file's directory, so
   `[[include]]` and module `access` resolve as in a real build) and shows the
-  errors and warnings in Helix. Use `Space d` for the list, or set
+  errors and warnings in Helix. Modules that the file accesses are compiled
+  for you first: the server finds the `.a68` file that defines each one (in
+  the same directory, or a `-I` directory from `ga68Args`), builds it with
+  `ga68 -c` into `~/.cache/algol68-ls/`, and rebuilds it when it changes, so
+  `access Utils` works before you've run your own build. Use `Space d` for the list, or set
   `end-of-line-diagnostics = "hint"` under `[editor]` in your Helix
   `config.toml` to see the messages next to the code. If ga68 is not
   on your `PATH`, set its location in the `config = { ga68 = … }` line of

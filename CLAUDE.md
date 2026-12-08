@@ -48,6 +48,7 @@ algol68-ls/               language server (Crystal, no shard dependencies)
     context.cr            comment/string/pragmat region + word prefix at the cursor (raw-text scan)
     completion.cr         snippets, keywords, modes, prelude names and operators
     diagnostics.cr        runs ga68 -fsyntax-only, converts its SARIF output to LSP diagnostics
+    modules.cr            compiles accessed modules from their sources into a cache for diagnostics
     analysis.cr           scope-aware modes of identifiers and fields of structure modes
     selections.cr         `record.` field completion, reversed-selection hints/quick fixes, hover
     symbols.cr            textDocument/documentSymbol outline
@@ -210,6 +211,18 @@ mdbook build guide                                  # or `mdbook serve guide`
   are dropped. If ga68 can't be run, one `window/showMessage` warning is sent
   and diagnostics stay off. Config arrives as `initializationOptions`
   (`ga68`, `ga68Args`), i.e. Helix's `config = { … }`.
+- **Modules for diagnostics** (`modules.cr`). ga68 never compiles a module
+  source itself: `access Utils` needs `utils.o` (or `.m68`/`libutils.a`/
+  `.so`) in an -I directory, named by the module in lower case without
+  underscores (`StringUtils` -> `stringutils`, so `string_utils.o` is NOT
+  found). Before each check the server indexes the `.a68` files in the
+  file's directory and in `-I` dirs from `ga68Args` by the modules they
+  define (tree-sitter, cached by mtime), compiles accessed modules with
+  `ga68 -c`, dependencies first, into `$XDG_CACHE_HOME/algol68-ls/modules/
+  <hash of dir>/`, and passes that directory first with -I. Objects rebuild
+  when their source or a dependency's object is newer; a module that fails to
+  compile leaves no object, so the user sees "cannot find module" and the
+  real errors when opening that file. Nothing is written to the project.
 - **Analysis** (`analysis.cr`) is deliberately approximate: it records the
   declarer of every identifier (variable/identity declarations, parameters,
   conformity specifications) with its range, and the declarer of every mode
@@ -308,7 +321,8 @@ selects the first item and Enter accepts it.
      `case`→`esac`, loops→`od`, `proc`/`op`, `module`→`fed`) plus a one-line
      brief `(c | a | b)` variant; none inside comments or strings.
    - ✅ Keyword, standard mode, prelude identifier and operator completion.
-   - ✅ Diagnostics via `ga68 -fsyntax-only` (on open and save).
+   - ✅ Diagnostics via `ga68 -fsyntax-only` (on open and save); accessed
+     modules are compiled from source into a cache first.
    - ✅ Document symbols.
    - ✅ Field completion with `.`: `bolts.` offers `qty'bolts`, `name'bolts`
      and rewrites the text; nested records chain (`centre'c.` → `x'centre'c`).

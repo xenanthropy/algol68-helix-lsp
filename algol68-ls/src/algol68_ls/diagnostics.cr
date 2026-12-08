@@ -14,9 +14,11 @@ module Algol68LS
 
     # Compiles `path` with -fsyntax-only from the file's own directory, so
     # include pragmats and module access resolve as they do in a real build.
-    def self.check(path : String, document : Document, encoding : PositionEncoding, config : Config) : Result
+    # `extra` comes first, so modules built by `Modules` win over stale objects.
+    def self.check(path : String, document : Document, encoding : PositionEncoding, config : Config,
+                   extra = [] of String) : Result
       dir = File.dirname(path)
-      args = ["-fsyntax-only", "-fdiagnostics-format=sarif-stderr", "-I", dir] +
+      args = ["-fsyntax-only", "-fdiagnostics-format=sarif-stderr"] + extra + ["-I", dir] +
              config.args + [File.basename(path)]
       stderr = IO::Memory.new
       begin

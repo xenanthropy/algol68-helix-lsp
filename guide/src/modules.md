@@ -122,8 +122,16 @@ apples: 2, total 2
 To find module `Counter`, ga68 lowercases its name and looks for
 `counter.m68`, `libcounter.so`, `libcounter.a` or `counter.o`, in the current
 directory and in any directory given with `-I`. So keep each module in a file
-named after it, or tell ga68 about other names with
-`-fmodules-map=filename=Module`.
+named after it, all in lowercase: module `StringUtils` belongs in
+`stringutils.a68`. A file called `string_utils.a68` compiles to
+`string_utils.o`, which ga68 doesn't find (*cannot find module
+'STRINGUTILS'*). To keep other file names, tell ga68 about them with
+`-fmodules-map=filename=Module`, such as
+`-fmodules-map=string_utils=StringUtils`.
+
+The language server in this repository compiles the modules a file accesses
+by itself, so Helix shows correct diagnostics before you've built anything.
+That's only for checking: your own build still needs the steps above.
 
 Compared with the alternatives:
 
