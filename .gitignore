@@ -61,3 +61,6 @@ packaging/arch/gcc-algol68-git/src
 packaging/arch/gcc-algol68-git/pkg
 *.tar.gz
 *.pkg.tar.*
+
+# mdBook output (mdbook build / mdbook serve)
+guide/book/
