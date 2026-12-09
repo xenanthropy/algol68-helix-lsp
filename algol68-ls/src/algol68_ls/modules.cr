@@ -10,13 +10,37 @@ module Algol68LS
   # `.a68` file in the checked file's directory (and in -I directories from
   # the configured arguments) is indexed by the modules it defines; accessed
   # modules with a source are compiled with `ga68 -c`, dependencies first, into
-  # a private cache directory, which is then passed to ga68 with -I. Objects are
-  # rebuilt only when their source, or a module they access, is newer. Nothing
-  # is written to the user's directories.
+  # a cache directory, which is then passed to ga68 with -I.
+  #
+  # Each object has a `.stamp` file next to it recording the exact
+  # modification time and size of its source and of the objects of the
+  # modules it accesses; any difference rebuilds it, so a source restored with
+  # an older timestamp is picked up too.
+  #
+  # Where the cache lives is the `moduleCache` setting (`CacheMode`).
   class Modules
-    record Info, mtime : Time, defines : Array(String), accesses : Array(String)
+    enum CacheMode
+      Off   # never compile anything; only objects the user built are found
+      User  # $XDG_CACHE_HOME/algol68-ls/modules/<hash of the directory>/
+      Local # .algol68-ls/ next to the checked file
 
-    def initialize(@command : String, @args : Array(String), @cache_root : String = Modules.default_cache_root)
+      def self.from_setting(value : String?) : CacheMode?
+        case value
+        when nil, "user" then User
+        when "off"       then Off
+        when "local"     then Local
+        end
+      end
+    end
+
+    LOCAL_DIR = ".algol68-ls"
+
+    record Info, mtime : Time, size : Int64, defines : Array(String), accesses : Array(String)
+
+    getter mode : CacheMode
+
+    def initialize(@command : String, @args : Array(String), @mode : CacheMode = CacheMode::User,
+                   @cache_root : String = Modules.default_cache_root)
       @parser = TreeSitter::Parser.new
       @index = {} of String => Info
       @mutex = Mutex.new
@@ -53,6 +77,7 @@ module Algol68LS
     # Extra ga68 arguments for checking `path` whose current text is `source`:
     # `-I <cache>` when at least one accessed module was built.
     def prepare(path : String, source : String) : Array(String)
+      return [] of String if @mode.off?
       @mutex.synchronize do
         _, accesses = Modules.scan(@parser.parse(source).root)
         return [] of String if accesses.empty?
@@ -67,26 +92,25 @@ module Algol68LS
     end
 
     # Compiles module `key` (and what it accesses) if it has a source; returns
-    # the object's modification time, or nil when there is nothing usable.
-    private def ensure_built(key : String, sources : Hash(String, String), cache : String, visiting : Set(String)) : Time?
+    # the object's path, or nil when there is nothing usable.
+    private def ensure_built(key : String, sources : Hash(String, String), cache : String, visiting : Set(String)) : String?
       src = sources[key]? || return nil
       return nil if visiting.includes?(key) # cyclic access: let ga68 report it
       visiting << key
       info = info_for(src) || return nil
-      newest = info.mtime
+      inputs = [src]
       info.accesses.each do |dep|
         next if dep == key
-        if t = ensure_built(dep, sources, cache, visiting)
-          newest = t if t > newest
-        end
+        ensure_built(dep, sources, cache, visiting).try { |o| inputs << o }
       end
       visiting.delete(key)
 
       obj = File.join(cache, "#{Modules.file_stem(key)}.o")
-      if (stat = File.info?(obj)) && stat.modification_time >= newest
-        return stat.modification_time
-      end
+      stamp_file = "#{obj}.stamp"
+      stamp = inputs.map { |f| fingerprint(f) }.join('\n')
+      return obj if File.exists?(obj) && File.exists?(stamp_file) && File.read(stamp_file) == stamp
       Dir.mkdir_p(cache)
+      File.delete(stamp_file) if File.exists?(stamp_file)
       args = ["-c", "-I", cache, "-I", File.dirname(src)] + @args + [File.basename(src), "-o", obj]
       status = Process.run(@command, args, chdir: File.dirname(src),
         output: Process::Redirect::Close, error: Process::Redirect::Close)
@@ -94,7 +118,8 @@ module Algol68LS
         File.delete(obj) if File.exists?(obj)
         return nil
       end
-      File.info?(obj).try(&.modification_time)
+      File.write(stamp_file, stamp)
+      obj
     rescue File::NotFoundError | IO::Error
       nil
     end
@@ -131,18 +156,26 @@ module Algol68LS
       dirs
     end
 
+    # `path`, its exact modification time and its size: what a stamp records.
+    private def fingerprint(path : String) : String
+      info = File.info?(path)
+      info ? "#{path}\t#{info.modification_time.to_unix_ns}\t#{info.size}" : "#{path}\tmissing"
+    end
+
     private def info_for(file : String) : Info?
-      mtime = File.info?(file).try(&.modification_time) || return nil
+      stat = File.info?(file) || return nil
       cached = @index[file]?
-      return cached if cached && cached.mtime == mtime
+      return cached if cached && cached.mtime == stat.modification_time && cached.size == stat.size
       defines, accesses = Modules.scan(@parser.parse(File.read(file)).root)
-      @index[file] = Info.new(mtime, defines, accesses)
+      @index[file] = Info.new(stat.modification_time, stat.size, defines, accesses)
     rescue File::NotFoundError | IO::Error
       nil
     end
 
-    # One cache directory per source directory, named by a hash of its path.
+    # `.algol68-ls/` in the directory (local), or one directory per source
+    # directory in the user's cache, named by a hash of its path.
     private def cache_dir(dir : String) : String
+      return File.join(dir, LOCAL_DIR) if @mode.local?
       hash = 0xcbf29ce484222325_u64
       File.expand_path(dir).each_byte { |b| hash = (hash ^ b) &* 0x100000001b3_u64 }
       File.join(@cache_root, hash.to_s(16))

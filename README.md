@@ -53,7 +53,12 @@ What you get:
   for you first: the server finds the `.a68` file that defines each one (in
   the same directory, or a `-I` directory from `ga68Args`), builds it with
   `ga68 -c` into `~/.cache/algol68-ls/`, and rebuilds it when it changes, so
-  `access Utils` works before you've run your own build. Use `Space d` for the list, or set
+  `access Utils` works before you've run your own build. Set
+  `moduleCache = "local"` in the server's `config` to keep those files in an
+  `.algol68-ls/` folder next to your sources instead, or `"off"` to never
+  compile anything the server wasn't asked to check (then build your modules
+  yourself, and add `-I` for their folder to `ga68Args` if they aren't next to
+  the file). Use `Space d` for the list, or set
   `end-of-line-diagnostics = "hint"` under `[editor]` in your Helix
   `config.toml` to see the messages next to the code. If ga68 is not
   on your `PATH`, set its location in the `config = { ga68 = … }` line of

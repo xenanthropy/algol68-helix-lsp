@@ -137,7 +137,13 @@ module Algol68LS
         args = options["ga68Args"]?.try(&.as_a?).try(&.compact_map(&.as_s?)) || [] of String
         @ga68 = Diagnostics::Config.new(command, args)
       end
-      @modules = Modules.new(@ga68.command, @ga68.args)
+      setting = params.dig?("initializationOptions", "moduleCache").try(&.as_s?)
+      mode = Modules::CacheMode.from_setting(setting)
+      unless mode
+        Log.warn { "unknown moduleCache #{setting.inspect}; using \"user\"" }
+        mode = Modules::CacheMode::User
+      end
+      @modules = Modules.new(@ga68.command, @ga68.args, mode)
 
       {
         capabilities: {

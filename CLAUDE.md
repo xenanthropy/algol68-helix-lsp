@@ -218,11 +218,17 @@ mdbook build guide                                  # or `mdbook serve guide`
   found). Before each check the server indexes the `.a68` files in the
   file's directory and in `-I` dirs from `ga68Args` by the modules they
   define (tree-sitter, cached by mtime), compiles accessed modules with
-  `ga68 -c`, dependencies first, into `$XDG_CACHE_HOME/algol68-ls/modules/
-  <hash of dir>/`, and passes that directory first with -I. Objects rebuild
-  when their source or a dependency's object is newer; a module that fails to
-  compile leaves no object, so the user sees "cannot find module" and the
-  real errors when opening that file. Nothing is written to the project.
+  `ga68 -c`, dependencies first, into a cache directory and passes it first
+  with -I. The `moduleCache` setting picks it: `"user"` (default,
+  `$XDG_CACHE_HOME/algol68-ls/modules/<hash of dir>/`), `"local"`
+  (`.algol68-ls/` next to the file) or `"off"` (never compile). Each object
+  has a `.stamp` with the exact mtime (ns) and size of its source and of its
+  dependencies' objects; any difference rebuilds, so sources restored with
+  older timestamps are caught. A module that fails to compile leaves no
+  object, so the user sees "cannot find module" and the real errors when
+  opening that file. Auto-building runs the full compiler on files the user
+  didn't open; the intended long-term replacement is a compile-commands file
+  written by the user's build (see roadmap).
 - **Analysis** (`analysis.cr`) is deliberately approximate: it records the
   declarer of every identifier (variable/identity declarations, parameters,
   conformity specifications) with its range, and the declarer of every mode
@@ -329,6 +335,10 @@ selects the first item and Enter accepts it.
    - ✅ Backwards-selection hint: when `z'y'x` does not resolve but `x'y'z`
      does, a warning with a quick fix.
    - ✅ Hover on selections (plain reading and mode), variables and modes.
+   - Later, with the planned build tool: a compile-commands file (like
+     clangd's `compile_commands.json`: per source, the ga68 command the build
+     uses) so diagnostics use the user's own build flags and objects, and
+     automatic module building can default to off.
    - Ideas: go-to-definition (the analysis already knows declarations), a
      hint for comparing a `ref ref` variable with `nil` (needs a cast:
      `ref Node (cur) isnt nil`), signature help for prelude procedures.

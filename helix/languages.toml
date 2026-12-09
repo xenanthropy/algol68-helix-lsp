@@ -25,4 +25,8 @@ command = "algol68-ls"   # or the full path, e.g. "/home/you/.local/bin/algol68-
 # Compiler diagnostics run `ga68 -fsyntax-only` when a file is opened or saved.
 # Point `ga68` at the compiler if it is not on your PATH, and add any flags
 # your build uses (e.g. "-Wvoiding", or "-I" plus a module directory).
-config = { ga68 = "ga68", ga68Args = [] }
+# Modules a file accesses are compiled from their sources first so ga68 can
+# find them; `moduleCache` says where: "user" (~/.cache/algol68-ls, the
+# default), "local" (an .algol68-ls/ folder next to the files) or "off"
+# (never compile; only objects you built yourself are found).
+config = { ga68 = "ga68", ga68Args = [], moduleCache = "user" }
