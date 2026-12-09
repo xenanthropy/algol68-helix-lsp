@@ -23,7 +23,8 @@ source = { git = "https://github.com/xenanthropy/algol68-helix-lsp", rev = "clau
 [language-server.algol68-ls]
 command = "algol68-ls"   # or the full path, e.g. "/home/you/.local/bin/algol68-ls"
 # Compiler diagnostics run `ga68 -fsyntax-only` when a file is opened or saved.
-# Point `ga68` at the compiler if it is not on your PATH, and add any flags
+# Point `ga68` at the compiler if it is not on your PATH (a full path also
+# makes sure no other `ga68` on PATH is used instead), and add any flags
 # your build uses (e.g. "-Wvoiding", or "-I" plus a module directory).
 # Modules a file accesses are compiled from their sources first so ga68 can
 # find them; `moduleCache` says where: "user" (~/.cache/algol68-ls, the

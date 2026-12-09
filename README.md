@@ -122,6 +122,31 @@ mdbook serve guide --open
 
 Open any `.a68` file and it should be highlighted.
 
+### A note on which programs run
+
+Neither Helix nor the language server runs commands through a shell. A bare
+name such as `ga68` or `algol68-ls` is looked up on the `PATH` Helix was
+started with, and the first match is run, the same one `which` would show
+(`:sh which ga68` inside Helix tells you which one that is). Arguments are
+passed exactly as written, so file names can't turn into extra commands.
+
+For a little extra certainty, you can give full paths in your own
+`~/.config/helix/languages.toml`, for example
+`config = { ga68 = "/usr/bin/ga68" }` and
+`command = "/home/you/.local/bin/algol68-ls"`. Then nothing earlier on your
+`PATH` (a directory added by some other tool, or a stray script with the same
+name) can stand in for the real compiler or server, and Helix started from a
+desktop launcher, whose `PATH` can be shorter than your shell's, finds them
+too.
+
+Also worth knowing: Helix reads a `.helix/languages.toml` inside the project
+you open as well, and its settings take precedence over yours. That's handy
+for sharing a project's setup, but it also means a project can name a
+different program in `command` or `ga68`. With projects you trust this is no
+concern. If you open Algol 68 code from somewhere you don't know, take a
+quick look in its `.helix/` folder first, as you would with a Makefile you're
+about to run.
+
 ## Layout
 
 | Path | What it is |
