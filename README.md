@@ -49,16 +49,10 @@ What you get:
   and **compiler diagnostics**: when a file is opened or saved, the server
   runs `ga68 -fsyntax-only` on it (from the file's directory, so
   `[[include]]` and module `access` resolve as in a real build) and shows the
-  errors and warnings in Helix. Modules that the file accesses are compiled
-  for you first: the server finds the `.a68` file that defines each one (in
-  the same directory, or a `-I` directory from `ga68Args`), builds it with
-  `ga68 -c` into `~/.cache/algol68-ls/`, and rebuilds it when it changes, so
-  `access Utils` works before you've run your own build. Set
-  `moduleCache = "local"` in the server's `config` to keep those files in an
-  `.algol68-ls/` folder next to your sources instead, or `"off"` to never
-  compile anything the server wasn't asked to check (then build your modules
-  yourself, and add `-I` for their folder to `ga68Args` if they aren't next to
-  the file). Use `Space d` for the list, or set
+  errors and warnings in Helix. Modules the file accesses are compiled for
+  you first (from `.a68` files in the same directory or a `-I` directory in
+  `ga68Args`), so `access Utils` works before you've run your own build; see
+  [What the language server runs](#what-the-language-server-runs). Use `Space d` for the list, or set
   `end-of-line-diagnostics = "hint"` under `[editor]` in your Helix
   `config.toml` to see the messages next to the code. If ga68 is not
   on your `PATH`, set its location in the `config = { ga68 = … }` line of
@@ -122,30 +116,15 @@ mdbook serve guide --open
 
 Open any `.a68` file and it should be highlighted.
 
-### A note on which programs run
+### What the language server runs
 
-Neither Helix nor the language server runs commands through a shell. A bare
-name such as `ga68` or `algol68-ls` is looked up on the `PATH` Helix was
-started with, and the first match is run, the same one `which` would show
-(`:sh which ga68` inside Helix tells you which one that is). Arguments are
-passed exactly as written, so file names can't turn into extra commands.
-
-For a little extra certainty, you can give full paths in your own
-`~/.config/helix/languages.toml`, for example
-`config = { ga68 = "/usr/bin/ga68" }` and
-`command = "/home/you/.local/bin/algol68-ls"`. Then nothing earlier on your
-`PATH` (a directory added by some other tool, or a stray script with the same
-name) can stand in for the real compiler or server, and Helix started from a
-desktop launcher, whose `PATH` can be shorter than your shell's, finds them
-too.
-
-Also worth knowing: Helix reads a `.helix/languages.toml` inside the project
-you open as well, and its settings take precedence over yours. That's handy
-for sharing a project's setup, but it also means a project can name a
-different program in `command` or `ga68`. With projects you trust this is no
-concern. If you open Algol 68 code from somewhere you don't know, take a
-quick look in its `.helix/` folder first, as you would with a Makefile you're
-about to run.
+The server only checks code, it never runs it. When you open or save a file,
+ga68 analyses it with `-fsyntax-only`. Modules that file accesses are
+compiled to object files (never linked or run) so ga68 can read their
+interfaces; they go in `~/.cache/algol68-ls/` by default, in an `.algol68-ls/`
+folder next to your sources with `moduleCache = "local"`, or aren't built at
+all with `moduleCache = "off"`. Giving `ga68` as a full path in
+`config = { … }` pins exactly which compiler is used.
 
 ## Layout
 
