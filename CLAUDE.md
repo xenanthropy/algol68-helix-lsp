@@ -127,12 +127,18 @@ mdbook build guide                                  # or `mdbook serve guide`
   and `**` groups left; `"x"` is a `char`; slices renumber from 1; `fixed` with
   width 0 drops the leading zero and positive widths add `+`; `word`, `empty`,
   `at`, `is`, `in`, `out`, `by`, `go`, `def`, `egg`, `nest`, `file` are
-  reserved; `string_to_real` misbehaves and `string_to_int` isn't public in
-  the ga68 build used; `SET`/`CLEAR`/`TEST` number bits from the
+  reserved; `string_to_real` follows the Revised Report's internal format
+  (a mandatory leading sign, `^` before a signed exponent: `"+1.5^+2"`;
+  `"3.14"` reads as -.14) and ignores the exponent (`expart = tmp` should be
+  `:=` in libga68's standard.a68.in); `string_to_int` isn't public in the ga68
+  build used; `fixed (x, 0, n)` hangs for `real` x above max_int (it compares
+  with the int power `10 ** length`, which wraps; `long real` is fine);
+  postludes never run (the postlude's sentinel is incremented where the
+  comment says decrease; a POSTDECREMENT fix was verified); `SET`/`CLEAR`/`TEST` number bits from the
   least significant, starting at 0, while `ELEM` counts from the most
   significant, starting at 1; plain `ELEMS` on a 2-D row gives only the first
-  dimension; `LEVEL`, sema `UP`/`DOWN` and `compl ** int` aren't implemented
-  ("no lowering routine"); module postludes didn't produce output in our tests. A module that publishes a
+  dimension (as the ga68 manual documents); `LEVEL`, sema `UP`/`DOWN` and `compl ** int` aren't implemented
+  ("no lowering routine"). A module that publishes a
   mode which is or contains a row (`flex [1:0] int`, or a struct with a row
   field) makes ga68 crash (internal compiler error in `fill_in_buffer`) when
   the accessing program declares a variable of that mode; workarounds are a

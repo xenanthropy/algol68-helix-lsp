@@ -281,6 +281,13 @@ assignable; write `ref Node (next of node) is nil`. See
 `fixed (0.5, 0, 2)` is `.50`. Give a width, such as `fixed (0.5, -5, 2)`
 (`" 0.50"`), when a leading zero is wanted.
 
+### `fixed` never returns for large `real` values
+
+In the ga68 version used for this guide, `fixed (x, 0, 2)` loops forever when
+`x` is a `real` above about 2.1 billion (`max_int`): with width 0 it sizes the
+number with an integer power of ten, which overflows. Give a width
+(`fixed (x, 20, 2)`), or use `long real`, which works up to about 9 × 10¹⁸.
+
 ### Positive widths add a `+`
 
 `whole (42, 5)` is `"  +42"`. Use width `0` for no padding, or a negative

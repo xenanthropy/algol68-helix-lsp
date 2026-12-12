@@ -247,9 +247,9 @@ end
 2 3 3
 ```
 
-For a multi-dimensional row, give the dimension: with ga68, plain
-`ELEMS grid` gave the size of the first dimension (2 here), not the total
-count of 6.
+For a multi-dimensional row, give the dimension: plain `ELEMS grid` is the
+size of the first dimension (2 here), not the total count of 6, as the ga68
+manual documents.
 
 | Algol 68 | C | Python |
 |---|---|---|

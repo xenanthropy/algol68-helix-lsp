@@ -47,9 +47,10 @@ postlude
 fed
 ```
 
-> **Note:** with the development version of ga68 used for this guide, the
-> postlude was compiled but its output did not appear when the program ended.
-> Treat postludes as experimental for now.
+> **Note:** in the development version of ga68 used for this guide, postludes
+> never run: the compiled postlude is called, but a counter meant to make it
+> run exactly once is increased where it should be decreased, so its check
+> always fails. Don't rely on postludes until that is fixed.
 
 ## Using a module
 
