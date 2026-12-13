@@ -287,6 +287,8 @@ In the ga68 version used for this guide, `fixed (x, 0, 2)` loops forever when
 `x` is a `real` above about 2.1 billion (`max_int`): with width 0 it sizes the
 number with an integer power of ten, which overflows. Give a width
 (`fixed (x, 20, 2)`), or use `long real`, which works up to about 9 × 10¹⁸.
+This is GCC bug
+[128382](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=128382).
 
 ### Positive widths add a `+`
 

@@ -130,18 +130,20 @@ mdbook build guide                                  # or `mdbook serve guide`
   reserved; `string_to_real` follows the Revised Report's internal format
   (a mandatory leading sign, `^` before a signed exponent: `"+1.5^+2"`;
   `"3.14"` reads as -.14) and ignores the exponent (`expart = tmp` should be
-  `:=` in libga68's standard.a68.in); `string_to_int` isn't public in the ga68
+  `:=` in libga68's standard.a68.in; GCC PR 128380); `string_to_int` isn't public in the ga68
   build used; `fixed (x, 0, n)` hangs for `real` x above max_int (it compares
-  with the int power `10 ** length`, which wraps; `long real` is fine);
+  with the int power `10 ** length`, which wraps; `long real` is fine; PR 128382);
   postludes never run (the postlude's sentinel is incremented where the
-  comment says decrease; a POSTDECREMENT fix was verified); `SET`/`CLEAR`/`TEST` number bits from the
+  comment says decrease; a POSTDECREMENT fix was verified; not filed as of
+  2026-12-13); `SET`/`CLEAR`/`TEST` number bits from the
   least significant, starting at 0, while `ELEM` counts from the most
   significant, starting at 1; plain `ELEMS` on a 2-D row gives only the first
   dimension (as the ga68 manual documents); `LEVEL`, sema `UP`/`DOWN` and `compl ** int` aren't implemented
   ("no lowering routine"). A module that publishes a
   mode which is or contains a row (`flex [1:0] int`, or a struct with a row
   field) makes ga68 crash (internal compiler error in `fill_in_buffer`) when
-  the accessing program declares a variable of that mode; workarounds are a
+  the accessing program declares a variable of that mode (PR 127972: bounds
+  of publicized modes "still to be implemented"); workarounds are a
   `pub proc new_x = ref X: heap X` factory or `[[include]]` (documented in
   modules.md and gotchas.md).
 

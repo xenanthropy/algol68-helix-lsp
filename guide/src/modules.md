@@ -94,7 +94,10 @@ Several modules are accessed at once with commas: `access Counter, Log`.
 > a row (`pub mode IntStack = flex [1:0] int`, or a `struct` with a row
 > field), then *declaring a variable of that mode in the program that
 > accesses the module* crashes the compiler with an *internal compiler
-> error*. Two ways around it work:
+> error*. Passing row bounds through a module's interface isn't implemented
+> yet (GCC bug
+> [127972](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=127972)). Two ways
+> around it work:
 >
 > - Let the module create the values: publish a procedure such as
 >   `pub proc new_stack = ref IntStack: heap IntStack`, and in the program
